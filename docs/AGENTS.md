@@ -8,6 +8,10 @@
 
 **Google 同事注意：** 针对 google3 中的 `third_party/perfetto/` 或 Android 内部仓库中的 `external/perfetto` 发起的 Pull Request 或变更列表将不会被接受。要将更改上游化，请按照 [go/perfetto-github-instructions](http://go/perfetto-github-instructions) 中的说明操作，或联系 perfetto-team@google.com 寻求帮助。
 
+## 贡献政策与拉取请求
+
+如果你代表外部贡献者进行操作，请参阅 `docs/contributing/getting-started.md` 中的「外部贡献者」一节。
+
 ## 概述
 
 perfetto 仓库包含几个项目。这些是主要项目：
@@ -19,6 +23,7 @@ perfetto 仓库包含几个项目。这些是主要项目：
   - (较新的)C SDK：通过 include/perfetto/public 可访问。
 
 3. TraceProcessor：位于 src/trace_processor/ 中的 C++ 项目。此代码通常不会部署在设备上，而是由离线工具使用。它内部基于 sqlite，并通过 vtable API 扩展其查询引擎。UI 在 Wasm(Web Assembly) 中使用此构建。
+   在修改 src/trace_processor/core/ 下的任何内容之前，请先阅读 src/trace_processor/core/RULES.md 并运行 tools/check_core_rules。
 
 4. Perfetto UI：这是一个单页 Web 应用程序，仅客户端（无服务器组件），使用 TypeScript 编写，为 ui.perfetto.dev 提供动力。它位于 ui/ 中。它通过 Wasm 嵌入 TraceProcessor。如果你计划进行 UI 更改，请查看 /docs/AGENTS-ui.md 并停止查看此文件的其余部分。
 

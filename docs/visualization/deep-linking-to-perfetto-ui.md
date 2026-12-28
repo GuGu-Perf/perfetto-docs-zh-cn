@@ -67,7 +67,10 @@ var handle = window.open('https://ui.perfetto.dev');
     title: string;
     fileName?: string;                 // Optional
     url?: string;                      // Optional
-    appStateHash?: string              // Optional
+    appStateHash?: string;             // Optional
+    pluginArgs?: {                     // Optional
+      [pluginId: string]: {[key: string]: unknown};
+    };
   }
 }
 ```
@@ -81,6 +84,7 @@ var handle = window.open('https://ui.perfetto.dev');
 - `fileName`（可选）：如果用户决定从 Perfetto UI 下载 trace，则建议的文件名。如果省略，将使用通用名称。
 - `url`（可选）：用于共享 trace 的 URL。请参阅下面的"共享"部分。
 - `appStateHash`（可选）：用于在共享时恢复 UI 状态的哈希。请参阅下面的"共享"部分。
+- `pluginArgs`（可选）：以插件 ID 为键的逐插件参数（在通过 `buffer` 打开 trace 时可用）。请参阅下面的[向插件传递参数](#passing-arguments-to-plugins)。
 
 要转移一个 stream，需把它放进 transfer 列表：
 
@@ -120,6 +124,43 @@ Perfetto 可能会生成如下可共享的 URL：
 Perfetto 然后将加载 trace 并自动恢复与该哈希关联的 UI 状态。
 
 如果省略 `url` 属性，则将禁用共享功能。如果从 `url` 中省略 `perfettoStateHashPlaceholder`，则可以共享 trace，但不会保存 UI 状态。
+
+### 向插件传递参数 {#passing-arguments-to-plugins}
+
+通过 `postMessage` 使用 `buffer` 打开 trace 时，你可以通过 `pluginArgs` 映射向 Perfetto UI 插件传递针对该 trace 的参数，该映射以插件 ID 为键（`{[pluginId: string]: {[key: string]: unknown}}`）。
+
+#### Heap Profile（`dev.perfetto.HeapProfile`）
+
+选择匹配的 heap profile track，设置初始火焰图指标，并在 trace 加载完成时将该 track 滚动到可见区域（如果 trace 中不存在匹配的 heap profile，则显示警告对话框）：
+
+```js
+handle.postMessage(
+  {
+    perfetto: {
+      buffer,
+      title: 'My heap profile trace',
+      pluginArgs: {
+        'dev.perfetto.HeapProfile': {
+          process: 'com.example.app',
+          type: 'libc.malloc',
+          metric: 'unreleased_size',
+        },
+      },
+    },
+  },
+  'https://ui.perfetto.dev',
+);
+```
+
+`dev.perfetto.HeapProfile` 支持的属性（全部可选；至少须提供一个）：
+
+- `process`：要匹配的进程名称或命令行（`process.name` 或 `process.cmdline`）。
+- `type`：heap profiler 名称（例如 native heap profile 用 `'libc.malloc'`，ART 分配 profile 用 `'com.android.art'`）。
+- `metric`：要选择的初始火焰图指标：
+  - `'unreleased_size'`（native / 通用 heap profile）
+  - `'unreleased_count'`（native / 通用 heap profile）
+  - `'total_size'`（native / 通用 / ART 分配 profile）
+  - `'total_count'`（native / 通用 / ART 分配 profile）
 
 ### 代码示例
 

@@ -1,13 +1,15 @@
-# Track events (Tracing SDK)
+# Track events (C++ Tracing SDK)
 
-Track events 是 [Perfetto Tracing SDK](tracing-sdk.md) 的一部分。
+NOTE: 对于新的 C 和 C++ 项目，请使用 [Perfetto C SDK](/docs/getting-started/c-sdk.md)和共享的插桩指南（[slices 与注解](/docs/instrumentation/slices-and-annotations.md)、[counters 与状态](/docs/instrumentation/counters-and-states.md)以及 [tracks 与 flows](/docs/instrumentation/tracks-flows-and-correlation.md)）。本页描述的 C++ 客户端 API（`TRACE_EVENT*`）处于维护模式，没有新特性，也不再积极开发。如果你打算切换，请参阅[从 C++ SDK 迁移到 C SDK](/docs/instrumentation/cpp-sdk-migration-and-legacy.md)。
+
+Track events 是 [Perfetto Tracing SDK](/docs/instrumentation/tracing-sdk.md) 的一部分。
 
 *Track events* 是应用程序特定的、有界的事件，在应用程序运行时记录到 *trace* 中。Track events 始终与 *track* 关联，track 是单调递增时间的 Timeline。track 对应于独立的执行序列，例如进程中的单个线程。
 
 ![Track events shown in the Perfetto UI](
  /docs/images/track-events.png "Track events in the Perfetto UI")
 
-有关如何检出和构建 SDK 的说明，请参阅 Tracing SDK 页面的 [快速入门](/docs/instrumentation/tracing-sdk#getting-started) 部分。
+有关如何检出和构建 C++ SDK 的说明，请参阅[应用内 Tracing（C++ SDK）](/docs/getting-started/in-app-tracing.md)指南。
 
 TIP: 这些示例中的代码也可在[仓库中](/examples/sdk/README.md) 找到。
 
@@ -85,7 +87,7 @@ void LoadGame() {
 
 请注意，你不需要为 `TRACE_EVENT_END` 提供名称，因为它会自动关闭在同一线程上开始的最近事件。换句话说，给定线程上的所有事件共享同一个堆栈。这意味着不建议在单独的函数中使用匹配的 `TRACE_EVENT_BEGIN` 和 `TRACE_EVENT_END` 标记对，因为无关的事件可能会意外终止原始事件；对于跨越函数边界的事件，通常最好在[单独的 track](#tracks)上发出它们。
 
-你还可以与事件一起提供（最多两个）debug 注解。
+你还可以与事件一起提供 debug 注解。
 
 ```C++
 int player_number = 1;
@@ -143,7 +145,7 @@ TRACE_EVENT("category", "MyEvent", [&](perfetto::EventContext ctx) {
 
 传递给宏的 lambda 函数仅在给定类别的 tracing 已启用时才会被调用。它总是被同步调用，并且如果有多个并发 tracing 会话处于活动状态，可能会被多次调用。
 
-现在你已经使用 Track events 为你的应用程序进行了插桩，你准备好开始[采集 Trace](tracing-sdk.md#recording) 了。
+现在你已经使用 Track events 为你的应用程序进行了插桩，你准备好开始[采集 Trace](/docs/getting-started/in-app-tracing.md#collecting-your-first-app-trace) 了。
 
 ## 类别配置
 
@@ -269,7 +271,7 @@ TRACE_EVENT_BEGIN("rendering", name); // 错误。事件名称不是静态的。
   TRACE_EVENT("category", perfetto::DynamicString{dynamic_name});
 ```
 
-DANGER: `perfetto::DynamicString` 必须作为纯右值（临时对象）传递。
+WARNING: `perfetto::DynamicString` 必须作为纯右值（临时对象）传递。
  这是为了确保底层字符串在记录事件之前保持有效。
 
  注意:以下是使用动态事件名称的旧方法，不再推荐使用。
@@ -287,7 +289,7 @@ TRACE_EVENT("category", perfetto::StaticString{name});
 TRACE_EVENT("category", perfetto::StaticString{i % 2 == 0 ? "A" : "B"});
 ```
 
-DANGER: 对内容动态变化的字符串使用 perfetto::StaticString 可能会导致静默的 trace 数据损坏。
+WARNING: 对内容动态变化的字符串使用 perfetto::StaticString 可能会导致静默的 trace 数据损坏。
 
 ## 高级主题
 

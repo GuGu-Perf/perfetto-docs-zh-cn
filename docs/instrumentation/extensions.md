@@ -14,6 +14,7 @@ Perfetto 的 trace 格式是可扩展的：你可以在不 fork Perfetto 或修�
 
 - [**基础知识**](#fundamentals)——定义 `.proto`、向 Trace Processor 传递描述符，以及在 SQL 中查询扩展字段。请先阅读此部分；它适用于每个生产者。
 - **发出事件**——选择适合你的配置的路径：
+  - [使用 C、Java 或 Rust SDK](/docs/instrumentation/custom-data-sources-and-protos.md#typed-proto-fields)——在 C 中使用 `PERFETTO_TE_PROTO_FIELDS`，在 Java 中使用 `beginProto()`，或在 Rust 中使用 `set_proto_fields`。
   - [使用 C++ SDK](#emitting-events-with-the-c-sdk)——从 `TRACE_EVENT` 进行类型化或内联字段访问。
   - [不使用 SDK](#emitting-events-without-the-sdk)——任何直接写入 Perfetto protobuf 的工具，例如在[将任意数据转换为 Perfetto](/docs/getting-started/converting.md) 时。
 

@@ -187,3 +187,33 @@ data_sources: {
     }
 }
 ```
+
+## 跨重启持久化 Trace
+
+默认情况下，由 Android 框架管理的后台 trace 文件存储在临时存储中，设备重启后即丢失。对于长时间运行的 trace，在 `TraceConfig` 中设置 `persist_trace_across_reboots: true` 可以保留截至重启或关机（如 OTA 更新或电池耗尽）之前采集的 trace 数据，并在下次启动时恢复。
+
+NOTE: 此功能仅支持 Android 上由系统管理的后台 trace，不支持本地 tracing（`adb shell perfetto`）或交互式调试。若要在内核 panic 时保留内核级 ftrace 缓冲区，请参阅[使用 frozen_ftrace 跨重启进行 Tracing](/docs/data-sources/previous-boot-trace.md)。
+
+### 行为
+
+* **存储与独占性**：trace 分块写入 `/data/misc/perfetto-traces/persistent/<unique_session_name>.tmp`。使用相同 `unique_session_name` 的并发会话会被拒绝。
+* **关机 vs. 正常退出**：如果 trace 正常结束或被取消，`.tmp` 文件在完成后会被删除。如果设备在会话中途关机或重启，文件会保留在磁盘上。
+* **启动后恢复**：在下次启动时，Android 会自动截断任何不完整的尾随数据包，注入一个 `RecoveredTraceInfo` 数据包（`reason: REASON_UNEXPECTED_REBOOT`），并将恢复的 trace 转发给 Android 框架。
+* **识别**：恢复的 trace 会暴露 `trace_recovery_reason`（`REASON_UNEXPECTED_REBOOT`）——可在 Trace Processor 的 `metadata` 表以及 Perfetto UI 的 **Overview > Metadata** 下查看。
+
+### 如何启用
+
+从 Perfetto v59（Android 26Q4+）开始可用。在 `TraceConfig` 中指定：
+
+```protobuf
+unique_session_name: "my_long_trace"
+
+write_into_file: true
+file_write_period_ms: 10000
+persist_trace_across_reboots: true
+
+android_report_config {
+  reporter_service_package: "com.example.reporter"
+  reporter_service_class: "com.example.reporter.MyReportService"
+}
+```

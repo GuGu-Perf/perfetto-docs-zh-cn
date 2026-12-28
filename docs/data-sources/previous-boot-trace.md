@@ -8,6 +8,8 @@ _此数据源仅在基于 Linux 的系统上受支持。_
 
 因此，预期用户在特殊的持久环形缓冲区上在后台运行另一个 perfetto trace 会话。
 
+NOTE: 本页面介绍的是在内核崩溃和 panic 时保留内核 ftrace 环形缓冲区。如果你希望长时间运行的 Android trace 能够在正常重启、OTA 更新或电池耗尽后保留，请参见[跨重启保留 Trace](/docs/learning-more/android.md#persisting-traces-across-reboots)。
+
 ### 创建持久环形缓冲区
 
 你必须通过内核 cmdline 设置 ftrace 持久环形缓冲区。如果你需要 20MiB 持久环形缓冲区，则需要在启动时向内核 cmdline 添加以下内核选项：

@@ -50,6 +50,7 @@ pipeline 目前尚不能覆盖 SQL 的全部能力。请按以下方式分工：
 | 任务 | 目前应在哪里完成 |
 | :--- | :--- |
 | 用列与数值的比较（以 `AND` 连接）过滤行 | `\|> WHERE dur > 0 AND depth = 0` |
+| 基于表 id 的 `JOIN`，如 `USING (utid)` | `\|> JOIN thread USING (utid)` |
 | 其他任何过滤、`JOIN`、窗口函数与计算表达式 | 放在 `FROM (SELECT ...)` 子查询内，或对 pipeline 保存的表执行 SQL。 |
 | 对两张及以上的表求区间交集 | `INTERVAL INTERSECTION OF (...) [PER ...]` |
 | 统计或求和一组区间内的并发活动 | `\|> INTERVAL FLATTEN [PER ...] AGGREGATE ...`；参见[示例](/docs/analysis/perfetto-sql-pipe-getting-started.md#flattening-overlapping-intervals-interval-flatten)。 |

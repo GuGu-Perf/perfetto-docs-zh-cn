@@ -16,6 +16,8 @@
 
 Atrace 是 Android 4.3 中引入的 API，在 Perfetto 之前就存在，允许你为代码添加插桩。它仍然被支持和使用，并且与 Perfetto 配合良好。
 
+TIP: 对于 Android 平台组件（framework、SystemUI、libcore 和 native HAL），请优先使用 [Perfetto Java SDK](/docs/getting-started/java-sdk.md) 或 [C SDK](/docs/getting-started/c-sdk.md)，而不是 `atrace`。有关权衡请参见下文的[我应该使用 Atrace 还是 Perfetto Tracing SDK?](#should-i-use-atrace-or-the-perfetto-tracing-sdk)，有关双写上线请参见[从 ATrace 增量迁移](/docs/instrumentation/production-and-migration.md#migrate-atrace)。
+
 在底层，Atrace 将事件转发到内核 ftrace 环形缓冲区，并与调度数据和其他系统级 trace 数据一起被获取。Atrace 既是：
 
 1. 一个公共 API，通过 Android SDK 暴露给 Java/Kt 代码，通过 NDK 暴露给 C/C++ 代码，开发者可以使用它来丰富 trace 以注释其应用。
@@ -393,16 +395,16 @@ void onButtonClicked() {
 ```
 </tabs?>
 
-## 我应该使用 Atrace 还是 Perfetto Tracing SDK?
+## {#should-i-use-atrace-or-the-perfetto-tracing-sdk} 我应该使用 Atrace 还是 Perfetto Tracing SDK?
 
-在撰写本文时，这个问题没有一个明确的答案。我们的团队正在努力提供一个可以包含所有 atrace 用例的替代 SDK，但我们还没有达到目标。所以答案是：*视具体情况而定*。
+对于 Android 平台服务（framework、SystemUI、libcore 和 native HAL），请使用 Perfetto Tracing SDK。每个 `atrace` 事件都会格式化文本，并对 ftrace（`trace_marker`）发起一次内核 `write()` 系统调用。所有事件都在同一个全局 ftrace 环形缓冲区上竞争。
 
-| 何时优先选择 Atrace | 何时优先选择 Tracing SDK |
+在 Android `TracePerfTest` 实验室测试中，Perfetto Java SDK（`experimental_raw_proto_events`，即将成为默认的 Java 线格式）相比 `atrace` 将调用线程延迟降低了 67% 到 75%。各设备细分数据请参见 [Android Java tracing API 对比](/docs/instrumentation/choosing-an-sdk.md#android-java-options)。随着 `atrace` 迁移到 Perfetto SDK，Perfetto SDK 很快将成为 Android 上的默认选择。
+
+| Atrace 仍然出现的场景 | 为什么优先选择 Perfetto Tracing SDK |
 | --- | --- |
-| 你需要简单且有效的功能。 | 你需要更高级的功能（例如 flows）。 |
-| 你可以接受整个应用的一个开/关切换。(如果你在 Android 系统中，你只能使用有限的 tags) | 你需要对 trace categories 进行细粒度控制。 |
-| 你可以接受事件在主 ftace 缓冲区中被多路复用。 | 你希望控制在不同缓冲区中多路复用事件。 |
-| 插桩开销不是大问题，你的 trace 点偶尔被命中。 | 你希望为你的插桩点实现最小开销。你的 trace 点是频繁的（每 10ms 或更少） |
+| 无法依赖平台内部库的公共 Play Store 应用（请使用下文的 `androidx.tracing`）。 | 调用线程延迟比 `atrace` 低 67% 到 75%（没有逐事件的内核 `write()` 系统调用）。 |
+| 尚未迁移的现有插桩。 | 细粒度 categories、独立的缓冲区路由、结构化 args、状态轨道、flows 以及类型化 protos。 |
 
 #### 如果你是一个独立应用
 

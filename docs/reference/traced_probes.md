@@ -134,7 +134,6 @@ data_sources: {
 *   **配置**：通过 `ProcessStatsConfig` 配置。主要选项包括：
     - `record_thread_names`：记录线程名称。
     - `scan_all_processes_on_start`：在开始时转储整个进程树。
-    - `resolve_process_fds`：解析文件描述符路径。
     - `scan_smaps_rollup`：读取 `/proc/[pid]/smaps_rollup`。
     - `record_process_age`：记录进程开始时间。
     - `record_process_runtime`：记录用户和内核模式 CPU 时间。
@@ -174,24 +173,6 @@ data_sources: {
     }
     ```
 *   **配置**：此数据源没有特定的配置 proto。
-
-### `linux.inode_file_map`(Inode 到文件路径映射)
-
-*   **描述**：将 inode 编号映射到文件路径，这对于将 I/O 事件与正在访问的文件相关联很有用。
-*   **配置示例**：
-    ```protobuf
-    data_sources: {
-      config {
-        name: "linux.inode_file_map"
-        inode_file_config {
-          scan_interval_ms: 10000
-          scan_delay_ms: 5000
-          scan_batch_size: 1000
-        }
-      }
-    }
-    ```
-*   **配置**：`InodeFileConfig` 允许指定 `scan_mount_points`、`mount_point_mapping`（以重新映射扫描根）、`scan_interval_ms`、`scan_delay_ms`、`scan_batch_size` 和 `do_not_scan`。
 
 ### `perfetto.metatrace`(Perfetto 自 tracing)
 

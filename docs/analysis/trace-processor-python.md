@@ -277,7 +277,7 @@ with TraceProcessor(trace='trace.perfetto-trace') as tp:
 
 ### Export
 
-`export()` 函数将解析后的 trace 数据写入文件，直接流式写入磁盘。格式为 `arrow_tar`、`perfetto` 或 `sqlite` 之一：
+`export()` 函数将解析后的 trace 数据写入文件，直接流式写入磁盘。格式为 `arrow_tar`、`arrow_zstd_tar`、`perfetto` 或 `sqlite` 之一：
 
 ```python
 from perfetto.trace_processor import TraceProcessor
@@ -289,9 +289,12 @@ tp.export('archive.tar', 'perfetto')
 
 # 静态表导出为标准 Arrow 文件组成的 tar。
 tp.export('tables.tar', 'arrow_tar')
+
+# 同样内容，但 Arrow 缓冲区以 zstd 压缩。
+tp.export('tables_zstd.tar', 'arrow_zstd_tar')
 ```
 
-`perfetto` 可以由同一版本的新 trace processor 实例加载回来（不同版本也许能加载，但不保证）。`arrow_tar` 为每个静态注册的表生成一个标准的 [Apache Arrow](https://arrow.apache.org/) 文件，可用 pandas、Polars 或 pyarrow 进行分析；它无法加载回 trace processor。`sqlite` 将所有 SQL 可见的表和视图写入标准 SQLite 数据库，与 [`export` shell 子命令](/docs/reference/trace-processor-cli.md#subcommand-export) 类似。
+`perfetto` 可以由同一版本的新 trace processor 实例加载回来（不同版本也许能加载，但不保证）。`arrow_tar` 为每个静态注册的表生成一个标准的 [Apache Arrow](https://arrow.apache.org/) 文件，可用 pandas、Polars 或 pyarrow 进行分析；它无法加载回 trace processor。`arrow_zstd_tar` 与之相同，只是每个 Arrow 缓冲区都经 zstd 压缩，通常小 4-6 倍；pyarrow、pandas、Polars 和 DuckDB 可直接读取，而 Apache Arrow JS 需要先注册 zstd 编解码器。`sqlite` 将所有 SQL 可见的表和视图写入标准 SQLite 数据库，与 [`export` shell 子命令](/docs/reference/trace-processor-cli.md#subcommand-export) 类似。
 
 ### Metatracing
 

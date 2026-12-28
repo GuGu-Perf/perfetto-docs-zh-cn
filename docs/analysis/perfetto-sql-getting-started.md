@@ -23,7 +23,7 @@ Perfetto 还支持通过 [Batch Trace Processor](batch-trace-processor.md) 进�
 
 ### 事件
 
-在最一般的意义上，trace 只是一组带时间戳的"事件"。事件可以具有关联的元数据和上下文，使它们能够被解释和分析。时间戳以纳秒为单位；值本身取决于 TraceConfig 中选择的 [clock](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/config/trace_config.proto;l=114;drc=c74c8cf69e20d7b3261fb8c5ab4d057e8badce3e)。
+在最一般的意义上，trace 只是一组带时间戳的"事件"。事件可以具有关联的元数据和上下文，使它们能够被解释和分析。事件时间戳（`ts`）是来自 trace 主时钟的原始纳秒值（通常是 `CLOCK_BOOTTIME`，而不是从 trace 开始处归零的值）；关于如何使用它们并计算相对于 trace 起点的时间戳，参见下文的[时间戳](#timestamps)一节。
 
 事件构成了 trace processor 的基础，并且有两种类型：slice 和 counter。
 
@@ -197,6 +197,47 @@ LIMIT 10;
 
 为了解决此问题，trace processor 使用 `utid`（_unique_ tid）表示线程，使用 `upid`（_unique_ pid）表示进程。所有对线程和进程的引用（例如，在 CPU 调度数据、线程 track 中）都使用 `utid` 和 `upid` 而不是系统标识符。
 
+### 时间戳 {#timestamps}
+
+Trace Processor 表中的所有 `ts`（时间戳）和 `dur`（持续时间）列都以**纳秒**为单位。
+
+与 Perfetto UI 时间线不同——后者默认显示相对于 trace 起点的时间戳——SQL 表中的 `ts` 值是 trace 主时钟域中的原始时间戳。在 Linux 和 Android 上，该时钟默认为 `CLOCK_BOOTTIME`（自设备启动以来的时间），因此 `ts` 值通常是很大的数字（例如以纳秒表示数天的开机时长），而不是从 `0` 开始。关于 Trace Processor 如何把事件同步到 trace 时钟，详见[时钟同步](/docs/concepts/clock-sync.md)。
+
+#### {#trace-relative-timestamps} 相对于 trace 起点的时间戳
+
+要计算相对于 trace 起点的时间戳，请减去 `trace_start()`：
+
+```sql
+SELECT
+  ts - trace_start() AS rel_ts,
+  dur,
+  name
+FROM slice
+LIMIT 10;
+```
+
+`trace_start()`、`trace_end()` 和 `trace_dur()` 是 prelude 函数，无需任何 `INCLUDE PERFETTO MODULE` 语句即可自动使用。底层的 `trace_bounds` 视图也公开了 `start_ts` 和 `end_ts`，但推荐使用 `trace_start()` 和 `trace_end()`。
+
+NOTE: 请保留原始的 `ts` 列（而不是 `ts - trace_start()`）再传给那些在时间线上定位事件的特性——例如 [Debug Tracks](debug-tracks.md)、`SPAN_JOIN` 或 Perfetto UI 中可点击的 slice 链接。
+
+#### 格式化与转换时间戳
+
+要把纳秒值转换为更大的单位，请使用 `time.conversion` 标准库模块（`time_to_ms`、`time_to_s`、`time_from_ms` 等）。要以 Perfetto UI 时间线所显示的 `HH:MM:SS mmm uuu nnn` 格式格式化相对于 trace 的时间戳，请使用 prelude 函数 `to_timecode()`：
+
+```sql
+INCLUDE PERFETTO MODULE time.conversion;
+
+SELECT
+  time_to_ms(ts - trace_start()) AS rel_ts_ms,
+  to_timecode(ts - trace_start()) AS rel_timecode,
+  time_to_ms(dur) AS dur_ms,
+  name
+FROM slice
+LIMIT 10;
+```
+
+当 trace 包含其他系统时钟的时钟快照时，prelude 还提供 `to_realtime(ts)`、`abs_time_str(ts)`（ISO 8601 字符串）和 `to_monotonic(ts)`，用于把 trace 时间戳转换到那些时钟域。
+
 ### 在 Perfetto UI 中查询 trace
 
 既然你了解了核心概念，就可以开始编写查询了。
@@ -328,12 +369,15 @@ SELECT * FROM slice LIMIT 10;
 
 ### 时间戳以纳秒为单位
 
-所有 `ts` 和 `dur` 值均以纳秒为单位。如需人类可读的输出，请使用 `time.conversion` stdlib 模块：
+所有 `ts` 和 `dur` 值均以纳秒为单位，且 `ts` 位于 trace 的主时钟（通常是 `CLOCK_BOOTTIME`）中，而不是相对于 trace 的起点。计算相对于 trace 的时间戳请使用 `trace_start()`，获取人类可读的单位请使用 `time.conversion` stdlib 模块（参见[时间戳](#timestamps)）：
 
 ```sql
 INCLUDE PERFETTO MODULE time.conversion;
 
-SELECT name, time_to_ms(dur) AS dur_ms
+SELECT
+  time_to_ms(ts - trace_start()) AS rel_ts_ms,
+  name,
+  time_to_ms(dur) AS dur_ms
 FROM slice
 WHERE dur > time_from_ms(10);
 ```

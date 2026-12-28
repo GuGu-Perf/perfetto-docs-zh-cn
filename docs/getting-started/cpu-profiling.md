@@ -267,6 +267,8 @@ python3 trace_processor convert profile --perf /tmp/trace.pb
 
 ![callstack profile in the UI](/docs/images/perf-callstack-ui.png)
 
+有关如何过滤、透视和导出这些视图，请参见[火焰图与调用树](/docs/visualization/flamegraphs.md)。
+
 样本数据也可以通过 SQL 从 [`perf_sample`](/docs/analysis/sql-tables.autogen#perf_sample) 表查询。
 
 ### 查询 trace

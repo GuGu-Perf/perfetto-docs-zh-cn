@@ -637,6 +637,19 @@ const ConfigSchema = z.object({
 const config = ConfigSchema.parse(JSON.parse(data));
 ```
 
+### 选择合适的测试类型
+
+选择能够真正验证你所关心的行为的最轻量测试环境。各类测试的区别在于其所提供的
+环境与工具链，而不是「状态 vs 流程」：
+
+| 测试文件 | 环境 | 运行命令 | 用途 |
+| --- | --- | --- | --- |
+| `*_unittest.ts` | Node（Vitest，无 DOM） | `ui/run-unittests` | 纯 TypeScript 逻辑：算法、解析器、格式化器、数据转换、状态机。 |
+| `*_jsdomtest.ts` | 模拟 DOM（Vitest + jsdom） | `ui/run-unittests` | 不需要真实布局、CSS 或截图的快速组件渲染、交互流程与回调接线。 |
+| `*.fixture.ts` | 组件 harness（浏览器） | `ui/run-dev-server --enable-component-harness` | 用于人工检查与样式调试的交互状态和演示，并为 `*.ctest.ts` 测试提供支撑。 |
+| `*.ctest.ts` | 真实浏览器（Playwright + harness） | `ui/run-integrationtests` | 需要真实布局、CSS、定位、焦点/输入、canvas 或视觉截图的隔离组件（可测试单个状态或多步流程）。 |
+| `ui/src/test/*.test.ts` | 完整 UI + TraceProcessor（Playwright） | `ui/run-integrationtests` | 跨应用的端到端流程以及真实 trace 加载 / SQL 查询。 |
+
 ### UI 单元测试
 
 单元测试运行使用：
@@ -647,6 +660,33 @@ ui/run-unittests
 
 TypeScript 单元测试遵循 `*_unittest.ts` 模式并使用 Vitest。
 
+**只编写真正触达你所改动行为的测试：**
+- 如果把改动的层 mock 掉之后已经没有什么有意义的东西可测，就不要为了在 PR 里
+  凑一个测试文件而添加单元测试。
+- 绝不要通过 mock `engine.query()` 并对查询字符串断言子串的方式来「测试」SQL
+  查询改动（例如 `expect(sql).toContain('ifnull(')`）。这无法验证 SQL 语法、列
+  类型、stdlib schema 或 TraceProcessor 行为，只会制造脆弱的「变更探测器」式测试。
+- 单元测试适用于纯 TypeScript 逻辑（解析器、格式化器、数据转换、状态机）和组件
+  接线（`*_jsdomtest.ts`）。SQL 与查询行为应通过 TraceProcessor diff 测试
+  （`test/trace_processor/diff_tests/`）或面向真实 TraceProcessor 的 Playwright
+  集成测试（`ui/run-integrationtests`）来验证。
+
+**避免在单元测试中 mock `engine.query()` 或手工构造 `QueryResult` / `CellsBatch` 载荷：**
+- 避免在插件或组件测试中构造 `protos.QueryResult` /
+  `protos.QueryResult.CellsBatch` 载荷，或调用 `createQueryResult()`（也不要用伪造
+  `QueryResult` / `iter()` 对象的方式绕过）。手工构造 wire proto 属于解码器自身
+  的测试（`ui/src/trace_processor/query_result_unittest.ts`）。
+- 为什么这是反模式：
+  - 它把与本无关的插件测试耦合到 TraceProcessor 的内部 wire 编码
+    （`CELL_VARINT`、`\0` 分隔的字符串、`encode().finish()`）上，复制出脆弱的
+    样板代码。
+  - 它通常意味着测试的边界选错了：SQL 从未真正执行，因此语法错误、错误的列名、
+    schema 或可空性不匹配都会静默通过，因为伪造的行只是照搬了你自己的假设。
+- 更好的做法是把纯 TypeScript 转换逻辑从 `engine.query()` 调用中拆分出来，让
+  单元测试可以直接传入普通 JS 对象/数组——无需 `QueryResult` 载荷，也无需大面
+  积的 `as unknown as Trace` mock——并在 diff 或集成测试中面向真实
+  TraceProcessor 验证 SQL 查询。
+
 ### UI 集成测试
 
 集成测试使用 Playwright:
@@ -654,3 +694,106 @@ TypeScript 单元测试遵循 `*_unittest.ts` 模式并使用 Vitest。
 ```sh
 ui/run-integrationtests
 ```
+
+### 组件 Fixture（隔离地开发与测试组件）
+
+组件 harness 会将单个组件隔离挂载，不启动完整 UI，也不加载 trace。可以用它来
+迭代开发一个小部件或插件视图（查看、截图、微调），并用 Playwright 对其进行测试。
+harness 位于 `ui/src/component_harness/`，只在构建时带上
+`--enable-component-harness` 才会构建；它永远不会随产品发布。
+
+**运行方式：**
+```sh
+ui/run-dev-server --enable-component-harness
+```
+然后打开 `http://127.0.0.1:10000/component_harness.html`。左侧是全部 fixture
+的树形结构。dev server 通过 Vite 直接从源码提供 harness，因此保存某个 fixture
+或它所展示的组件后页面会自动重新加载。
+
+- 如果已有一个未带该 flag 的 dev server 在运行，构建锁会阻止再启动第二个。请
+  让用户带上 flag 重启其 dev server。不要启动使用不同 `--out` 的第二个服务器：
+  那会让运行中的服务器下面的共享 `ui/out` 与 `ui/src/gen` 符号链接指向别处。
+- 没有 dev server 时：先 `ui/build --enable-component-harness`，再
+  `ui/build --serve --no-build`。
+
+**访问 fixture：**
+`/component_harness.html#/<name>[?theme=dark&guides=0&<arg>=<value>...]`
+
+- `<name>` 是 fixture 文件相对于 `ui/src` 的路径（去掉 `.fixture.ts`）再加上
+  fixture 的 key，例如 `ui/src/widgets/popup.fixture.ts` 中 `scroll_container`
+  导出对应的 `widgets/popup/scroll_container`。
+- `?` 之后的任何其他查询参数都会作为字符串参数传给 fixture。
+- 侧边栏提供 **Dark mode**（`theme=dark`）与 **Show guides**
+  （`guides=0` 隐藏组件边缘的裁切标记）开关。fixture 的根元素位于
+  `#harness-root` 内；渲染完成后 `window.__harnessReady` 会变为 `true`。
+- agent 要查看 fixture 时，请等待 `window.__harnessReady` 后对页面
+  （或 `#harness-root`）截取 Playwright 截图。
+
+**创建 fixture：**
+在组件旁边放一个 `<component>.fixture.ts` 文件。它会被自动发现
+（`component_harness/index.ts` 中的 `import.meta.glob('../**/*.fixture.ts')`），
+无需注册任何东西。它默认导出一个以命名状态为键的 map（示意示例）：
+
+```typescript
+import m from 'mithril';
+import {type FixtureModule, record} from '../component_harness/registry';
+import {Button} from './button';
+import {Popup, PopupPosition} from './popup';
+
+export default {
+  // 每个值得查看或测试的状态对应一个条目。
+  open: (args) => ({
+    view: () =>
+      m(
+        Popup,
+        {
+          trigger: m(Button, {label: args.label ?? 'Trigger'}),
+          isOpen: true,
+          position: PopupPosition.Right,
+          onChange: (open) => record({open}), // 供测试记录。
+        },
+        'Popup content',
+      ),
+  }),
+} satisfies FixtureModule;
+```
+
+- 每个状态一个 fixture（如 `empty`、`uploading`、`error`）优于用参数切换的单一
+  fixture；参数只用于小幅微调。
+- fixture 必须完全打桩：没有网络、没有 Google/Drive 调用、没有真实 `Trace` 或
+  engine。传入会更新本地状态的假状态与回调并调用 `record(...)`。自身不持有
+  状态（状态与回调都通过 attrs 传入）的组件最容易做 fixture。
+- 如果组件会渲染外部链接，请在 fixture 中用一个包装层拦截点击并 `record` 它们，
+  而不是导航离开。
+- fixture 文件只能被 harness 导入，绝不能被随产品发布的代码导入。
+- 示例参见 `ui/src/widgets/popup.fixture.ts`。
+
+**编写组件测试：**
+组件测试是名为 `*.ctest.ts` 的 Playwright 测试，放在组件及其 fixture 旁边。它们
+在 `components` Playwright project 中运行（见 `ui/playwright.config.ts`），后者
+需要 harness 已构建或已由服务器提供。
+
+```typescript
+import {expect, test} from '@playwright/test';
+import {
+  harnessEvents,
+  mountFixture,
+} from '../component_harness/harness_test_helper';
+
+test('closes on escape', async ({page}) => {
+  await mountFixture(page, 'widgets/popup/open');
+  await page.keyboard.press('Escape');
+  expect(await harnessEvents(page)).toEqual([{open: false}]);
+});
+```
+
+针对运行中的 harness 服务器运行它们：
+```sh
+cd ui && ./pnpm exec playwright test --project=components
+```
+`ui/run-integrationtests` 也会带上 harness 构建并运行它们。
+
+只有当行为确实需要真实浏览器时才编写 `.ctest.ts`：布局与 CSS、弹窗/浮层与定位、
+滚动与可见性、焦点与真实输入、canvas 或截图。逻辑与接线（哪个状态渲染什么、哪个
+回调触发）应放在 jsdom 测试（`*_jsdomtest.ts`，由 `ui/run-unittests` 运行）中，
+它更快且无需构建。

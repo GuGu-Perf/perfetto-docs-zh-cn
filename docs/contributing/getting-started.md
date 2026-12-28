@@ -104,6 +104,14 @@ gh pr create # 需要 cli.github.com
 
 #### 外部贡献者
 
+在提交 pull request 之前，外部贡献者**必须**先通过创建或评论 [GitHub issue](https://github.com/google/perfetto/issues) 与维护者讨论拟议的更改和可能的修复方案，除非该更改是一个无需架构或设计讨论的显而易见的 bug 修复。
+
+我们期望参与讨论的是一个能够阐明自己要解决的使用场景或问题、进行建设性权衡讨论，并且——最重要的一点——对 PR 最终端到端测试承担起责任的人。
+如果我们认为讨论是由 AI agent 进行或被转交给 AI agent，我们保留关闭 PR 的权利。
+在这类情况下，我们更希望你提交一份阐明你使用场景的 feature request 或 bug report，让我们自己来与 AI agent 打交道。
+
+自动化测试不能替代你亲自测试自己的更改——如果更改影响 UI、可视化效果或硬件/OS 行为，你必须手动构建并验证它（在相关情况下须在真实硬件上验证）。
+
 请像为任何其他 GitHub 仓库做贡献一样进行贡献。有关如何进行的良好解释，可以在[这里](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project) 找到。
 
 ### 测试

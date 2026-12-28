@@ -154,7 +154,7 @@ mapping 记录了哪些类被合并时，Perfetto 会将 heap dump 中由此产�
 [Heap Dump Explorer](/docs/visualization/heap-dump-explorer.md#merged-classes)。
 
 如果 mapping 没有记录被合并的类，Perfetto 便无法分辨哪些类被合并，
-因此会转而标记每一个被重命名的类。例如，R8 从 mapping 格式 2.3 开始
+因此会转而标记每一个被重命名的类。例如，R8 从 mapping 格式 2.4 开始
 在 `com.android.tools.r8.mergedClasses` 注释中记录被合并的类；更早的
 R8 mapping 文件则不会。
 

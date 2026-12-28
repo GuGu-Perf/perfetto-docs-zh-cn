@@ -1,4 +1,6 @@
-# 使用 Perfetto 采集应用内 trace
+# 使用 Perfetto C++ SDK 采集应用内 trace
+
+NOTE: 对于新的 C 和 C++ 项目，请从 [Perfetto C SDK](/docs/getting-started/c-sdk.md) 开始。C SDK 处于活跃开发中（C ABI 稳定性目标为 27Q1 末），构建速度更快、调用点更小，并对内联嵌套 track 排序和关联 ID 等较新的 TrackEvent 原语提供一流支持。本页所述的 C++ Client API 处于维护模式，既没有计划中的新特性，也没有活跃开发。完整对比请参阅[选择 tracing SDK](/docs/instrumentation/choosing-an-sdk.md)。
 
 在本指南中，你将学习如何：
 
@@ -202,6 +204,17 @@ TAB: C++
 ```
 
 </tabs?>
+
+对于较长的 trace，可以向 `Setup()` 传入一个打开的文件描述符，这样 Perfetto 会把 trace 数据包直接流式写入磁盘，而不是将整个 trace 缓冲在内存中：
+
+```cpp
+int fd = open("example.pftrace", O_RDWR | O_CREAT | O_TRUNC, 0600);
+tracing_session->Setup(cfg, fd);
+tracing_session->StartBlocking();
+// ...
+tracing_session->StopBlocking();
+close(fd);
+```
 
 ## 可视化你的第一个 app trace
 

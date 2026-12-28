@@ -3,6 +3,8 @@
 ## 概述
 
 本文档涵盖了 TraceBufferV2 的设计，这是 ProtoVM 之际对核心 trace buffer 代码的 2025 年重写。
+自 perfetto v60 起，它是默认的 trace buffer。
+TraceBufferV1 将在 27Q2 中被移除，因此请修复任何在 V2 下失败的问题。在那之前，`buffer_type { v1 {} }` 是一个临时规避方案。
 
 TraceBuffer 是 tracing service 用于在内存中保存 traced 数据的非共享用户空间 buffer，直到它被读回或写入文件。每个
 `buffers` 部分对应一个 TraceBuffer 实例（见 [trace config](/docs/concepts/config.md)）
@@ -77,7 +79,7 @@ Reader 端：
 
 - `BeginRead()`：在读回时调用，在每个读取批处理开始时调用。
 - `ReadNextTracePacket()`：为每个 packet 调用一次，直到 buffer 中没有更多 packets，或 TracingServiceImpl 决定它已为当前任务读取了足够的数据（以避免使 IPC 通道饱和）。
-- `MaybeCompact()`：在所有读取批次完成且其 packets 已释放后，可选地执行 compaction。再次读取前须调用 `BeginRead()`。参见 [Compaction](#compaction)。
+- `MaybeCompact()`：在所有读取批次完成且其 packets 已释放后执行 compaction。再次读取前须调用 `BeginRead()`。参见 [Compaction](#compaction)。
 
 ## 关键挑战
 
@@ -101,7 +103,7 @@ TraceBuffer 可以在两种模式下运行。
 事实证明，这是无用且令人困惑的：将 `DISCARD` 与 `write_into_file` 结合使用会导致 DISCARD 的行为几乎像 RING_BUFFER 的场景。但是，如果 reader 跟不上（例如，由于缺乏 CPU 带宽），TraceBuffer 将停止接受数据（永远）。
 我们后来意识到这是一个令人困惑的功能（一个突然停止的 ring buffer），并在尝试组合两者时添加了警告。
 
-V2 不会尝试对读回过于聪明，一旦到达 buffer 的末尾就简单地停止，无论它是否已被读取。
+V2 在写入到达 buffer 末尾后停止，且即使经过 compaction 也保持停止。只有流式读取（例如 `write_into_file`，不建议与 `DISCARD` 结合使用）才会在 buffer 填满之前执行 compaction 并重置 `wr_`。
 
 ### 碎片化
 
@@ -533,11 +535,10 @@ flowchart TD
 
 读取会把已消耗的 chunks 变成 padding 而不释放它们的页面，因此
 compaction 将存活的 chunks 移动到一起以回收未使用的空间。
-会话级的 `TraceConfig.experimental_trace_buffer_v2_compaction` flag
-启用此行为，默认为 false。
-Compaction 仅适用于可写的 TraceBufferV2 `RING_BUFFER` buffer，因为
-`DISCARD` buffer 必须保留其写入游标以便在末尾停止写入。
-一旦 compaction 成为默认行为，这个临时 flag 将被移除。
+对于可写的 TraceBufferV2 buffer（包括 `DISCARD` buffer），compaction
+默认在读取后运行。只读 buffer 是 no-op。
+如果 `DISCARD` buffer 已经停止接受写入，compaction 会让写入保持停止。
+否则，重置 `wr_` 可让后续写入从 compaction 后的末尾继续。
 
 Packet slices 指向 buffer 内部，因此 service 只在所有读取批次完成、
 调用方不再使用这些 slices 之后才执行 compaction。
@@ -584,7 +585,7 @@ compaction 可以释放所有整页。
 `compactions` 计数器包含已完成的 compaction（即使没有 chunk 被移动），
 而 `compactions_skipped` 统计因 `wr_` 两侧存在存活 chunks 而跳过的
 次数。
-这两个计数器都不包含对 `DISCARD` 或只读 buffer 的调用。
+这两个计数器都不包含对只读 buffer 的调用。
 
 ## 基准测试
 

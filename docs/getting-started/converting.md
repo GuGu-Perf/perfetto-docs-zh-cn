@@ -440,6 +440,79 @@ JOIN track ON counter.track_id = track.id
 WHERE track.name = 'Outstanding Network Requests';
 ```
 
+## 状态轨道(随时间变化的命名状态)
+
+状态轨道用于表示始终处于一组命名状态中恰好某一个状态、并随时间从一个状态转移到另一个状态的事物。可以把它们看作值为文字而非数字的 counter：每个值一直持续到下一次变化。
+
+状态轨道可以表示的常见示例包括：
+
+- **连接状态：** 网络连接在 `Connecting`、`Connected` 和 `Idle` 之间转移。
+- **应用生命周期：** 应用在前台与后台之间转移。
+- **屏幕状态：** 显示屏的开或关。
+- **状态机：** 你系统中任何状态机的当前状态。
+
+与 slice 不同，状态变化不需要成对出现：你只需记录每个新状态及其开始时间，Perfetto 会在该时间点结束上一个状态。
+
+要创建 state track，你需要：
+
+1.  为你的 state track 定义一个 `TrackDescriptor`。此 track 需要一个 `uuid`、一个 `name`，重要的是，它的 `state` 字段应该被填充。这告诉 Perfetto 将此 track 视为 state track。
+2.  发出带有 `type: TYPE_STATE` 的 `TrackEvent` 数据包。每个这样的数据包应该有一个 `timestamp`，并把新状态放在其 `name` 中。没有 `name` 的 `TYPE_STATE` 事件会结束当前状态而不开始新状态。
+
+### Python 示例：状态轨道
+
+假设我们想要跟踪网络连接随时间变化的状态。
+
+将以下 Python 代码复制到 `trace_converter_template.py` 脚本中的 `populate_packets(builder)` 函数。
+
+<details>
+<summary><b>点击展开/折叠 Python 代码</b></summary>
+
+```python
+    # State track 的 UUID
+    CONNECTION_STATE_TRACK_UUID = get_uuid()
+
+    # 1. 定义状态轨道
+    packet = builder.add_packet()
+    track_desc = packet.track_descriptor
+    track_desc.uuid = CONNECTION_STATE_TRACK_UUID
+    track_desc.name = "Network Connection"
+    # 要将此标记为 state track，请设置 'state' 字段为存在。
+    track_desc.state.SetInParent()
+
+    # 添加状态变化的帮助函数。省略 value 会结束当前状态而不开始新状态。
+    def add_state_event(ts, value=None):
+        packet = builder.add_packet()
+        packet.timestamp = ts
+        packet.track_event.type = TrackEvent.TYPE_STATE
+        packet.track_event.track_uuid = CONNECTION_STATE_TRACK_UUID
+        if value is not None:
+            packet.track_event.name = value
+        packet.trusted_packet_sequence_id = TRUSTED_PACKET_SEQUENCE_ID
+
+    # 2. 随时间发出状态变化
+    add_state_event(ts=1000, value="Connecting")
+    add_state_event(ts=1300, value="Connected")
+    add_state_event(ts=2000, value="Idle")
+    add_state_event(ts=2400, value="Connected")
+    add_state_event(ts=3000)  # 断开连接：从这里开始没有状态
+```
+
+</details>
+
+运行脚本后，打开生成的 `my_custom_trace.pftrace` 文件（在 [Perfetto UI](https://ui.perfetto.dev) 中）将显示以下输出：
+
+![State tracks](/docs/images/converting-state-tracks.png)
+
+你可以在 Perfetto UI 的 Query 标签页中使用 SQL 或使用 [Trace Processor](/docs/analysis/getting-started.md) 查询状态。每行是一个状态，从它开始的时间起持续到下一次变化：
+
+```sql
+SELECT ts, dur, value FROM state
+JOIN track ON state.track_id = track.id
+WHERE track.name = 'Network Connection';
+```
+
+有关 state track 工作原理的更多细节，请参阅 [RFC-0023](https://github.com/google/perfetto/discussions/5549)。
+
 ## Flows(连接因果关系事件)
 
 Flows 用于在视觉上连接具有显式因果或依赖关系的 slices，特别是当这些 slices 发生在不同的 tracks 上时（如不同的线程甚至不同的进程）。它们对于理解系统一个部分中的操作如何触发或启用另一个部分中的操作至关重要。
@@ -1189,10 +1262,11 @@ WHERE name GLOB 'stack_sample_*' AND value > 0;
 ```bash
 trace_processor export perfetto -o archive.tar my_custom_trace.pftrace
 trace_processor export arrow_tar -o tables.tar my_custom_trace.pftrace
+trace_processor export arrow_zstd_tar -o tables_zstd.tar my_custom_trace.pftrace
 trace_processor export sqlite -o trace.db my_custom_trace.pftrace
 ```
 
-`perfetto` 可以由同一版本的 trace processor 实例重新加载，`arrow_tar` 面向 pandas、Polars 或 pyarrow 等外部工具，而 `sqlite` 会生成一个任何 SQLite 工具都能打开的数据库。关于如何在各种格式之间选择以及每种格式的具体内容，请参阅[导出 trace 数据](/docs/getting-started/command-line-analysis.md#export-trace-data)和 [trace_processor CLI 参考](/docs/reference/trace-processor-cli.md#subcommand-export)。
+`perfetto` 可以由同一版本的 trace processor 实例重新加载，`arrow_tar` 面向 pandas、Polars 或 pyarrow 等外部工具，`arrow_zstd_tar` 与之相同但采用 zstd 压缩的 Arrow 缓冲区，而 `sqlite` 会生成一个任何 SQLite 工具都能打开的数据库。关于如何在各种格式之间选择以及每种格式的具体内容，请参阅[导出 trace 数据](/docs/getting-started/command-line-analysis.md#export-trace-data)和 [trace_processor CLI 参考](/docs/reference/trace-processor-cli.md#subcommand-export)。
 
 ## 下一步
 

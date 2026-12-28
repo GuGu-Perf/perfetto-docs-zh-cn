@@ -192,6 +192,91 @@ data_sources: {
 }
 ```
 
+## 内存 cgroup（memcg）Counter {#memcg}
+
+在 Android 上，`linux.cgroup` 数据源会周期性轮询 Android 放置应用和系统进程的 cgroup 的 cgroup v2 内存控制器文件（`memory.current`、`memory.high`、`memory.stat`、`memory.events.local` 等）：
+
+- `/sys/fs/cgroup/{apps,system}`：顶层 cgroup。
+- `/sys/fs/cgroup/{apps,system}/uid_<uid>`：每个 uid 一个 cgroup。
+- `/sys/fs/cgroup/{apps,system}/uid_<uid>/pid_<pid>`：每个进程一个 cgroup。
+
+有关这些值的含义，请参见[内核文档][cgroup-v2-memory]。
+
+[cgroup-v2-memory]: https://docs.kernel.org/admin-guide/cgroup-v2.html#memory-interface-files
+
+### SQL {#memcg-sql}
+
+每个 cgroup 的每个值都是一个 counter track。其键是去掉 `memory.` 前缀的文件名；对于包含多个值的文件，后面再跟上该行的键（例如 `current`、`high`、`stat.anon`、`events.local.high`）。Track 类型表明 cgroup 处于层级中的哪一级：
+
+| 级别                                  | Track 类型       |
+| ------------------------------------- | --------------- |
+| 进程 cgroup（`pid_<pid>`）            | `memcg_process` |
+| Uid cgroup（`uid_<uid>`）             | `memcg_uid`     |
+| 顶层 cgroup（`apps` 或 `system`）     | `memcg_top`     |
+
+每一级的 track 都命名为 `memcg.<key>`，因此名称只说明它是哪个值。cgroup 由 track 类型和以下维度标识：`memcg_subtree`（该 cgroup 本身或其所属的顶层 cgroup，即 `apps` 或 `system`）、`uid`（进程级和 uid 级）、`upid`（进程级）和 `memcg_key`。单位方面，大小和限制为 `bytes`，累计事件计数（`events.*`、`swap.events.*` 以及 `memory.stat` 中的计数器，如 `stat.pgfault`）为 NULL。
+
+设置为 `max`（无限制）的限制（`min`、`low`、`high`、`max`、`swap.high`、`swap.max`、`zswap.max`）取值为 `+inf`。SQLite 没有无穷大字面量，因此请用 `value = 9e999` 选取它们，用 `value < 9e999` 排除它们。
+
+```sql
+select
+  c.ts,
+  t.name,
+  extract_arg(t.dimension_arg_set_id, 'memcg_subtree') as memcg_subtree,
+  extract_arg(t.dimension_arg_set_id, 'uid') as uid,
+  c.value
+from counter as c
+join counter_track as t on c.track_id = t.id
+where t.type = 'memcg_uid'
+```
+
+| ts            | name          | memcg_subtree | uid   | value      |
+| ------------- | ------------- | ------------- | ----- | ---------- |
+| 9052600631619 | memcg.current | apps          | 10350 | 1019904    |
+| 9052600631619 | memcg.high    | apps          | 10350 | 3865051136 |
+| 9052600631619 | memcg.current | system        | 1000  | 1792909312 |
+| 9052600631619 | memcg.high    | system        | 1000  | inf        |
+
+`android.memory.memcg` 模块属于[标准库](/docs/analysis/stdlib-docs.autogen)，以 interval 的形式提供相同的值，并将 cgroup 的级别、subtree、uid、进程和键作为列：
+
+```sql
+include perfetto module android.memory.memcg;
+
+select ts, dur, uid, value
+from android_memcg_intervals
+where level = 'uid' and key = 'current'
+```
+
+### TraceConfig {#memcg-traceconfig}
+
+支持的取值集合可在 [TraceConfig 参考](/docs/reference/trace-config-proto.autogen#MemcgConfig) 中找到。
+
+```protobuf
+data_sources {
+  config {
+    name: "linux.cgroup"
+    cgroup_config {
+      memcg_config {
+        field: MEMCG_CURRENT
+        field: MEMCG_HIGH
+        field: MEMCG_STAT_ALL
+        field: MEMCG_EVENTS_LOCAL_HIGH
+
+        poll_period_ms: 1000
+
+        android_scope {
+          level: LEVEL_UID
+        }
+        android_scope {
+          target_cmdline: "surfaceflinger"
+          level: LEVEL_PID
+        }
+      }
+    }
+  }
+}
+```
+
 ## 低内存终止（LMK）
 
 #### 背景

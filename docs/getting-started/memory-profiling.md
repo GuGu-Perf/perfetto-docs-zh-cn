@@ -185,6 +185,8 @@ tools/ninja -C out/linux_clang_release heapprofd_glibc_preload
 - **Total Malloc Size**：按通过 malloc() 分配的字节聚合调用栈，无论它们是否已释放。这有助于调查堆流失，对分配器造成很大压力的代码路径，即使它们最终释放内存。
 - **Total Malloc Count**：与上述类似，但按调用 `malloc()` 的次数聚合，并忽略每个分配的大小。
 
+有关如何过滤、透视和导出火焰图，请参见[火焰图与调用树](/docs/visualization/flamegraphs.md)。
+
 ### 查询你的第一个 heap profile
 
 除了在时间轴上可视化 trace 之外，Perfetto 还支持使用 SQL 查询 trace。执行此操作的最简单方法是使用 UI 中直接可用的查询引擎。

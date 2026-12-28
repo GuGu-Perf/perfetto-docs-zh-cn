@@ -75,6 +75,25 @@ data_sources: {
 
 或者，可以使用 `counter_names` 按名称选择 Counter。选择其中一种方式，不要两者同时使用。并非所有生产者都支持此方式——请检查 `GpuCounterDescriptor` 数据源描述符中的 `supports_counter_names`。`counter_names` 中可以使用 glob 模式按名称匹配多个 Counter；请检查描述符中的 `supports_counter_name_globs` 是否支持。
 
+每个 [GpuCounterSpec](/protos/perfetto/common/gpu_counter_descriptor.proto) 还可以告诉工具如何读取该 Counter：
+
+| 字段 | 用途 |
+|---|---|
+| `short_description` | 供 Counter 选择器和列表使用的单行纯文本 |
+| `description` | 完整描述。允许使用 Markdown |
+| `value_type` | 如何聚合样本：递增计数、单位时间速率、百分比、非百分比比率或瞬时值 |
+| `standard_counter` | Counter 的跨厂商标识。该 Counter 仍保留自己的 `counter_id` 和 `name` |
+
+生产者在 trace 中的每个 `GpuCounterSpec` 上填充这些字段（模式 1 下嵌入在第一个 `GpuCounterEvent` packet 中，模式 2 下位于 `InternedGpuCounterDescriptor` 中），并在通告可用 Counter 时填充到 `DataSourceDescriptor.gpu_counter_descriptor` 中。统计时钟周期的 Counter 使用 `MeasureUnit.CYCLE` 单位（在 `gpu_counter_track.unit` 中导入为 `'Cycle'`）。
+
+要在任意 GPU 上查找某个 Counter，请按 `standard_counter` 过滤，而不是按名称过滤：
+
+```sql
+SELECT id, name, unit
+FROM gpu_counter_track
+WHERE standard_counter = 'STANDARD_COUNTER_ACTIVE_CYCLES';
+```
+
 ### GPU 内存
 
 每个进程的总 GPU 内存使用量通过 ftrace 收集：
@@ -101,6 +120,31 @@ data_sources: {
     }
 }
 ```
+
+每个 `GpuRenderStageEvent` 是硬件队列上 GPU 工作的一个 Slice。sequence 的 interned data 描述了该事件所指的内容：
+
+- `InternedGraphicsContext` 给出进程（`pid`）和所用的 API。
+- `InternedGpuRenderStageSpecification` 给出阶段名称及其 `standard_stage`。
+
+`standard_stage` 用同一个 `StandardStage` 值在所有 GPU 上对工作进行分类，例如 `BINNING`、`RENDER`、`COMPUTE` 或 `TRANSFER`。阶段名称仍保持厂商特定。带有标准值（`UNSPECIFIED` 和 `CUSTOM` 以外的任何值）的阶段表示实际工作，且绝不会嵌套在另一个带标准值的阶段内部。
+
+`standard_stage` 由生产者设置。`InternedGpuRenderStageSpecification` 的 `category` 字段已弃用：当设置了 `standard_stage` 时，工具会按 `standard_stage` 对阶段分类并忽略 `category`。
+
+厂商特定的阶段使用 `CUSTOM`，扮演两种角色之一。子（child）阶段划分其父阶段的工作，例如 `RENDER` 阶段中的一次绘制调用（draw call）。包装（wrapper）阶段将其他阶段分组，例如一个 render pass 或一次 submission 中的各个阶段。两种角色都通过 `parent_event_id` 将子阶段链接到其父阶段，且都可以嵌套。在两种角色中，子阶段都位于父阶段的时间范围内：它不会在父阶段开始之前开始，也不会在父阶段结束之后结束。累加阶段时长时，请只累加带标准值的阶段，不要累加 `CUSTOM` 阶段：`CUSTOM` 阶段的时间不会单独计入。
+
+三个 ID 将阶段与应用程序的 Vulkan 调用关联起来：
+
+| 字段 | 连接的两端 |
+|---|---|
+| `submission_id` | 将阶段连接到产生它的 `VkQueueSubmit` 事件 |
+| `render_pass_instance_id` | 将一次 render pass 执行中带标准值的各个阶段连接起来 |
+| `command_instance_ids` | 将除 `BINNING` 和 `RENDER` 之外的阶段连接到它所服务的命令 |
+
+位于 render pass 之外的阶段（例如 `COMPUTE`、拷贝或 blit、加速结构构建，或 `OTHER`）不设置 `render_pass_instance_id`。在 `CUSTOM` 阶段上该字段是可选的；设置时，它是该阶段所属 render pass 执行的 ID。
+
+`BINNING` 和 `RENDER` 阶段将 `command_instance_ids` 留空并使用 `render_pass_instance_id`。服务于多个命令的阶段会逐一列出每个命令。当所服务的命令未知时，该字段也为空。在 `CUSTOM` 阶段上该字段是可选的；设置时，上述规则同样适用。
+
+pass ID 和命令 ID 仅在一次 submission 内唯一。请将它们与 `submission_id` 一起用作键。
 
 ### Vulkan 内存
 
@@ -339,14 +383,17 @@ WITH
     )) u
     JOIN gpu_counter_track gct ON gct.id = u.track_id
   ),
-  -- 运行时间最长的 5 个计算 kernel（render_stage_category 2 = COMPUTE）。
+  -- 运行时间最长的 5 个计算 kernel（standard_stage = 'STANDARD_STAGE_COMPUTE'，
+  -- 未设置时回退到旧版 render_stage_category = 2）。
   top_kernels AS (
     SELECT
       s.id, s.ts, s.dur, s.name,
       extract_arg(t.dimension_arg_set_id, 'ugpu') AS ugpu
     FROM gpu_slice s
     JOIN gpu_track t ON s.track_id = t.id
-    WHERE s.render_stage_category = 2 AND s.dur > 0
+    WHERE s.dur > 0
+      AND (s.standard_stage = 'STANDARD_STAGE_COMPUTE'
+           OR (s.standard_stage IS NULL AND s.render_stage_category = 2))
     ORDER BY s.dur DESC
     LIMIT 5
   )

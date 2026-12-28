@@ -197,6 +197,8 @@ perfetto -c config.bin -o trace_file.perfetto-trace
 
 - `max_file_size_bytes (uint64)`：如果设置，则在写入 N 字节后停止 trace 会话。用于限制 trace 的大小。
 
+- `persist_trace_across_reboots (bool)`：当为 true 时，如果设备在会话期间重启或关机，则会将 trace 文件保留在磁盘上，以便在下次启动时恢复。需要设置 `write_into_file: true`。仅限 Android（v59 / Android 26Q4+）。参见[跨重启保留 Trace](/docs/learning-more/android.md#persisting-traces-across-reboots)。
+
 有关长 trace 模式下的工作 trace 配置的完整示例，请参见 [`/test/configs/long_trace.cfg`](/test/configs/long_trace.cfg)。
 
 Summary:要捕获长 trace，只需设置 `write_into_file:true`，设置一个长的 `duration_ms`，并使用 32MB 或更大的内存缓冲区大小。

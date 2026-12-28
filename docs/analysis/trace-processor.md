@@ -189,6 +189,18 @@ if (!it.Status().ok()) {
 
 有关完整的迭代器 API，请参阅 [`iterator.h`](/include/perfetto/trace_processor/iterator.h) 中的注释。
 
+### 中断查询
+
+`InterruptQuery` 会停止在该实例上运行的查询，例如从 Ctrl-C 处理程序中调用。它可以从任何线程或信号处理程序中调用。
+
+正在运行的语句通常会在约一毫秒内停止；当每一行都做繁重的工作时（例如调用会自行运行查询的函数），则需要几毫秒。单个长操作（例如对大量行排序，或缓慢的 trace processor 函数）无法在中途停止：语句要等它结束才会停止，这可能需要数秒。
+
+查询的每条后续语句都会在开始前被停止，查询以"interrupted"错误失败，该错误可在迭代器的 `Status()` 中看到。
+
+正在运行的 `INCLUDE` 会先运行完成，因为中途停止它会让该模块在 trace 重新加载之前一直处于失败状态。查询会在它之后立即停止。`trace_processor_shell` 并不等待，但其 http server（为 UI 提供服务）例外：在其他情况下，中断（例如 Ctrl-C）会立即停止 `INCLUDE`，该模块随后便在 trace 重新加载之前一直失败。
+
+`InterruptQuery` 依赖 SQLite 的进度回调（progress handler）：如果构建 SQLite 时禁用了它们（`SQLITE_OMIT_PROGRESS_CALLBACK`，如 Chromium 中那样），它不会起任何作用。
+
 ### 其他功能
 
 `TraceProcessor` 类还提供：

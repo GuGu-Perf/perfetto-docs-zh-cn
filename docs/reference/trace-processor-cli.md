@@ -50,7 +50,9 @@ trace_processor help <command>
 | `--debuginfod-connect-timeout SECONDS` | 每个请求的连接超时。 | `5` |
 | `--debuginfod-stall-timeout SECONDS` | 传输速度低于每秒一字节并持续此时长时中止传输。 | `10` |
 
-仅设置 URL 并不会启用下载；配置了 `DEBUGINFOD_URLS` 但没有 `--debuginfod` 时，如果符号化仍留有未解析的帧，就会产生警告。本地符号路径和 Breakpad 文件会先被搜索，只有仍未解析的 build ID 才会被获取——先从缓存，再依次从每个服务器。下载的文件会与请求的 build ID 核对，并以原子方式发布到缓存。没有自动清除机制。`DEBUGINFOD_URLS` 和 `LLVM_SYMBOLIZER_OPTS` 会从 `llvm-symbolizer` 的环境中移除，使其无法自行下载。汇总信息会统计下载数、缓存命中数、没有服务器持有的 build ID 数和失败的查找数，并列出无法访问的服务器；`--verbose` 会列出为每个 mapping 尝试的每个服务器及未生效的原因。
+仅设置 URL 并不会启用下载；配置了 `DEBUGINFOD_URLS` 但没有 `--debuginfod` 时，如果符号化仍留有未解析的帧，就会产生警告。Perfetto 接受 URL 列表中的 `ima:enforcing` 和 `ima:ignore` 标记（token），但不执行 IMA 签名校验。当 debuginfod 与处于 `ima:enforcing` 的服务器一起使用时，会发出一条常规警告。
+
+本地符号路径和 Breakpad 文件会先被搜索，只有仍未解析的 build ID 才会被获取——先从缓存，再依次从每个服务器。下载的文件会与请求的 build ID 核对，并以原子方式发布到缓存。没有自动清除机制。`DEBUGINFOD_URLS` 和 `LLVM_SYMBOLIZER_OPTS` 会从 `llvm-symbolizer` 的环境中移除，使其无法自行下载。汇总信息会统计下载数、缓存命中数、没有服务器持有的 build ID 数和失败的查找数，并列出无法访问的服务器；`--verbose` 会列出为每个 mapping 尝试的每个服务器及未生效的原因。
 
 ## {#subcommands} 命令
 
@@ -230,6 +232,9 @@ trace_processor export perfetto -o archive.tar trace.pftrace
 # Static tables as standard Arrow files in a tar.
 trace_processor export arrow_tar -o tables.tar trace.pftrace
 
+# The same, with zstd-compressed Arrow buffers.
+trace_processor export arrow_zstd_tar -o tables_zstd.tar trace.pftrace
+
 # Static tables and views as a SQLite database.
 trace_processor export sqlite -o trace.db trace.pftrace
 ```
@@ -238,13 +243,14 @@ trace_processor export sqlite -o trace.db trace.pftrace
 
 - **`perfetto`** ：非空静态表的一个与版本耦合的归档。同一版本的新 trace processor 实例可以将其作为 trace 加载回来；不同版本或许能加载，但不保证。这是唯一可以重新加载的格式。
 - **`arrow_tar`** ：一个由标准 [Apache Arrow](https://arrow.apache.org/) 文件组成的 tar，每个静态注册的表一个文件，包括空表和隐式 ID 列。跨版本稳定且向前兼容，适合外部消费者（例如 pandas、Polars、pyarrow）。无法加载回 trace processor。
+- **`arrow_zstd_tar`** ：与 `arrow_tar` 相同，但每个 Arrow 缓冲区都使用 Arrow 标准的缓冲区压缩方式以 zstd 压缩，通常小 4-6 倍。pyarrow、pandas、Polars 和 DuckDB 可直接读取；Apache Arrow JS 需要先注册 zstd 编解码器。需要带有 zstd 支持的 trace processor 构建，预编译二进制文件即具备该支持。
 - **`sqlite`** ：静态注册的表加上该 trace 的视图，作为一个任何 SQLite 工具都能读取的 SQLite 数据库。
 
 标志：
 
 - `-o, --output FILE`：输出文件路径（必需）。
 
-这三种格式导出的都是静态注册的表；只有 `sqlite` 还包含视图。session 期间创建的运行时表（例如 `CREATE PERFETTO TABLE`）不会被导出。导出以流式写入磁盘，因此即使 trace 很大，内存使用也保持有界。面向任务的配方参见[导出 trace 数据](/docs/getting-started/command-line-analysis.md#export-trace-data)。
+所有格式导出的都是静态注册的表；只有 `sqlite` 还包含视图。session 期间创建的运行时表（例如 `CREATE PERFETTO TABLE`）不会被导出。导出以流式写入磁盘，因此即使 trace 很大，内存使用也保持有界。面向任务的配方参见[导出 trace 数据](/docs/getting-started/command-line-analysis.md#export-trace-data)。
 
 ### {#subcommand-convert} `convert`：更改 trace 格式
 

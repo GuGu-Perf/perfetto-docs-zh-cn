@@ -24,7 +24,9 @@
     "PerfettoSQL Pipe Operator Implementation Notes": "PerfettoSQL pipe 运算符实现说明",
     "Googler Features": "Googler 特性",
     "Android Trace Analysis Cookbook": "Android Trace 分析实战指南",
-    "Android Analysis Cookbooks": "Android Trace 分析实战指南"
+    "Android Analysis Cookbooks": "Android Trace 分析实战指南",
+    "correlation ID": "关联 ID",
+    "state track": "状态轨道"
   },
   "phrases": {
     "feature": "特性",

@@ -96,6 +96,7 @@ trace 打开，并对结果进行 dry-run，以便在 trace 无法干净合并�
 ```bash
 trace_processor export perfetto -o archive.tar trace.pftrace
 trace_processor export arrow_tar -o tables.tar trace.pftrace
+trace_processor export arrow_zstd_tar -o tables_zstd.tar trace.pftrace
 trace_processor export sqlite -o trace.db trace.pftrace
 ```
 
@@ -106,10 +107,15 @@ trace_processor export sqlite -o trace.db trace.pftrace
   [Apache Arrow](https://arrow.apache.org/)
   文件，打包在一个 tar 中。在 trace processor 各版本间稳定，适合用
   pandas、Polars 或 pyarrow 进行分析。无法加载回 trace processor。
+- **`arrow_zstd_tar`**: 与 `arrow_tar` 相同，但每个 Arrow buffer 都使用
+  Arrow 的标准缓冲区压缩机制以 zstd 压缩，体积通常缩小为原来的 1/4 到
+  1/6。pyarrow、pandas、Polars 和 DuckDB 可以直接读取；Apache Arrow JS
+  需要先注册 zstd 编解码器。需要构建时带 zstd 支持的 trace processor，
+  预构建二进制文件已包含该支持。
 - **`sqlite`**: 静态注册的表加上该 trace 的视图，作为一个任何 SQLite
   工具都能打开的 SQLite 数据库文件。
 
-这三种格式导出的都是静态注册的表；只有 `sqlite` 还包含视图。session
+所有这些格式导出的都是静态注册的表；只有 `sqlite` 还包含视图。session
 期间创建的运行时表（例如 `CREATE PERFETTO TABLE`）不会被导出。标志和
 格式详情见
 [trace_processor CLI 参考](/docs/reference/trace-processor-cli.md#subcommand-export)。

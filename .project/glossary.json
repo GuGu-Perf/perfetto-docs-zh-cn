@@ -138,9 +138,7 @@
       "en": "Track",
       "zh": "轨道",
       "translate": false,
-      "forbidden": [
-        "轨道"
-      ]
+      "forbidden": []
     },
     {
       "en": "Slice Group",

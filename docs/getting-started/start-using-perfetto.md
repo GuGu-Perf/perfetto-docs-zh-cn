@@ -90,9 +90,11 @@ TAB: AOSP/OEM/合作伙伴平台开发者
   - **教程**：[采集和分析系统 trace](/docs/getting-started/system-tracing.md)
   - **参考**：[CPU 调度数据源](/docs/data-sources/cpu-scheduling.md)（通常是理解交互和组件状态的关键）
 
-- **如何在我的代码中看到详细的执行流程和状态？** 要了解代码库（应用或平台服务）中特定操作的时序和序列，请通过插桩（`android.os.Trace` 或 ATrace NDK）添加自定义 trace 点。这些在 trace 中显示为不同的 slice，帮助你调试逻辑流程和测量内部持续时间。
+- **如何在我的代码中看到详细的执行流程和状态？** 要了解代码库中特定操作的时序和序列，请通过插桩添加自定义 trace 点。在 Android 平台服务上，请使用官方支持的 Perfetto Java SDK（`dev.perfetto.sdk`）或 C SDK（随着旧版 `atrace` 迁移到它们，二者即将成为默认方式）。对于 Play Store 应用，请使用 [`androidx.tracing`](https://developer.android.com/jetpack/androidx/releases/tracing)。这些内容在 trace 中显示为 slice、counter 和状态，帮助你调试逻辑流程和测量内部持续时间。
 
-  - **教程**：[使用 atrace 对 Android 代码进行插桩](/docs/getting-started/atrace.md)
+  - **教程（Android 平台 Java SDK，推荐）**：[使用 Java SDK 采集 trace（Android）](/docs/getting-started/java-sdk.md)
+  - **教程（Android 原生 C/C++ 服务，推荐）**：[使用 C SDK 采集 trace](/docs/getting-started/c-sdk.md)
+  - **教程（旧版 atrace）**：[使用 atrace 对 Android 代码进行插桩](/docs/getting-started/atrace.md)
   - **参考**：[ATrace 数据源](/docs/data-sources/atrace.md)
 
 - **如何使用 bugreport 或 logcat 等现有诊断文件？** Perfetto 工具通常可以处理常见的 Android 诊断输出，让你利用其可视化和分析功能。
@@ -186,8 +188,10 @@ Perfetto 与 Linux 内核深度集成，为内核开发者提供了强大的工�
 以下是 Perfetto 可以提供帮助的方式：
 
 - **如何使用 Perfetto 对我的 C/C++ 代码进行插桩？** Perfetto 提供了一个低开销的 SDK，用于对用户空间代码进行插桩。这允许你添加自定义事件来理解代码执行流程。
-  - **教程**：[使用 Perfetto 采集应用内 trace](/docs/getting-started/in-app-tracing.md)
-  - **参考**：[Tracing SDK](/docs/instrumentation/tracing-sdk.md)
+  - **教程（推荐）**：[使用 C SDK 采集 trace](/docs/getting-started/c-sdk.md)
+  - **教程（C SDK 应用 + 系统）**：[使用 C SDK 采集应用和系统 trace](/docs/getting-started/c-sdk-system-tracing.md)
+  - **教程（C++ SDK，维护模式）**：[使用 Perfetto 采集应用内 trace（C++ SDK）](/docs/getting-started/in-app-tracing.md)
+  - **概述**：[Perfetto Tracing SDK](/docs/instrumentation/tracing-sdk.md)
 
 - **如何优化我的应用的 CPU 使用？** 如果你的应用是 CPU 密集型或你想优化其在 Linux 上的 CPU 消耗，Perfetto 可以捕获 CPU profile。这有助于精确定位消耗最多 CPU 周期的具体函数，指导你的优化工作。
 
@@ -199,12 +203,12 @@ Perfetto 与 Linux 内核深度集成，为内核开发者提供了强大的工�
 
 ## {#rust-developers} Rust 开发者
 
-如果你正在开发 Rust 应用程序，社区维护的 Perfetto Rust SDK 允许你对代码进行插桩、采集 trace 并与 Perfetto tracing 服务集成。它支持标准的 Rust `tracing` crate 以及直接的 Perfetto track event 宏。
+如果你正在开发 Rust 应用程序，社区维护的 Perfetto Rust SDK（由 [David Reveman](https://github.com/dreveman) 和其他 Meta 工程师维护）允许你对代码进行插桩、采集 trace 并与 Perfetto tracing 服务集成。它支持标准的 Rust `tracing` crate 以及直接的 Perfetto track event 宏。
 
 - **如何为我的 Rust 应用添加 Perfetto tracing？** Rust SDK 提供 track event 宏、`#[tracefn]` proc macro 用于自动函数插桩，以及 `tracing-subscriber` Layer 用于将 Rust `tracing` 生态系统桥接到 Perfetto。
 
-  - **教程**：[使用 Rust SDK 采集 Trace](/docs/getting-started/rust-sdk.md)
-  - **参考**：[crates.io 上的 Rust SDK](https://crates.io/crates/perfetto-sdk)
+  - **教程**：[使用 Rust SDK 采集 trace](/docs/getting-started/rust-sdk.md)
+  - **参考**：[Rust SDK API 参考](/docs/reference/rust-sdk-api.md) 和 [crates.io](https://crates.io/crates/perfetto-sdk)
 
 ## {#chromium-developers} Chromium 开发者
 
@@ -236,7 +240,7 @@ Perfetto 强大的 UI 和 Trace Processor 不仅限于 Perfetto 自己采集的 
 
 1.  **采集丰富的 Timeline 数据：** Perfetto 提供了相当高性能的 [Tracing SDK](/docs/instrumentation/tracing-sdk.md)，并与系统级数据源（如 Linux/Android 上的 ftrace）深度集成。这允许你捕获来自你的应用程序和/或其运行系统的详细、时间相关的事件。
 
-    - **创造性思考：** 你的问题是否可以通过对你的 C/C++ 代码进行插桩并在 Timeline 上记录事件来理解？我们的[使用 Perfetto 采集应用内 trace 教程](/docs/getting-started/in-app-tracing.md) 展示了如何做。
+    - **创造性思考：** 你的问题是否可以通过对你的 C/C++、Java 或 Rust 代码进行插桩并在 Timeline 上记录事件来理解？请从我们的 [C SDK 指南](/docs/getting-started/c-sdk.md) 开始，或浏览 [Tracing SDK 概述](/docs/instrumentation/tracing-sdk.md)。
     - 你是否正在使用产生时间戳数据的现有系统？它可能可以转换为 Perfetto 理解的格式。请参阅我们的[自定义数据转换指南](/docs/getting-started/converting.md)。
 
 2.  **强大的 Timeline 可视化（无需编码）：** [Perfetto UI](/docs/visualization/perfetto-ui.md) 旨在直观地探索大型复杂 trace。你可以导航 Timeline、放大到纳秒级细节、检查事件属性以及关联不同进程和硬件组件之间的活动，所有这些都通过图形界面完成，无需编写任何代码。Track 过滤、展开/折叠进程线程以及可视化事件流等功能帮助你了解系统正在做什么。

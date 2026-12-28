@@ -4,9 +4,9 @@
 
 #### 总结
 
-- `include/perfetto/tracing/` 中的公共 C+- API 大部分是稳定的，但在 2020 年期间可能偶尔在编译时中断。
-- `include/perfetto/ext/` 中的 C+- API 仅限内部，仅供 Chromium 使用。
-- 用于 trace 共享库的新 C API/ABI 正在 `include/perfetto/public` 中开发。它尚未稳定。
+- `include/perfetto/public/` 中的 C API/ABI（`libperfetto_c`）是面向新 C 和 C++ 代码的推荐 SDK 接口面，也是 Java 和 Rust 绑定的共同基础。我们会尽量避免有意的破坏性变更。不过，在 27Q1 年底达到 ABI 稳定之前，仍可能偶尔出现编译时或 ABI 破坏。参见[选择 tracing SDK](/docs/instrumentation/choosing-an-sdk.md)与 [tracing SDK 的工作原理](/docs/instrumentation/sdk-architecture.md)。
+- `include/perfetto/tracing/` 中的公共 C++ API 处于维护模式（没有计划中的新特性，也没有活跃开发），面向现有的 C++ SDK 和 Chromium 代码库。
+- `include/perfetto/ext/` 中的 C++ API 仅限内部，仅供 Chromium 使用。
 - trace 协议 ABI 基于 protobuf-over-UNIX-socket 和共享内存。它是长期稳定的，并在两个方向上保持兼容性（旧服务 - 较新的客户端，反之亦然）。
 - [DataSourceDescriptor][data_source_descriptor.proto]、[DataSourceConfig][data_source_config.proto] 和 [TracePacket][trace-packet-ref] proto 在更新时保持向后兼容，除非消息被标记为实验性。Trace Processor 处理导入较旧的 trace 格式。
 - trace 文件和 trace 协议中都没有版本号，并且永远不会有版本号。在必要时使用功能标志。
@@ -31,7 +31,7 @@
 
 Track Event API 和自定义数据源都旨在作为公共 API。
 
-WARNING: 团队仍在迭代此 API 接口。虽然我们尽量避免有意破坏，但在更新库时可能会偶尔遇到一些编译时中断。接口预计到 2020 年底稳定下来。
+NOTE: 对于新的 C 和 C++ 代码库，请优先使用 `include/perfetto/public/` 中的 C SDK（参见[选择 tracing SDK](/docs/instrumentation/choosing-an-sdk.md)）。下方的 C++ Client API 处于维护模式，没有计划中的新特性，也没有活跃开发。
 
 ### 生产者/消费者 API(内部)
 
@@ -294,7 +294,7 @@ Perfetto C++ 客户端库仅以静态库和单源合并 SDK 的形式可用（�
 
 维护跨数百个内联函数和共享库的 C++ ABI 极其昂贵，并且极有可能以极其微妙的方式中断。因此，团队暂时排除了共享库分发。
 
-正在开发新的 C 客户端库 API/ABI，但它尚未稳定。
+对于共享库分发和跨 ABI 边界的场景，请使用 C SDK（`libperfetto_c`，头文件位于 `include/perfetto/public/`）。它的运行时被隔离在一层 C ABI（`include/perfetto/public/abi/`）之后。我们会尽量避免有意的破坏性变更。不过，在 27Q1 年底实现完整 C ABI 稳定之前，仍可能偶尔出现编译时或 ABI 破坏。参见 [tracing SDK 的工作原理](/docs/instrumentation/sdk-architecture.md#c-sdk-layers)和 [C SDK API 与宏参考](/docs/reference/c-sdk-api.md)。
 
 [cli_lib]: /docs/instrumentation/tracing-sdk.md
 [selinux_producer]: https://cs.android.com/search?q=perfetto_producer%20f:sepolicy.*%5C.te&sq=

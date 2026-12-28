@@ -41,3 +41,17 @@ JSON trace 格式被视为遗留 trace 格式，并在尽力而为的基础上�
 ## 能否在一条时间线上同时打开多个 trace？
 
 可以。在 UI 中，使用"打开多个 trace 文件"（或选择/拖放多个文件）：对话框让你配置它们如何合并到共享时间线上。从命令行，将 trace 的 ZIP 或 TAR 归档文件传递给 `trace_processor`。参见[在 UI 中合并 trace](/docs/visualization/merging-traces.md) 和[从命令行合并 trace](/docs/analysis/merging-traces.md)。
+
+## {#trace-relative-timestamps} 为什么 SQL 中的 `ts` 时间戳这么大？如何获取相对于 trace 的时间戳？
+
+在 Trace Processor SQL 表中，`ts` 值是 trace 主时钟域中的原始纳秒时间戳——在 Linux 和 Android 上通常是 `CLOCK_BOOTTIME`（自设备启动以来的时间）——而不是像 Perfetto UI 时间线那样从 `0` 开始。
+
+要计算相对于 trace 起点的时间戳，请减去 `trace_start()` 这一 prelude 函数：
+
+```sql
+SELECT ts - trace_start() AS rel_ts, dur, name
+FROM slice
+LIMIT 10;
+```
+
+有关更多细节（包括格式化时间码以及转换单位或时钟域），请参见[时间戳](/docs/analysis/perfetto-sql-getting-started.md#timestamps)。

@@ -97,7 +97,8 @@ export default class implements PerfettoPlugin {
   static onActivate(app: App): void {
     // 在应用启动时调用一次
     console.log('MyPlugin::onActivate()');
-    // 注意：插件很少需要这个钩子，因为大多数插件对 trace 细节感兴趣。因此，这个函数通常可以省略。
+    // 注意：插件很少需要这个钩子，因为大多数
+    // 插件对 trace 细节感兴趣。因此，这个函数通常可以省略。
   }
 
   constructor(trace: Trace) {
@@ -1526,10 +1527,11 @@ export default class MySettingsPlugin implements PerfettoPlugin {
 
 `Analytics` 接口提供以下方法：
 
-- `logEvent(category: TraceCategories | null, event: string): void`：记录特定事件。
-  - `category`：可以是预定义的 `TraceCategories` 之一（例如，
-    `'Trace Actions'`、`'Record Trace'`、`'User Actions'`）或 `null` 用于一般插件事件。如果你的插件操作不适合预定义的类别，建议使用 `null` 或非常具体的事件字符串，以避免污染一般指标。
-  - `event`：描述事件的字符串（例如，"MyPlugin:FeatureUsed"、
+- `logEvent(event: BasicAnalyticsEvent): void`：记录特定事件。插件以
+  `{kind: 'action', category, action}` 的形式记录操作：
+  - `category`（可选）：`'Trace Actions'`、`'Record Trace'` 或
+    `'User Actions'` 之一。如果你的插件操作不适合这些类别，建议省略它，或使用非常具体的操作字符串，以避免污染一般指标。
+  - `action`：描述事件的字符串（例如，"MyPlugin:FeatureUsed"、
     "MyPlugin:SpecificActionCompleted"）。
 - `logError(err: ErrorDetails): void`：记录错误。
   - `err`：一个 `ErrorDetails` 对象，通常包括错误消息，可以包括 stack trace 或其他上下文。
@@ -1545,13 +1547,17 @@ export default class implements PerfettoPlugin {
 
   static onActivate(app: App): void {
     if (app.analytics.isEnabled()) {
-      app.analytics.logEvent(null, `${this.id}:Activated`);
+      app.analytics.logEvent({kind: 'action', action: `${this.id}:Activated`});
     }
   }
 
   async onTraceLoad(trace: Trace): Promise<void> {
     if (trace.analytics.isEnabled()) {
-      trace.analytics.logEvent('User Actions', `${this.id}:TraceLoaded`);
+      trace.analytics.logEvent({
+        kind: 'action',
+        category: 'User Actions',
+        action: `${this.id}:TraceLoaded`,
+      });
     }
 
     // 记录自定义操作的示例
@@ -1562,7 +1568,10 @@ export default class implements PerfettoPlugin {
     try {
       // ... 一些插件逻辑 ...
       if (analytics.isEnabled()) {
-        analytics.logEvent(null, `${MyAnalyticsPlugin.id}:SomeActionSuccess`);
+        analytics.logEvent({
+          kind: 'action',
+          action: `${MyAnalyticsPlugin.id}:SomeActionSuccess`,
+        });
       }
     } catch (e) {
       if (analytics.isEnabled()) {
@@ -1805,6 +1814,43 @@ export default class TraceProcessorTrackPlugin implements PerfettoPlugin {
 ```
 
 通过声明依赖，插件可以相互构建，创建一个更模块化和可扩展的系统。
+
+## 特性归因
+
+插件级别的使用归因（屏幕共享、指针活动、点击和命令）会针对每个插件自动跟踪。如果一个插件提供多个不同的特性，而你想按子特性细分使用情况，可以通过两种方式添加可选的 feature 标签：
+
+1. **在注册描述符上：**在注册 command、tab、selection tab（`AreaSelectionTab`、`TrackEventSelectionTab`、`SelectionTab`）、side panel tab、sidebar item、status bar item、omnibox mode、page 或 track 时传入 `feature: featureName('...')`。
+
+   ```ts
+   import {featureName} from '../../base/feature_name';
+
+   trace.commands.registerCommand({
+     id: 'com.example.MyPlugin#showSummary',
+     name: 'Show summary',
+     feature: featureName('summary_tab'),
+     callback: () => {},
+   });
+   ```
+
+2. **在 Mithril view 内部：**用 `FeatureArea` 包裹一个子树。它会渲染一个携带 `data-feature` 的 `display: contents` 元素，因此在不影响布局的情况下添加标签。
+
+   ```ts
+   import m from 'mithril';
+   import {featureName} from '../../base/feature_name';
+   import {FeatureArea} from '../../widgets/feature_area';
+
+   m(FeatureArea, {name: featureName('summary_tab/cpu_chart')}, m(CpuChart));
+   ```
+
+### 命名规则与嵌套
+
+- `featureName()` 只接受编译期固定的字符串字面量；TypeScript 会拒绝动态字符串或模板插值，因此 trace 数据不会泄漏到 feature 标签中。
+- 使用以 `/` 分隔的小写 `snake_case` 路径段（例如 `estimates_tab` 或 `estimates_tab/cpu_chart`），长度最多 100 个字符。
+- 当同一插件内嵌套多个 `FeatureArea` 组件时，最内层的标签生效。feature 标签绝不会跨入由其他插件拥有的 UI。
+
+### 在本地验证标签
+
+启用 **"Development: ownership attribution overlay"** 标志——在 `#!/flags` 上，重新加载 UI，并从命令面板运行 **"Debug: Toggle ownership attribution overlay"** 这个命令。带标签的区域会在屏幕方框、图例表和光标读数中以 `<pluginId>/<feature>` 形式显示。
 
 ## 默认插件
 
