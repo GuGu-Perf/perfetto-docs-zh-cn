@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>C SDK API 与宏参考 - Perfetto Tracing Docs</title>
+  <meta property="og:title" content="C SDK API 与宏参考 - Perfetto Tracing Docs">
+  <meta property="og:site_name" content="Perfetto">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en">
+  <meta property="og:url" content="https://perfetto.dev/docs/reference/c-sdk-api">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <link rel="canonical" href="https://perfetto.dev/docs/reference/c-sdk-api">
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,500,600,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Roboto+Mono" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="/perfetto-docs-zh-cn/assets/style.css">
+  <link rel="stylesheet" href="/perfetto-docs-zh-cn/assets/tomorrow-night.css">
+  <link rel="shortcut icon" href="/perfetto-docs-zh-cn/assets/favicon.png" />
+
+  <script type="text/javascript" src="/perfetto-docs-zh-cn/assets/script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    
+    <a href="/perfetto-docs-zh-cn/docs/">
+      <img src="/perfetto-docs-zh-cn/assets/brand.png">
+      <span class="brand-docs">Docs</span>
+    </a>
+    
+  </div>
+  <a href="#toggle" class="menu"><i class="material-icons-round">menu</i></a>
+
+  
+    <div id="search">
+      <input id="search-box" type="text" placeholder="Search" autocomplete="off">
+      <div id="search-res"></div>
+    </div>
+    <a href="/perfetto-docs-zh-cn/">Home</a>
+  
+  
+  
+  <a href="/perfetto-docs-zh-cn/blog/">Blog</a>
+  
+  
+  <a href="/perfetto-docs-zh-cn/docs/community.html">Community</a>
+  <a href="https://ui.perfetto.dev/">Trace Viewer</a>
+  <a href="https://github.com/google/perfetto">GitHub</a>
+</header>
+<div class="docs">
+  <nav class="nav">
+    <ul>
+<li><p><a href="#">概述</a></p>
+<ul>
+<li><a href="/perfetto-docs-zh-cn/docs/">什么是 Perfetto？</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/tracing-101.html">什么是 Tracing？</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/getting-started/start-using-perfetto.html">如何开始使用 Perfetto？</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/community.html">社区与获取帮助</a></li>
+</ul>
+</li>
+<li><p><a href="#">快速入门</a></p>
+<ul>
+<li><p><a href="#">教程</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/system-tracing.html">系统 Tracing</a></li>
+<li class="tag-sdk tag-linux tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/c-sdk.html">C SDK</a></li>
+<li class="tag-sdk tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/java-sdk.html">Java SDK（Android）</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/getting-started/rust-sdk.html">Rust SDK</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/getting-started/c-sdk-system-tracing.html">C SDK：应用与系统 Tracing</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/getting-started/in-app-tracing.html">应用内 Tracing（C++ SDK）</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/memory-profiling.html">Memory Profiling</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/cpu-profiling.html">CPU Profiling</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/atrace.html">使用 atrace 插桩</a></li>
+<li class="tag-linux tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/ftrace.html">使用 ftrace 插桩</a></li>
+<li class="tag-chrome"><a href="/perfetto-docs-zh-cn/docs/getting-started/chrome-tracing.html">录制 Chrome Trace</a></li>
+<li class="tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/other-formats.html">导入其他格式</a></li>
+<li class="tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/converting.html">转换为 Perfetto 格式</a></li>
+</ul>
+</li>
+<li><p><a href="#">实战指南</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/local-android-trace-recording.html">本地录制 Android Trace</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/android-trace-analysis.html">分析 Android Trace</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/command-line-analysis.html">从命令行分析 trace</a></li>
+<li class="tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/linux-cookbook.html">Linux 上的 Tracing</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/periodic-trace-snapshots.html">采集周期性 Trace 快照</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/using-ai.html">在 Perfetto 中使用 AI</a></li>
+</ul>
+</li>
+<li><p><a href="#">案例研究</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/case-studies/memory.html">调试内存使用</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/case-studies/scheduling-blockages.html">调度阻塞</a></li>
+</ul>
+</li>
+<li><p><a href="#">贡献</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/getting-started.html">快速入门</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/common-tasks.html">常见任务</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#">深入学习</a></p>
+<ul>
+<li><p><a href="#">概念</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk"><a href="/perfetto-docs-zh-cn/docs/concepts/service-model.html">服务模型</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/concepts/buffers.html">缓冲区和数据流</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/concepts/config.html">Trace 配置</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/concepts/clock-sync.html">时钟同步</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/concepts/merging-traces.html">Trace 合并</a></li>
+<li class="tag-android tag-linux tag-sdk"><a href="/perfetto-docs-zh-cn/docs/concepts/concurrent-tracing-sessions.html">并发 Tracing 会话</a></li>
+</ul>
+</li>
+<li><p><a href="#">采集</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/learning-more/tracing-in-background.html">后台 Tracing</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/learning-more/android.html">高级 Android Tracing</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/learning-more/symbolization.html">符号化与反混淆</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/previous-boot-trace.html">跨重启 Tracing</a></li>
+<li class="tag-sdk tag-android tag-perf"><a href="/perfetto-docs-zh-cn/docs/instrumentation/extensions.html">自定义 Proto Extensions</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/heapprofd-api.html">heapprofd API</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/learning-more/multi-machine-tracing.html">多机器记录</a></li>
+</ul>
+</li>
+<li><p><a href="#">数据源</a></p>
+<ul>
+<li><p><a href="#">系统</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/cpu-scheduling.html">CPU 调度</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/syscalls.html">系统调用</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/cpu-freq.html">CPU 调频</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/funcgraph.html">内核函数图追踪</a></li>
+<li class="tag-android tag-linux tag-perf"><a href="/perfetto-docs-zh-cn/docs/data-sources/gpu.html">GPU</a></li>
+</ul>
+</li>
+<li><p><a href="#">内存</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/memory-counters.html">内存 Counter</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/native-heap-profiler.html">Allocation Profiler</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/java-heap-profiler.html">ART Heap Dump</a></li>
+</ul>
+</li>
+<li><p><a href="#">Android</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/atrace.html">ATrace</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/android-log.html">Logcat</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/frametimeline.html">Frame Timeline</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/battery-counters.html">电池与功耗</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/android-game-intervention-list.html">Android Game Interventions</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/android-aflags.html">Android Aflags</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/video-frames.html">屏幕录制</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#">Tracing SDK</a></p>
+<ul>
+<li class="tag-sdk tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/instrumentation/tracing-sdk.html">概览</a></li>
+<li class="tag-sdk tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/instrumentation/choosing-an-sdk.html">选择 SDK</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/slices-and-annotations.html">Slice、Instant 与调用栈</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/counters-and-states.html">计数器与状态轨道</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/tracks-flows-and-correlation.html">Track、Flow 与关联</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/custom-data-sources-and-protos.html">类型化 Proto 与数据源</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/production-and-migration.html">配置、测试与迁移</a></li>
+<li class="tag-sdk tag-contrib"><a href="/perfetto-docs-zh-cn/docs/instrumentation/sdk-architecture.html">SDK 的工作原理</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/cpp-sdk-migration-and-legacy.html">从 C++ 迁移到 C SDK</a></li>
+<li class="tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/instrumentation/track-events.html">Track Events（C++ SDK）</a></li>
+</ul>
+</li>
+<li><p><a href="#">可视化</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/perfetto-ui.html">Perfetto UI</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/merging-traces.html">在 UI 中合并 trace</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/data-explorer.html">Data Explorer</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/flamegraphs.html">火焰图与调用树</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/large-traces.html">打开大型 Trace</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/deep-linking-to-perfetto-ui.html">深度链接</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/embedding-the-ui.html">嵌入 Perfetto UI</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/analysis/debug-tracks.html">调试 Track</a></p></li>
+<li class="tag-android"><p><a href="/perfetto-docs-zh-cn/docs/visualization/heap-dump-explorer.html">Heap Dump 浏览器</a></p></li>
+<li class="tag-android tag-linux"><p><a href="/perfetto-docs-zh-cn/docs/visualization/memscope.html">Memscope 与 Memory Overview</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/google-drive.html">Google Drive 集成</a></p></li>
+<li><p><a href="#">扩展 UI</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/extending-the-ui.html">概述</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/ui-automation.html">UI 自动化</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/commands-automation-reference.html">命令参考</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/extension-servers.html">扩展服务器</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/googler-features.html">Googler 特性</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#">Trace 分析</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/analysis/getting-started.html">快速入门</a></p></li>
+<li><p><a href="#">PerfettoSQL</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-getting-started.html">快速入门</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-syntax.html">语法</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/stdlib-docs.html">标准库</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/style-guide.html">样式指南</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-backcompat.html">向后兼容性</a></li>
+</ul>
+</li>
+<li><p><a href="#">Trace Processor</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/trace-processor.html">C++ 库</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/trace-processor-python.html">Python 库</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/batch-trace-processor.html">批量 Trace Processor</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/merging-traces.html">从命令行合并 trace</a></li>
+</ul>
+</li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/analysis/trace-summary.html">Trace 汇总</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><p><a href="/perfetto-docs-zh-cn/docs/quickstart/traceconv.html">从 Perfetto 转换</a></p></li>
+</ul>
+</li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/faq.html">FAQ</a></p></li>
+</ul>
+</li>
+<li><p><a href="#">深入探索</a></p>
+<ul>
+<li><p><a href="#">命令行工具</a></p>
+<ul>
+<li><a href="/perfetto-docs-zh-cn/docs/reference/trace-processor-cli.html">trace_processor</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/perfetto-cli.html">perfetto</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/traced.html">traced</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/traced_probes.html">traced_probes</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/heap_profile-cli.html">heap_profile</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/tracebox.html">tracebox</a></li>
+</ul>
+</li>
+<li><p><a href="#">参考</a></p>
+<ul>
+<li><p><a href="#">Proto</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/reference/trace-config-proto.html">Trace Config</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/reference/trace-packet-proto.html">Trace Packet</a></li>
+</ul>
+</li>
+<li><p><a href="#">PerfettoSQL</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/sql-tables.html">Prelude 表</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/builtin.html">内置函数</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/sql-stats.html">Stats 表</a></li>
+</ul>
+</li>
+<li><p><a href="#">Tracing SDK</a></p>
+<ul>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/c-sdk-api.html">C SDK API</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/java-sdk-api.html">Java SDK API（Android）</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/rust-sdk-api.html">Rust SDK API</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/track-event-config.html">TrackEvent 配置与 SQL Schema</a></li>
+</ul>
+</li>
+<li class="tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/reference/synthetic-track-event.html">合成 Track Event</a></p></li>
+<li class="tag-android tag-linux"><p><a href="/perfetto-docs-zh-cn/docs/reference/kernel-track-event.html">内核 Track Event</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/reference/perfetto-manifest.html">Trace Manifest 格式</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/extension-server-protocol.html">扩展服务器协议</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/embedding-api-reference.html">嵌入 API</a></p></li>
+<li class="tag-android"><p><a href="/perfetto-docs-zh-cn/docs/reference/android-version-notes.html">Android 版本说明</a></p></li>
+</ul>
+</li>
+<li><p><a href="#">高级主题</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/concepts/detached-mode.html">分离模式</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/interceptors.html">拦截器</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/analysis/metrics.html">旧版（v1）指标</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/deployment/multi-machine-architecture.html">多机架构</a></li>
+<li class="tag-android tag-perf"><a href="/perfetto-docs-zh-cn/docs/deployment/deploying-bigtrace-on-a-single-machine.html">BigTrace（单机）</a></li>
+<li class="tag-android tag-perf"><a href="/perfetto-docs-zh-cn/docs/deployment/deploying-bigtrace-on-kubernetes.html">Kubernetes 上的 BigTrace</a></li>
+</ul>
+</li>
+<li><p><a href="#">贡献</a></p>
+<ul>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/build-instructions.html">构建</a></p></li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/testing.html">测试</a></p></li>
+<li><p><a href="#">UI 开发</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/ui-getting-started.html">快速入门</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/ui-plugins.html">插件</a></li>
+</ul>
+</li>
+<li><p><a href="#">发布</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/sdk-releasing.html">SDK 发布</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/python-releasing.html">Python 发布</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/visualization/perfetto-ui-release-process.html">UI 发布</a></li>
+</ul>
+</li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/become-a-committer.html">成为提交者</a></p></li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/chrome-branches.html">Chrome 分支</a></p></li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/sqlite-upgrade-guide.html">SQLite 升级</a></p></li>
+</ul>
+</li>
+<li><p><a href="#">设计文档</a></p>
+<ul>
+<li><p><a href="#">核心</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/api-and-abi.html">API 和 ABI 接口</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/life-of-a-tracing-session.html">Tracing 会话的生命周期</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/security-model.html">安全模型</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/trace-buffer.html">Trace Buffer V2</a></li>
+</ul>
+</li>
+<li><p><a href="#">基础设施</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/protozero.html">ProtoZero</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/lock-free-task-runner.html">LockFreeTaskRunner</a></li>
+</ul>
+</li>
+<li><p><a href="#">Trace Processor</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/trace-processor-architecture.html">架构</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/batch-trace-processor.html">批量 Trace Processor</a></li>
+</ul>
+</li>
+<li><p><a href="#">UI</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/data-explorer-architecture.html">数据浏览器架构</a></li>
+</ul>
+</li>
+<li><p><a href="#">Profiling</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/heapprofd-design.html">Heapprofd 设计</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/heapprofd-wire-protocol.html">Heapprofd 线路协议</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/heapprofd-sampling.html">Heapprofd 采样</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/pprof-support.html">pprof 支持</a></li>
+</ul>
+</li>
+<li><p><a href="#">其他</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/checkpoint-atoms.html">Statsd Checkpoint Atom</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/continuous-integration.html">Perfetto CI</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+
+  <main class="md-content" data-md-file="/perfetto-docs-zh-cn/docs/reference/c-sdk-api.html">
+    <h1>C SDK API 与宏参考</h1><p class="callout note">NOTE: C SDK 将其运行时隐藏在位于 <code>include/perfetto/public/abi/</code> 的 C ABI 之后。我们会尽量避免有意的破坏性变更，但在 27Q1 年底达成完整 ABI 稳定之前，仍可能偶尔出现编译期或 ABI 层面的破坏性变更。</p>
+<h2><a name="distribution" class="anchor" href="#distribution"></a> 分发方式、构建目标与编译标志</h2><h3><a name="-c-sdk-" class="anchor" href="#-c-sdk-"></a>使用 C SDK 的方式</h3><ul>
+<li>合并发布归档（在 Perfetto 之外使用时推荐）。下载 <code>perfetto-c-sdk-src.zip</code>——从最新的 <a href="https://github.com/google/perfetto/releases/latest">GitHub release</a> 获取，或在代码 checkout 中运行 <code>tools/gen_amalgamated --sdk c --output sdk/perfetto</code>，将 <code>perfetto_c.cc</code> 加入你的构建，并 <code>#include &quot;perfetto_c.h&quot;</code>。</li>
+<li>GN（仓库内）。依赖 <code>//src/shared_lib:libperfetto_c</code> 与 <code>//include/perfetto/public</code>，并 include <code>perfetto/public/</code> 下的头文件。</li>
+<li>Bazel。在根 <code>BUILD</code> 文件中依赖 <code>//:libperfetto_c</code>（或仅需要头文件时使用 <code>//:libperfetto_c_headers</code>）。</li>
+<li>Android Soong。在 <code>Android.bp</code> 中依赖 <code>libperfetto_c</code>（共享或静态库）。</li>
+</ul>
+<h3><a name="-" class="anchor" href="#-"></a>构建与平台标志</h3><ul>
+<li>编译用于构建共享库版 <code>libperfetto_c</code> 的目标文件时，定义 <code>PERFETTO_SDK_SHLIB_IMPLEMENTATION</code>（在合并版 <code>perfetto_c.cc</code> 中定义 <code>PERFETTO_SDK_SHLIB</code> 会自动设置它）。在动态链接的调用方上定义 <code>PERFETTO_SDK_SHLIB</code>，使 <code>PERFETTO_SDK_EXPORT</code> 在 Windows 上展开为 <code>dllimport</code>。</li>
+<li>在 Linux 上，为纯 <code>.c</code> 文件传入 <code>-std=gnu11</code>（或 <code>-std=c11 -D_GNU_SOURCE</code>），使 glibc 的 <code>&lt;unistd.h&gt;</code> 为 PerfettoGetThreadId 声明 <code>syscall()</code>。</li>
+<li>在 Windows 上，调用方文件需按 C++17 编译，因为 MSVC 的纯 C 编译缺少 C11 <code>&lt;stdatomic.h&gt;</code>。</li>
+<li>对于可选编解码器，将定义了 <code>PERFETTO_SDK_ENABLE_ZLIB</code>、<code>PERFETTO_SDK_ENABLE_ZSTD</code> 或 <code>PERFETTO_SDK_ENABLE_RE2</code> 的 <code>perfetto_sdk_config.h</code> 放到 include 路径上，并链接 <code>-lz</code>、<code>-lzstd</code> 或 <code>-lre2</code>。参见<a href="/perfetto-docs-zh-cn/docs/instrumentation/production-and-migration.html#packaging">可选编解码器</a>。</li>
+</ul>
+<h2><a name="producer" class="anchor" href="#producer"></a> Producer API</h2><p>头文件：<code>producer.h</code>、<code>abi/producer_abi.h</code>、<code>abi/backend_type.h</code>。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PERFETTO_BACKEND_IN_PROCESS</code> / <code>PERFETTO_BACKEND_SYSTEM</code></td>
+<td>后端位标志（<code>1 &lt;&lt; 0</code> 表示进程内服务，<code>1 &lt;&lt; 1</code> 表示系统 <code>traced</code> daemon）。用按位 OR 组合。</td>
+</tr>
+<tr>
+<td><code>struct PerfettoProducerInitArgs</code></td>
+<td>持有 <code>backends</code> 与 <code>shmem_size_hint_kb</code>（4 KiB 的整数倍，最大 32 MiB）。用 <code>PERFETTO_PRODUCER_INIT_ARGS_INIT()</code> 初始化。</td>
+</tr>
+<tr>
+<td><code>PerfettoProducerInit</code></td>
+<td>接受 <code>args</code> 并初始化所请求的后端。之后可以再次调用以添加另一个后端，已初始化的后端保持不变并忽略其参数。</td>
+</tr>
+<tr>
+<td><code>PerfettoProducerActivateTrigger</code></td>
+<td>接受 <code>(name, ttl_ms)</code>，在所有已初始化的后端上激活一个命名触发器。对以 NULL 结尾的数组，请配合 <code>(names, ttl_ms)</code> 使用 <code>PerfettoProducerActivateTriggers</code>。</td>
+</tr>
+<tr>
+<td><code>PerfettoProducerBackendInitArgs*</code></td>
+<td>传递给 <code>PerfettoProducerInProcessInit</code> 或 <code>PerfettoProducerSystemInit</code> 的底层 ABI 参数（<code>Create</code>、<code>Destroy</code>、<code>SetShmemSizeHintKb</code>、<code>SetMachineId</code>）。对已初始化的后端，每次 init 调用都是 no-op，但仍允许之后添加另一个后端。在多机器合并（<code>trace_all_machines: true</code>）场景下设置 <code>machine_id</code>。</td>
+</tr>
+</tbody></table>
+<!-- TODO(sashwinbalaji): add support for machine_id directly on struct PerfettoProducerInitArgs in producer.h. -->
+
+<h2><a name="categories" class="anchor" href="#categories"></a> 类别</h2><p>头文件：<code>te_category_macros.h</code>、<code>track_event.h</code>、<code>abi/track_event_abi.h</code>。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PerfettoTeInit()</code></td>
+<td>注册 <code>track_event</code> 数据源。幂等且线程安全。在 PerfettoProducerInit 之后调用。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_CATEGORIES_DECLARE</code></td>
+<td>接受 <code>(MACRO)</code>。在头文件中为 X-macro 列表 <code>C(var, &quot;name&quot;, &quot;desc&quot;[, &quot;tag1&quot;, ...])</code>（每个类别 0 到 4 个 tag）声明 <code>extern struct PerfettoTeCategory</code> 全局变量。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_CATEGORIES_DEFINE</code></td>
+<td>接受 <code>(MACRO)</code>。定义类别结构体。放在一个 <code>.c</code> 或 <code>.cc</code> 翻译单元中。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_REGISTER_CATEGORIES</code></td>
+<td>接受 <code>(MACRO)</code>。注册 <code>MACRO</code> 中的所有类别，并用 PerfettoTePublishCategories 发布元数据。在 PerfettoTeInit 之后调用一次。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_UNREGISTER_CATEGORIES</code></td>
+<td>接受 <code>(MACRO)</code>。注销所有类别并重新发布。需先让所有线程停止在该类别上调用 <code>PERFETTO_TE</code>，因为注销会在重置 <code>cat-&gt;enabled</code> 之前销毁 <code>cat-&gt;impl</code>。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_IS_CATEGORY_ENABLED</code></td>
+<td>接受 <code>(CAT)</code>。relaxed 原子检查。只要有活跃 session 启用了 <code>CAT</code>，就返回 <code>true</code>。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_DYNAMIC_CATEGORY</code></td>
+<td>在 <code>PERFETTO_TE</code> 中作为 <code>CAT</code> 传入，与携带运行时类别名称的 <code>PERFETTO_TE_DYNAMIC_CATEGORY_STRING</code> 搭配使用。</td>
+</tr>
+<tr>
+<td><code>PerfettoTeCategoryRegister</code> / <code>Unregister</code></td>
+<td>手动注册单个类别。之后调用 PerfettoTePublishCategories。</td>
+</tr>
+<tr>
+<td><code>PerfettoTeCategorySetCallback</code></td>
+<td>接受 <code>(cat, cb, user_arg)</code>。当匹配的实例启动或停止时，触发 <code>cb(impl, inst_id, created, global_state_changed, user_arg)</code>（对已活跃的 session 也会立即触发）。</td>
+</tr>
+</tbody></table>
+<!-- TODO(sashwinbalaji): add support for exported visibility macros (PERFETTO_TE_CATEGORIES_DECLARE_EXPORTED / DEFINE_EXPORTED), more than 4 tags per category, and a PERFETTO_TE_DISABLE compile-out macro. -->
+
+<h2><a name="te-macros" class="anchor" href="#te-macros"></a> TrackEvent 发射宏</h2><p>头文件：<code>te_macros.h</code>。</p>
+<h3><a name="--2" class="anchor" href="#--2"></a>主宏与事件类型</h3><table>
+<thead>
+<tr>
+<th>宏</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PERFETTO_TE(CAT, EVENT_TYPE, ...)</code></td>
+<td>C11 与 C++17。若 <code>CAT</code> 已启用，则发射一个 track event。未启用时跳过对参数的求值。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_SCOPED(CAT, PERFETTO_TE_SLICE(NAME), ...)</code></td>
+<td>仅限 C++17。立即发射 <code>SLICE_BEGIN</code>，作用域退出时发射 <code>SLICE_END</code>。不要传入 track 相关的附加参数，因为析构函数总是在默认线程 track 上闭合。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_SLICE_BEGIN(NAME)</code></td>
+<td>开始一个名为 <code>const char* NAME</code> 的 slice（<code>PERFETTO_TE_TYPE_SLICE_BEGIN = 1</code>）。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_SLICE_END()</code></td>
+<td>结束目标 track 上最内层已打开的 slice（<code>PERFETTO_TE_TYPE_SLICE_END = 2</code>）。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_INSTANT(NAME)</code></td>
+<td>发射一个零时长的瞬时事件（<code>PERFETTO_TE_TYPE_INSTANT = 3</code>）。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_COUNTER()</code></td>
+<td>发射一个 Counter 样本（<code>PERFETTO_TE_TYPE_COUNTER = 4</code>）。需与计数器轨道附加参数以及 <code>INT_COUNTER</code> 或 <code>DOUBLE_COUNTER</code> 搭配。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_STATE(VALUE)</code></td>
+<td>将状态轨道更新为 <code>const char* VALUE</code>（<code>PERFETTO_TE_TYPE_STATE = 5</code>）。<code>NULL</code> 或 <code>&quot;&quot;</code> 会清除回空闲状态。</td>
+</tr>
+</tbody></table>
+<!-- TODO(sashwinbalaji): add support for pure-C scoped slices, track-aware PERFETTO_TE_SCOPED, and PERFETTO_TE_SCOPED_FN(__func__) in te_macros.h. -->
+
+<h3><a name="-counter-" class="anchor" href="#-counter-"></a>调试注解与 Counter 数值</h3><table>
+<thead>
+<tr>
+<th>宏</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PERFETTO_TE_ARG_BOOL(NAME, VAL)</code></td>
+<td>布尔（<code>bool</code>）调试注解。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_ARG_INT64(NAME, VAL)</code></td>
+<td>有符号 64 位整数（<code>int64_t</code>）调试注解。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_ARG_UINT64(NAME, VAL)</code></td>
+<td>无符号 64 位整数（<code>uint64_t</code>）调试注解。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_ARG_DOUBLE(NAME, VAL)</code></td>
+<td>浮点（<code>double</code>）调试注解。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_ARG_STRING(NAME, VAL)</code></td>
+<td>以 NUL 结尾的字符串（<code>const char*</code>）调试注解。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_ARG_POINTER(NAME, VAL)</code></td>
+<td>指针（<code>uintptr_t</code>）调试注解。用 <code>(uintptr_t)ptr</code> 转换指针。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_INT_COUNTER(VAL)</code></td>
+<td>供 <code>PERFETTO_TE_COUNTER()</code> 使用的有符号 <code>int64_t</code> 值。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_DOUBLE_COUNTER(VAL)</code></td>
+<td>供 <code>PERFETTO_TE_COUNTER()</code> 使用的浮点 <code>double</code> 值。</td>
+</tr>
+</tbody></table>
+<h3><a name="track-track" class="anchor" href="#track-track"></a>Track 与嵌套 track</h3><ul>
+<li><code>PERFETTO_TE_REGISTERED_TRACK(&amp;track)</code> 使用通过 PerfettoTeNamedTrackRegister、PerfettoTeCounterTrackRegister 或 PerfettoTeStateTrackRegister 注册的 track。</li>
+<li><code>PERFETTO_TE_NAMED_TRACK(NAME, ID, PARENT_UUID)</code> 发射一个内联命名的 slice track（<code>is_name_static</code> 为 <code>false</code>）。</li>
+<li><code>PERFETTO_TE_COUNTER_TRACK(NAME, PARENT_UUID)</code> 发射一个带默认 CounterDescriptor 的内联计数器轨道。</li>
+<li><code>PERFETTO_TE_STATE_TRACK(NAME, PARENT_UUID)</code> 发射一个带默认 StateDescriptor 的内联状态轨道。</li>
+<li><code>PERFETTO_TE_PROTO_TRACK(UUID, ...)</code> 发射一个用 TrackDescriptor 的 <code>PERFETTO_TE_PROTO_FIELD_*</code> 字段描述的内联自定义 track。</li>
+<li><code>PERFETTO_TE_NESTED_TRACKS(...)</code> 定义一个由 <code>PERFETTO_TE_NESTED_TRACK_*</code> 项构成的层级，从最外层父项到最内层目标。链从全局根 <code>uuid = 0</code> 开始，因此除非你想要一个跨进程共享的全局 track，否则应把 <code>PROCESS</code>、<code>THREAD</code> 或 <code>REGISTERED</code> 放在最前面：<ul>
+<li><code>PERFETTO_TE_NESTED_TRACK_PROCESS()</code> / <code>_THREAD()</code> 将链根植于进程或当前线程（必须放在最前面）。</li>
+<li><code>PERFETTO_TE_NESTED_TRACK_REGISTERED(&amp;track)</code> 在嵌套链中插入一个已注册的 track。</li>
+<li><code>PERFETTO_TE_NESTED_TRACK_NAMED(NAME, ID)</code> 添加一个命名的 track 层级。</li>
+<li><code>PERFETTO_TE_NESTED_TRACK_NAMED_ORDERED(NAME, ID, RANK, ORDERING)</code> 添加一个带 <code>sibling_order_rank</code> 与 <code>PERFETTO_TE_HL_CHILD_ORDERING_*</code>（<code>UNKNOWN</code>、<code>LEXICOGRAPHIC</code>、<code>CHRONOLOGICAL</code>、<code>EXPLICIT</code>）的命名层级。</li>
+<li><code>PERFETTO_TE_NESTED_TRACK_NAMED_MERGED(NAME, ID, BEHAVIOR, KEY_STR, KEY_INT)</code> 添加一个带 <code>PERFETTO_TE_HL_SIBLING_MERGE_BEHAVIOR_*</code>（<code>UNSPECIFIED</code>、<code>BY_TRACK_NAME</code>、<code>NONE</code>、<code>BY_SIBLING_MERGE_KEY</code>）与合并键的命名层级。</li>
+<li><code>PERFETTO_TE_NESTED_TRACK_COUNTER(NAME)</code> 添加一个嵌套的计数器轨道层级。在其前面放上 <code>PERFETTO_TE_NESTED_TRACK_PROCESS()</code> 或 <code>_THREAD()</code>，使 Counter 不会跨进程全局合并。</li>
+<li><code>PERFETTO_TE_NESTED_TRACK_PROTO(ID, ...)</code> 添加一个由任意 TrackDescriptor proto 字段描述的嵌套 track 层级。</li>
+</ul>
+</li>
+</ul>
+<!-- TODO(sashwinbalaji): add support for PERFETTO_TE_NESTED_TRACK_STATE(NAME) and PERFETTO_TE_NESTED_TRACK_NAMED_EX (combining ordering and merging) in te_macros.h. -->
+
+<h3><a name="flow-id-proto-" class="anchor" href="#flow-id-proto-"></a>Flow、关联 ID、时间戳、控制与 proto 字段</h3><table>
+<thead>
+<tr>
+<th>宏</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PERFETTO_TE_FLOW</code></td>
+<td>接受 <code>(flow)</code>。启动或延续一个因果 flow（<code>struct PerfettoTeFlow</code>）。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_TERMINATING_FLOW</code></td>
+<td>接受 <code>(flow)</code>。终止一个因果 flow，使其 ID 可以复用。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_CORRELATION_ID</code></td>
+<td>接受 <code>(uint64_val)</code>。设置 <code>TrackEvent.correlation_id</code>（在 SQL 中格式化为 <code>tp:#&lt;uint64&gt;</code>）。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_CORRELATION_ID_STR</code></td>
+<td>接受 <code>(cstr_val)</code>。设置 <code>TrackEvent.correlation_id_str</code>。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_TIMESTAMP</code></td>
+<td>接受 <code>(ts)</code>。用 <code>struct PerfettoTeTimestamp</code> 覆盖事件时间戳。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_FLUSH()</code></td>
+<td>立即刷新当前线程的共享内存 chunk。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_NO_INTERN()</code></td>
+<td>将事件名内联发射，不插入 InternMap。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_DYNAMIC_CATEGORY_STRING</code></td>
+<td>接受 <code>(name)</code>。为 <code>PERFETTO_TE_DYNAMIC_CATEGORY</code> 提供运行时类别名。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_PROTO_FIELDS(...)</code></td>
+<td>使用 <code>PERFETTO_TE_PROTO_FIELD_CSTR</code>、<code>BYTES</code>、<code>VARINT</code>、<code>ZIGZAG</code>、<code>FIXED32</code>、<code>FIXED64</code>、<code>FLOAT</code>、<code>DOUBLE</code> 与 <code>NESTED</code> 追加类型化的 TrackEvent 字段。</td>
+</tr>
+</tbody></table>
+<!-- TODO(sashwinbalaji): add support for PERFETTO_TE_PROTO_FIELD_CSTR_INTERNED in te_macros.h (ABI enum PERFETTO_TE_HL_PROTO_TYPE_CSTR_INTERNED already exists). -->
+
+<h3><a name="-raw-proto-abi" class="anchor" href="#-raw-proto-abi"></a>实验性 raw-proto 发射 ABI</h3><p>头文件：<code>abi/track_event_abi.h</code>、<code>abi/track_event_hl_abi.h</code>。Java SDK 等语言绑定使用这些实验性（非 ABI 稳定）入口点，将预序列化的 TrackEvent protobuf 字节直接传入 <code>libperfetto_c</code>。</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PerfettoTeCategoryImplGetEventFormats(cat)</code></td>
+<td>返回 <code>cat</code> 当前生效的 <code>PERFETTO_TE_EVENT_FORMAT_*</code> 位掩码；类别被禁用或为 <code>NULL</code> 时返回 <code>0</code>。</td>
+</tr>
+<tr>
+<td><code>PERFETTO_TE_HL_MAX_RAW_PROTO_EVENT_SIZE</code></td>
+<td>对 <code>raw_proto_fields_size + name_size</code> 施加 <code>1024u * 1024u</code>（1 MiB）上限。</td>
+</tr>
+<tr>
+<td><code>PerfettoTeHlEmitWithFormatsImpl(...)</code></td>
+<td>带校验的多格式发射路径：检查输入，并以一个共享时间戳写入活跃 session。</td>
+</tr>
+<tr>
+<td><code>PerfettoTeHlEmitRawProtoImpl(...)</code></td>
+<td>面向可信 raw-proto 调用方的快速路径。跳过 release 校验，不支持自定义时间戳、flush 或动态类别。</td>
+</tr>
+</tbody></table>
+<h2><a name="tracks-flows-time" class="anchor" href="#tracks-flows-time"></a> Track 注册、flow 与时间戳</h2><p>头文件：<code>track_event.h</code>。已注册 track 相关函数接受一个用 <code>*ParamsDefault()</code> 初始化的参数结构体（零初始化与默认值等价）：</p>
+<ul>
+<li><code>struct PerfettoTeTrackParams</code>（<code>PerfettoTeTrackParamsDefault()</code>）持有 <code>is_name_static</code>、<code>description</code>、<code>sibling_order_rank</code>、<code>child_ordering</code>、<code>sibling_merge_behavior</code>、<code>sibling_merge_key_str</code> 与 <code>sibling_merge_key_int</code>。</li>
+<li><code>struct PerfettoTeNamedTrackParams</code> 与 <code>struct PerfettoTeStateTrackParams</code> 内嵌 <code>struct PerfettoTeTrackParams track</code>。</li>
+<li><code>struct PerfettoTeCounterTrackParams</code> 内嵌 <code>struct PerfettoTeTrackParams track</code>，另有 <code>type</code>（BuiltinCounterType）、<code>categories</code> / <code>num_categories</code>、<code>unit</code>（CounterDescriptor_Unit）、<code>unit_name</code>、<code>unit_multiplier</code>、<code>is_incremental</code> 与 <code>y_axis_share_key</code>。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>签名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PerfettoTeGlobalTrackUuid</code> / <code>ProcessTrackUuid</code> / <code>ThreadTrackUuid</code></td>
+<td><code>uint64_t ...(void)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeNamedTrackUuid</code></td>
+<td><code>uint64_t ...(const char* name, uint64_t id, uint64_t parent_uuid)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeCounterTrackUuid</code> / <code>StateTrackUuid</code></td>
+<td><code>uint64_t ...(const char* name, uint64_t parent_uuid)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeNamedTrackRegister</code></td>
+<td><code>void ...(struct PerfettoTeRegisteredTrack* t, const char* name, uint64_t id, uint64_t parent_uuid, struct PerfettoTeNamedTrackParams params)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeCounterTrackRegister</code></td>
+<td><code>void ...(struct PerfettoTeRegisteredTrack* t, const char* name, uint64_t parent_uuid, struct PerfettoTeCounterTrackParams params)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeStateTrackRegister</code></td>
+<td><code>void ...(struct PerfettoTeRegisteredTrack* t, const char* name, uint64_t parent_uuid, struct PerfettoTeStateTrackParams params)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeRegisteredTrackUnregister</code></td>
+<td><code>void ...(struct PerfettoTeRegisteredTrack* t)</code>（释放描述符缓冲区）</td>
+</tr>
+<tr>
+<td><code>PerfettoTeGlobalFlow</code> / <code>ProcessScopedFlow</code></td>
+<td><code>struct PerfettoTeFlow ...(uint64_t id)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeNamedGlobalFlow</code> / <code>NamedProcessScopedFlow</code></td>
+<td><code>struct PerfettoTeFlow ...(uint64_t id, const char* named_scope)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTeGetTimestamp</code></td>
+<td><code>struct PerfettoTeTimestamp PerfettoTeGetTimestamp(void)</code></td>
+</tr>
+</tbody></table>
+<p><code>enum PerfettoTeTimestampType</code> 中的时钟 ID：<code>MONOTONIC</code>（3）、<code>BOOT</code>（6）、<code>INCREMENTAL</code>（64）、<code>ABSOLUTE</code>（65）。</p>
+<h2><a name="data-source" class="anchor" href="#data-source"></a> 自定义数据源 API</h2><p>头文件：<code>data_source.h</code>、<code>abi/data_source_abi.h</code>。声明 <code>static struct PerfettoDs my_ds = PERFETTO_DS_INIT();</code>，填写 <code>struct PerfettoDsParams params = PerfettoDsParamsDefault();</code>，再用 <code>PerfettoDsRegister(&amp;my_ds, &quot;name&quot;, params)</code> 注册。</p>
+<table>
+<thead>
+<tr>
+<th><code>PerfettoDsParams</code> 字段</th>
+<th>说明（除特别说明外默认为 <code>NULL</code> / <code>0</code>）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>on_setup_cb</code></td>
+<td><code>void* (*)(ds, inst_id, ds_config, ds_config_size, user_arg, args)</code></td>
+</tr>
+<tr>
+<td><code>on_start_cb</code></td>
+<td><code>void (*)(ds, inst_id, user_arg, inst_ctx, args)</code></td>
+</tr>
+<tr>
+<td><code>on_stop_cb</code></td>
+<td><code>void (*)(ds, inst_id, user_arg, inst_ctx, args)</code>（异步停止需调用 PerfettoDsOnStopArgsPostpone 与 PerfettoDsStopDone）</td>
+</tr>
+<tr>
+<td><code>on_destroy_cb</code></td>
+<td><code>void (*)(ds, user_arg, inst_ctx)</code>（没有 <code>inst_id</code> 参数）</td>
+</tr>
+<tr>
+<td><code>on_flush_cb</code></td>
+<td><code>void (*)(ds, inst_id, user_arg, inst_ctx, args)</code>（支持 Postpone/FlushDone、GetReason、GetCloneTarget）</td>
+</tr>
+<tr>
+<td><code>will_clear_incremental_state_cb</code></td>
+<td><code>void (*)(ds, inst_id, user_arg, inst_ctx, args)</code></td>
+</tr>
+<tr>
+<td><code>on_create_tls_cb</code> / <code>on_delete_tls_cb</code></td>
+<td>每线程自定义状态，通过 PerfettoDsGetCustomTls 访问</td>
+</tr>
+<tr>
+<td><code>on_create_incr_cb</code> / <code>on_delete_incr_cb</code> / <code>on_clear_incr_cb</code></td>
+<td>每线程增量状态，通过 PerfettoDsGetIncrementalState 访问</td>
+</tr>
+<tr>
+<td><code>user_arg</code></td>
+<td>传给每个回调的不透明指针</td>
+</tr>
+<tr>
+<td><code>buffer_exhausted_policy</code></td>
+<td>默认 <code>DROP</code>（0）。还有 <code>STALL_AND_ABORT</code>（1）与 <code>STALL_AND_DROP</code>（2）。设置 <code>buffer_exhausted_policy_configurable = true</code> 可让 DataSourceConfig 覆盖它。</td>
+</tr>
+<tr>
+<td><code>will_notify_on_stop</code></td>
+<td>默认 <code>true</code>。声明支持 NotifyDataSourceStopped 确认。</td>
+</tr>
+<tr>
+<td><code>protovm_program</code> / <code>protovm_program_size</code></td>
+<td>附加到描述符的可选 ProtoVM 字节码。</td>
+</tr>
+</tbody></table>
+<p>Tracing 循环辅助工具：<code>PERFETTO_DS_TRACE(ds, ctx)</code>、<code>PERFETTO_DS_TRACE_BREAK(ds, ctx)</code>、<code>PerfettoDsTracerPacketBegin</code>、<code>PerfettoDsTracerPacketEnd</code>、<code>PerfettoDsTracerFlush</code>、<code>PerfettoDsTracerGetDropCount</code>、<code>PerfettoDsImplGetInstanceLocked</code> / <code>ReleaseInstanceLocked</code>、<code>PerfettoDsGetDefaultClockId</code> 与 <code>PerfettoDsGetTimestamp</code>。</p>
+<h2><a name="tracing-session" class="anchor" href="#tracing-session"></a> Tracing session API</h2><p>头文件：<code>tracing_session.h</code>、<code>abi/tracing_session_abi.h</code>。</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>签名</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PerfettoTracingSessionCreate</code></td>
+<td><code>struct PerfettoTracingSessionImpl* ...(PerfettoBackendTypes backend)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionSetup</code></td>
+<td><code>void ...(session, void* cfg_begin, size_t cfg_len)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionSetStopCb</code></td>
+<td><code>void ...(session, PerfettoTracingSessionStopCb cb, void* user_arg)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionStartAsync</code> / <code>StartBlocking</code></td>
+<td><code>void ...(session)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionStopAsync</code> / <code>StopBlocking</code></td>
+<td><code>void ...(session)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionFlushAsync</code></td>
+<td><code>void ...(session, uint32_t timeout_ms, PerfettoTracingSessionFlushCb cb, void* user_arg)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionFlushBlocking</code></td>
+<td><code>bool ...(session, uint32_t timeout_ms)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionReadTraceBlocking</code></td>
+<td><code>void ...(session, PerfettoTracingSessionReadCb cb, void* user_arg)</code></td>
+</tr>
+<tr>
+<td><code>PerfettoTracingSessionDestroy</code></td>
+<td><code>void ...(session)</code></td>
+</tr>
+</tbody></table>
+<!-- TODO(sashwinbalaji): add support for streaming in-process traces directly to an OS file descriptor in tracing_session_abi.h. -->
+
+<h2><a name="ll-api" class="anchor" href="#ll-api"></a> 底层 TrackEvent API</h2><p>头文件：<code>track_event.h</code>、<code>abi/track_event_ll_abi.h</code>。</p>
+<ul>
+<li>迭代：PerfettoTeLlBeginSlowPath、PerfettoTeLlNext、PerfettoTeLlBreak、PerfettoTeLlDynCatEnabled。</li>
+<li>写入 packet：PerfettoTeLlPacketBegin、PerfettoTeLlPacketEnd、PerfettoTeLlFlushPacket、PerfettoTeLlWriteTimestamp。</li>
+<li>Interning：PerfettoTeLlTrackSeen、PerfettoTeLlIntern、PerfettoTeLlInternContextInit / StartIfNeeded / Destroy、PerfettoTeLlInternRegisteredCat、PerfettoTeLlInternEventName、PerfettoTeLlInternDbgArgName、PerfettoTeLlWriteRegisteredCat、PerfettoTeLlWriteDynamicCat、PerfettoTeLlWriteEventName、PerfettoTeLlWriteInternedEventName。</li>
+</ul>
+<h2><a name="protozero" class="anchor" href="#protozero"></a> ProtoZero C、heap buffer 与捆绑的 .pzc.h 头文件</h2><p>实用头文件包括 <code>abi/heap_buffer.h</code>（PerfettoHeapBufferCreate、CopyInto、Destroy）、<code>pb_msg.h</code>、<code>pb_msg_writer.h</code> 与 <code>pb_decoder.h</code>（PerfettoPbDecoderParseField）。其他辅助头文件包括 <code>pb_packed.h</code>、<code>pb_utils.h</code>、<code>pb_macros.h</code>、<code>thread_utils.h</code>（PerfettoGetThreadId）、<code>fnv1a.h</code>（PerfettoFnv1a）与 <code>compiler.h</code>。</p>
+<p><code>include/perfetto/public/protos/</code> 下有 20 个生成的 <code>.pzc.h</code> proto 头文件。其中 19 个列在 <code>include/perfetto/public/protos/BUILD.gn</code> 中，并自动嵌入合并版 <code>perfetto_c.h</code>（<code>trace/clock_snapshot.pzc.h</code> 目前仅在仓库内）：</p>
+<ul>
+<li><code>common/</code>：<code>builtin_clock.pzc.h</code>、<code>data_source_descriptor.pzc.h</code>、<code>semantic_type.pzc.h</code>。</li>
+<li><code>config/</code>：<code>data_source_config.pzc.h</code>、<code>trace_config.pzc.h</code>、<code>protovm/protovm_config.pzc.h</code>、<code>track_event/track_event_config.pzc.h</code>。</li>
+<li><code>trace/</code>：<code>trace.pzc.h</code>、<code>trace_packet.pzc.h</code>、<code>test_event.pzc.h</code>、<code>trigger.pzc.h</code>、<code>interned_data/interned_data.pzc.h</code>、<code>profiling/inline_callstack.pzc.h</code>，以及仅在仓库内的 <code>clock_snapshot.pzc.h</code>。</li>
+<li><code>trace/track_event/</code>：<code>counter_descriptor.pzc.h</code>、<code>debug_annotation.pzc.h</code>、<code>state_descriptor.pzc.h</code>、<code>track_descriptor.pzc.h</code>、<code>track_dimension.pzc.h</code>、<code>track_event.pzc.h</code>。</li>
+</ul>
+<!-- TODO(sashwinbalaji): add trace/clock_snapshot.pzc.h to include/perfetto/public/protos/BUILD.gn so it is embedded in amalgamated perfetto_c.h. -->
+
+  </main>
+
+  <section class="toc"></section>
+
+  
+<footer class="site-footer">
+  <p class="footer-notice">
+    Except as otherwise noted, the content of this page is licensed under the
+    <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons
+    Attribution 4.0 License</a>, and code samples are licensed
+    under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0
+    License</a>. Java is a registered trademark of Oracle and/or its affiliates.
+  </p>
+  <ul>
+    <li><a href="//creativecommons.org/licenses/by/4.0/">Site CC BY 4.0</a></li>
+    <li><a href="//www.google.com/intl/en/policies/privacy/">Privacy</a></li>
+  </ul>
+</footer>
+</div>
+
+</body>
+</html>

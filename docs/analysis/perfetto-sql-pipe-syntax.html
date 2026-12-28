@@ -1,0 +1,3309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PerfettoSQL pipe 语法参考 - Perfetto Tracing Docs</title>
+  <meta property="og:title" content="PerfettoSQL pipe 语法参考 - Perfetto Tracing Docs">
+  <meta property="og:site_name" content="Perfetto">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en">
+  <meta property="og:url" content="https://perfetto.dev/docs/analysis/perfetto-sql-pipe-syntax">
+
+
+
+
+  <meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <link rel="canonical" href="https://perfetto.dev/docs/analysis/perfetto-sql-pipe-syntax">
+  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,500,600,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Roboto+Mono" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="/perfetto-docs-zh-cn/assets/style.css">
+  <link rel="stylesheet" href="/perfetto-docs-zh-cn/assets/tomorrow-night.css">
+  <link rel="shortcut icon" href="/perfetto-docs-zh-cn/assets/favicon.png" />
+
+  <script type="text/javascript" src="/perfetto-docs-zh-cn/assets/script.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    
+    <a href="/perfetto-docs-zh-cn/docs/">
+      <img src="/perfetto-docs-zh-cn/assets/brand.png">
+      <span class="brand-docs">Docs</span>
+    </a>
+    
+  </div>
+  <a href="#toggle" class="menu"><i class="material-icons-round">menu</i></a>
+
+  
+    <div id="search">
+      <input id="search-box" type="text" placeholder="Search" autocomplete="off">
+      <div id="search-res"></div>
+    </div>
+    <a href="/perfetto-docs-zh-cn/">Home</a>
+  
+  
+  
+  <a href="/perfetto-docs-zh-cn/blog/">Blog</a>
+  
+  
+  <a href="/perfetto-docs-zh-cn/docs/community.html">Community</a>
+  <a href="https://ui.perfetto.dev/">Trace Viewer</a>
+  <a href="https://github.com/google/perfetto">GitHub</a>
+</header>
+<div class="docs">
+  <nav class="nav">
+    <ul>
+<li><p><a href="#">概述</a></p>
+<ul>
+<li><a href="/perfetto-docs-zh-cn/docs/">什么是 Perfetto？</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/tracing-101.html">什么是 Tracing？</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/getting-started/start-using-perfetto.html">如何开始使用 Perfetto？</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/community.html">社区与获取帮助</a></li>
+</ul>
+</li>
+<li><p><a href="#">快速入门</a></p>
+<ul>
+<li><p><a href="#">教程</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/system-tracing.html">系统 Tracing</a></li>
+<li class="tag-sdk tag-linux tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/c-sdk.html">C SDK</a></li>
+<li class="tag-sdk tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/java-sdk.html">Java SDK（Android）</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/getting-started/rust-sdk.html">Rust SDK</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/getting-started/c-sdk-system-tracing.html">C SDK：应用与系统 Tracing</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/getting-started/in-app-tracing.html">应用内 Tracing（C++ SDK）</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/memory-profiling.html">Memory Profiling</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/cpu-profiling.html">CPU Profiling</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/atrace.html">使用 atrace 插桩</a></li>
+<li class="tag-linux tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/ftrace.html">使用 ftrace 插桩</a></li>
+<li class="tag-chrome"><a href="/perfetto-docs-zh-cn/docs/getting-started/chrome-tracing.html">录制 Chrome Trace</a></li>
+<li class="tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/other-formats.html">导入其他格式</a></li>
+<li class="tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/converting.html">转换为 Perfetto 格式</a></li>
+</ul>
+</li>
+<li><p><a href="#">实战指南</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/local-android-trace-recording.html">本地录制 Android Trace</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/getting-started/android-trace-analysis.html">分析 Android Trace</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/command-line-analysis.html">从命令行分析 trace</a></li>
+<li class="tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/linux-cookbook.html">Linux 上的 Tracing</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/getting-started/periodic-trace-snapshots.html">采集周期性 Trace 快照</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/getting-started/using-ai.html">在 Perfetto 中使用 AI</a></li>
+</ul>
+</li>
+<li><p><a href="#">案例研究</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/case-studies/memory.html">调试内存使用</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/case-studies/scheduling-blockages.html">调度阻塞</a></li>
+</ul>
+</li>
+<li><p><a href="#">贡献</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/getting-started.html">快速入门</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/common-tasks.html">常见任务</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#">深入学习</a></p>
+<ul>
+<li><p><a href="#">概念</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk"><a href="/perfetto-docs-zh-cn/docs/concepts/service-model.html">服务模型</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/concepts/buffers.html">缓冲区和数据流</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/concepts/config.html">Trace 配置</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/concepts/clock-sync.html">时钟同步</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/concepts/merging-traces.html">Trace 合并</a></li>
+<li class="tag-android tag-linux tag-sdk"><a href="/perfetto-docs-zh-cn/docs/concepts/concurrent-tracing-sessions.html">并发 Tracing 会话</a></li>
+</ul>
+</li>
+<li><p><a href="#">采集</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/learning-more/tracing-in-background.html">后台 Tracing</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/learning-more/android.html">高级 Android Tracing</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/learning-more/symbolization.html">符号化与反混淆</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/previous-boot-trace.html">跨重启 Tracing</a></li>
+<li class="tag-sdk tag-android tag-perf"><a href="/perfetto-docs-zh-cn/docs/instrumentation/extensions.html">自定义 Proto Extensions</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/heapprofd-api.html">heapprofd API</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/learning-more/multi-machine-tracing.html">多机器记录</a></li>
+</ul>
+</li>
+<li><p><a href="#">数据源</a></p>
+<ul>
+<li><p><a href="#">系统</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/cpu-scheduling.html">CPU 调度</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/syscalls.html">系统调用</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/cpu-freq.html">CPU 调频</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/funcgraph.html">内核函数图追踪</a></li>
+<li class="tag-android tag-linux tag-perf"><a href="/perfetto-docs-zh-cn/docs/data-sources/gpu.html">GPU</a></li>
+</ul>
+</li>
+<li><p><a href="#">内存</a></p>
+<ul>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/memory-counters.html">内存 Counter</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/data-sources/native-heap-profiler.html">Allocation Profiler</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/java-heap-profiler.html">ART Heap Dump</a></li>
+</ul>
+</li>
+<li><p><a href="#">Android</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/atrace.html">ATrace</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/android-log.html">Logcat</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/frametimeline.html">Frame Timeline</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/battery-counters.html">电池与功耗</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/android-game-intervention-list.html">Android Game Interventions</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/android-aflags.html">Android Aflags</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/data-sources/video-frames.html">屏幕录制</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#">Tracing SDK</a></p>
+<ul>
+<li class="tag-sdk tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/instrumentation/tracing-sdk.html">概览</a></li>
+<li class="tag-sdk tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/instrumentation/choosing-an-sdk.html">选择 SDK</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/slices-and-annotations.html">Slice、Instant 与调用栈</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/counters-and-states.html">计数器与状态轨道</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/tracks-flows-and-correlation.html">Track、Flow 与关联</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/custom-data-sources-and-protos.html">类型化 Proto 与数据源</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/production-and-migration.html">配置、测试与迁移</a></li>
+<li class="tag-sdk tag-contrib"><a href="/perfetto-docs-zh-cn/docs/instrumentation/sdk-architecture.html">SDK 的工作原理</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/cpp-sdk-migration-and-legacy.html">从 C++ 迁移到 C SDK</a></li>
+<li class="tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/instrumentation/track-events.html">Track Events（C++ SDK）</a></li>
+</ul>
+</li>
+<li><p><a href="#">可视化</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/perfetto-ui.html">Perfetto UI</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/merging-traces.html">在 UI 中合并 trace</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/data-explorer.html">Data Explorer</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/flamegraphs.html">火焰图与调用树</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/large-traces.html">打开大型 Trace</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/deep-linking-to-perfetto-ui.html">深度链接</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/embedding-the-ui.html">嵌入 Perfetto UI</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/analysis/debug-tracks.html">调试 Track</a></p></li>
+<li class="tag-android"><p><a href="/perfetto-docs-zh-cn/docs/visualization/heap-dump-explorer.html">Heap Dump 浏览器</a></p></li>
+<li class="tag-android tag-linux"><p><a href="/perfetto-docs-zh-cn/docs/visualization/memscope.html">Memscope 与 Memory Overview</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/google-drive.html">Google Drive 集成</a></p></li>
+<li><p><a href="#">扩展 UI</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/extending-the-ui.html">概述</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/ui-automation.html">UI 自动化</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/commands-automation-reference.html">命令参考</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/extension-servers.html">扩展服务器</a></li>
+<li class="tag-android tag-linux tag-sdk tag-perf"><a href="/perfetto-docs-zh-cn/docs/visualization/googler-features.html">Googler 特性</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><a href="#">Trace 分析</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/analysis/getting-started.html">快速入门</a></p></li>
+<li><p><a href="#">PerfettoSQL</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-getting-started.html">快速入门</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-syntax.html">语法</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/stdlib-docs.html">标准库</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/style-guide.html">样式指南</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-backcompat.html">向后兼容性</a></li>
+</ul>
+</li>
+<li><p><a href="#">Trace Processor</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/trace-processor.html">C++ 库</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/trace-processor-python.html">Python 库</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/batch-trace-processor.html">批量 Trace Processor</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/merging-traces.html">从命令行合并 trace</a></li>
+</ul>
+</li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/analysis/trace-summary.html">Trace 汇总</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><p><a href="/perfetto-docs-zh-cn/docs/quickstart/traceconv.html">从 Perfetto 转换</a></p></li>
+</ul>
+</li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/faq.html">FAQ</a></p></li>
+</ul>
+</li>
+<li><p><a href="#">深入探索</a></p>
+<ul>
+<li><p><a href="#">命令行工具</a></p>
+<ul>
+<li><a href="/perfetto-docs-zh-cn/docs/reference/trace-processor-cli.html">trace_processor</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/perfetto-cli.html">perfetto</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/traced.html">traced</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/traced_probes.html">traced_probes</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/heap_profile-cli.html">heap_profile</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/reference/tracebox.html">tracebox</a></li>
+</ul>
+</li>
+<li><p><a href="#">参考</a></p>
+<ul>
+<li><p><a href="#">Proto</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome"><a href="/perfetto-docs-zh-cn/docs/reference/trace-config-proto.html">Trace Config</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/reference/trace-packet-proto.html">Trace Packet</a></li>
+</ul>
+</li>
+<li><p><a href="#">PerfettoSQL</a></p>
+<ul>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/sql-tables.html">Prelude 表</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/builtin.html">内置函数</a></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><a href="/perfetto-docs-zh-cn/docs/analysis/sql-stats.html">Stats 表</a></li>
+</ul>
+</li>
+<li><p><a href="#">Tracing SDK</a></p>
+<ul>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/c-sdk-api.html">C SDK API</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/java-sdk-api.html">Java SDK API（Android）</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/rust-sdk-api.html">Rust SDK API</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/reference/track-event-config.html">TrackEvent 配置与 SQL Schema</a></li>
+</ul>
+</li>
+<li class="tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/reference/synthetic-track-event.html">合成 Track Event</a></p></li>
+<li class="tag-android tag-linux"><p><a href="/perfetto-docs-zh-cn/docs/reference/kernel-track-event.html">内核 Track Event</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/reference/perfetto-manifest.html">Trace Manifest 格式</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/extension-server-protocol.html">扩展服务器协议</a></p></li>
+<li class="tag-android tag-linux tag-sdk tag-chrome tag-perf"><p><a href="/perfetto-docs-zh-cn/docs/visualization/embedding-api-reference.html">嵌入 API</a></p></li>
+<li class="tag-android"><p><a href="/perfetto-docs-zh-cn/docs/reference/android-version-notes.html">Android 版本说明</a></p></li>
+</ul>
+</li>
+<li><p><a href="#">高级主题</a></p>
+<ul>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/concepts/detached-mode.html">分离模式</a></li>
+<li class="tag-sdk"><a href="/perfetto-docs-zh-cn/docs/instrumentation/interceptors.html">拦截器</a></li>
+<li class="tag-android"><a href="/perfetto-docs-zh-cn/docs/analysis/metrics.html">旧版（v1）指标</a></li>
+<li class="tag-android tag-linux"><a href="/perfetto-docs-zh-cn/docs/deployment/multi-machine-architecture.html">多机架构</a></li>
+<li class="tag-android tag-perf"><a href="/perfetto-docs-zh-cn/docs/deployment/deploying-bigtrace-on-a-single-machine.html">BigTrace（单机）</a></li>
+<li class="tag-android tag-perf"><a href="/perfetto-docs-zh-cn/docs/deployment/deploying-bigtrace-on-kubernetes.html">Kubernetes 上的 BigTrace</a></li>
+</ul>
+</li>
+<li><p><a href="#">贡献</a></p>
+<ul>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/build-instructions.html">构建</a></p></li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/testing.html">测试</a></p></li>
+<li><p><a href="#">UI 开发</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/ui-getting-started.html">快速入门</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/ui-plugins.html">插件</a></li>
+</ul>
+</li>
+<li><p><a href="#">发布</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/sdk-releasing.html">SDK 发布</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/contributing/python-releasing.html">Python 发布</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/visualization/perfetto-ui-release-process.html">UI 发布</a></li>
+</ul>
+</li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/become-a-committer.html">成为提交者</a></p></li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/chrome-branches.html">Chrome 分支</a></p></li>
+<li class="tag-contrib"><p><a href="/perfetto-docs-zh-cn/docs/contributing/sqlite-upgrade-guide.html">SQLite 升级</a></p></li>
+</ul>
+</li>
+<li><p><a href="#">设计文档</a></p>
+<ul>
+<li><p><a href="#">核心</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/api-and-abi.html">API 和 ABI 接口</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/life-of-a-tracing-session.html">Tracing 会话的生命周期</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/security-model.html">安全模型</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/trace-buffer.html">Trace Buffer V2</a></li>
+</ul>
+</li>
+<li><p><a href="#">基础设施</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/protozero.html">ProtoZero</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/lock-free-task-runner.html">LockFreeTaskRunner</a></li>
+</ul>
+</li>
+<li><p><a href="#">Trace Processor</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/trace-processor-architecture.html">架构</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/batch-trace-processor.html">批量 Trace Processor</a></li>
+</ul>
+</li>
+<li><p><a href="#">UI</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/data-explorer-architecture.html">数据浏览器架构</a></li>
+</ul>
+</li>
+<li><p><a href="#">Profiling</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/heapprofd-design.html">Heapprofd 设计</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/heapprofd-wire-protocol.html">Heapprofd 线路协议</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/heapprofd-sampling.html">Heapprofd 采样</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/pprof-support.html">pprof 支持</a></li>
+</ul>
+</li>
+<li><p><a href="#">其他</a></p>
+<ul>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/checkpoint-atoms.html">Statsd Checkpoint Atom</a></li>
+<li class="tag-contrib"><a href="/perfetto-docs-zh-cn/docs/design-docs/continuous-integration.html">Perfetto CI</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </nav>
+
+  <main class="md-content" data-md-file="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-pipe-syntax.html">
+    <h1>PerfettoSQL pipe 语法参考</h1><blockquote>
+<p><strong>警告：</strong>pipe 语法是<strong>实验性的、不稳定的</strong>。<strong>不要</strong>在仪表盘、脚本或生产查询中依赖它。任何内容都可能并且终将发生破坏，恕不另行通知。在 PerfettoSQL 标准库之外，需要通过 <code>PERFETTO PRAGMA pipelines = 1;</code> 在连接上启用它。</p>
+</blockquote>
+<p>相关页面：</p>
+<ul>
+<li><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-pipe-getting-started.html">PerfettoSQL pipe 语法入门指南</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-pipe-migration.html">迁移到 PerfettoSQL pipe 语法</a></li>
+<li><a href="/perfetto-docs-zh-cn/docs/design-docs/perfetto-sql-pipelines.html">PerfettoSQL pipe 运算符实现说明</a></li>
+</ul>
+<hr>
+<h2><a name="pragma-" class="anchor" href="#pragma-"></a>Pragma 与语句形式</h2><h3><a name="perfetto-pragma-pipelines" class="anchor" href="#perfetto-pragma-pipelines"></a><code>PERFETTO PRAGMA pipelines</code> </h3><p>为当前连接开启或关闭 pipe 语法。标准库始终可以使用它。</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block">PERFETTO PRAGMA pipelines <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;  <span class="hljs-comment">-- 开启</span>
+PERFETTO PRAGMA pipelines <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;  <span class="hljs-comment">-- 关闭</span></code></div><p>该值必须是非负整数字面量；任何非 <code>0</code> 的值都会开启 pipeline。该 pragma 名称区分大小写。</p>
+<h3><a name="-" class="anchor" href="#-"></a>顶层形式</h3><p>pipeline 可以是一条独立的语句，也可以作为 <code>PERFETTO TABLE</code> 的主体：</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block"><span class="hljs-operator">&lt;</span>pipeline<span class="hljs-operator">&gt;</span>;
+
+<span class="hljs-keyword">CREATE</span> [<span class="hljs-keyword">OR</span> REPLACE] PERFETTO <span class="hljs-keyword">TABLE</span> <span class="hljs-operator">&lt;</span>table_name<span class="hljs-operator">&gt;</span> [(<span class="hljs-operator">&lt;</span>schema<span class="hljs-operator">&gt;</span>)] <span class="hljs-keyword">AS</span>
+<span class="hljs-operator">&lt;</span>pipeline<span class="hljs-operator">&gt;</span>;</code></div><p>它目前还不能作为视图、函数或 <code>WITH</code> 子句的主体，也不能出现在子查询内部。</p>
+<p>一个 <code>&lt;pipeline&gt;</code> 由一个源加上任意数量的阶段组成：</p>
+<div class="railroad"><div class="railroad-name">pipeline</div><svg class="railroad-diagram" width="421" height="81" viewBox="0 0 421 81">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M174 41h0"></path>
+<rect x="50" y="30" width="124" height="22"></rect>
+<text x="112" y="45">source-clause</text>
+</g>
+<path d="M174 41h10"></path>
+<g>
+<path d="M184 41h0"></path>
+<path d="M380 41h0"></path>
+<path d="M184 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M204 21h156"></path>
+</g>
+<path d="M360 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M184 41h20"></path>
+<g>
+<path d="M204 41h0"></path>
+<path d="M360 41h0"></path>
+<path d="M204 41h10"></path>
+<g>
+<path d="M214 41h0"></path>
+<path d="M350 41h0"></path>
+<path d="M214 41h10"></path>
+<g>
+<path d="M224 41h0"></path>
+<path d="M260 41h0"></path>
+<rect x="224" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="242" y="45">|></text>
+</g>
+<path d="M260 41h10"></path>
+<path d="M270 41h10"></path>
+<g>
+<path d="M280 41h0"></path>
+<path d="M340 41h0"></path>
+<rect x="280" y="30" width="60" height="22"></rect>
+<text x="310" y="45">stage</text>
+</g>
+<path d="M340 41h10"></path>
+</g>
+<path d="M350 41h10"></path>
+<path d="M214 41a10 10 0 0 0 -10 10v0a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M214 61h136"></path>
+</g>
+<path d="M350 61a10 10 0 0 0 10 -10v0a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M360 41h20"></path>
+</g>
+<path d="M 380 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><code>|&gt;</code> 的 <code>|</code> 和 <code>&gt;</code> 之间必须连续书写、不能有空格。</li>
+<li><code>TREE</code>、<code>ACCUMULATE</code>、<code>UP</code>、<code>DOWN</code>、<code>INTERVAL</code>、<code>INTERVALS</code>、<code>INTERSECTION</code>、<code>FLATTEN</code>、<code>FILL</code>、<code>GAPS</code>、<code>EVENTS</code>、<code>KEEPING</code>、<code>OPEN</code>、<code>CLOSING</code>、<code>AGGREGATE</code>、<code>PER</code>、<code>EXTEND</code>、<code>GRAPH</code>、<code>BFS</code>、<code>DFS</code>、<code>DOMINATOR</code>、<code>NODES</code> 和 <code>EDGES</code> 不是保留字，因此仍可在 SQL 中用作名称。</li>
+<li>别名始终需要 <code>AS</code>：应写 <code>FROM slice AS s</code>，而不是 <code>FROM slice s</code>。</li>
+</ul>
+<p><code>&lt;source-clause&gt;</code> 是 <a href="#from"><code>FROM</code></a>、<a href="#interval-intersection-of"><code>INTERVAL INTERSECTION OF</code></a> 或 <a href="#graph-tree"><code>GRAPH ... TREE</code></a>。<code>&lt;stage&gt;</code> 是以下之一：</p>
+<div class="railroad"><div class="railroad-name">stage</div><svg class="railroad-diagram" width="349" height="632" viewBox="0 0 349 632">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 31h0"></path>
+<path d="M308 31h0"></path>
+<path d="M40 31h20"></path>
+<a href="#where"><path d="M60 31h84"></path>
+<path d="M204 31h84"></path>
+<rect x="144" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="174" y="35">WHERE</text>
+</a>
+<path d="M288 31h20"></path>
+<path d="M40 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<a href="#distinct"><path d="M60 61h72"></path>
+<path d="M216 61h72"></path>
+<rect x="132" y="50" width="84" height="22" rx="10" ry="10"></rect>
+<text x="174" y="65">DISTINCT</text>
+</a>
+<path d="M288 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10"></path>
+<a href="#order-by"><path d="M60 91h72"></path>
+<path d="M216 91h72"></path>
+<rect x="132" y="80" width="84" height="22" rx="10" ry="10"></rect>
+<text x="174" y="95">ORDER BY</text>
+</a>
+<path d="M288 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10"></path>
+<a href="#limit"><path d="M60 121h84"></path>
+<path d="M204 121h84"></path>
+<rect x="144" y="110" width="60" height="22" rx="10" ry="10"></rect>
+<text x="174" y="125">LIMIT</text>
+</a>
+<path d="M288 121a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v100a10 10 0 0 0 10 10"></path>
+<a href="#limit-per"><path d="M60 151h52"></path>
+<path d="M236 151h52"></path>
+<rect x="112" y="140" width="124" height="22" rx="10" ry="10"></rect>
+<text x="174" y="155">LIMIT ... PER</text>
+</a>
+<path d="M288 151a10 10 0 0 0 10 -10v-100a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v130a10 10 0 0 0 10 10"></path>
+<a href="#interval-flatten"><path d="M60 181h40"></path>
+<path d="M248 181h40"></path>
+<rect x="100" y="170" width="148" height="22" rx="10" ry="10"></rect>
+<text x="174" y="185">INTERVAL FLATTEN</text>
+</a>
+<path d="M288 181a10 10 0 0 0 10 -10v-130a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v160a10 10 0 0 0 10 10"></path>
+<a href="#interval-fill-gaps"><path d="M60 211h32"></path>
+<path d="M256 211h32"></path>
+<rect x="92" y="200" width="164" height="22" rx="10" ry="10"></rect>
+<text x="174" y="215">INTERVAL FILL GAPS</text>
+</a>
+<path d="M288 211a10 10 0 0 0 10 -10v-160a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v190a10 10 0 0 0 10 10"></path>
+<a href="#interval-key-overlapping"><path d="M60 241h8"></path>
+<path d="M280 241h8"></path>
+<rect x="68" y="230" width="212" height="22" rx="10" ry="10"></rect>
+<text x="174" y="245">INTERVAL KEY OVERLAPPING</text>
+</a>
+<path d="M288 241a10 10 0 0 0 10 -10v-190a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v220a10 10 0 0 0 10 10"></path>
+<a href="#interval-merge-overlapping"><path d="M60 271h0"></path>
+<path d="M288 271h0"></path>
+<rect x="60" y="260" width="228" height="22" rx="10" ry="10"></rect>
+<text x="174" y="275">INTERVAL MERGE OVERLAPPING</text>
+</a>
+<path d="M288 271a10 10 0 0 0 10 -10v-220a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v250a10 10 0 0 0 10 10"></path>
+<a href="#intervals-from-events"><path d="M60 301h20"></path>
+<path d="M268 301h20"></path>
+<rect x="80" y="290" width="188" height="22" rx="10" ry="10"></rect>
+<text x="174" y="305">INTERVALS FROM EVENTS</text>
+</a>
+<path d="M288 301a10 10 0 0 0 10 -10v-250a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v280a10 10 0 0 0 10 10"></path>
+<a href="#tree-accumulate"><path d="M60 331h44"></path>
+<path d="M244 331h44"></path>
+<rect x="104" y="320" width="140" height="22" rx="10" ry="10"></rect>
+<text x="174" y="335">TREE ACCUMULATE</text>
+</a>
+<path d="M288 331a10 10 0 0 0 10 -10v-280a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v310a10 10 0 0 0 10 10"></path>
+<a href="#tree-key-paths"><path d="M60 361h48"></path>
+<path d="M240 361h48"></path>
+<rect x="108" y="350" width="132" height="22" rx="10" ry="10"></rect>
+<text x="174" y="365">TREE KEY PATHS</text>
+</a>
+<path d="M288 361a10 10 0 0 0 10 -10v-310a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v340a10 10 0 0 0 10 10"></path>
+<a href="#tree-merge-paths"><path d="M60 391h40"></path>
+<path d="M248 391h40"></path>
+<rect x="100" y="380" width="148" height="22" rx="10" ry="10"></rect>
+<text x="174" y="395">TREE MERGE PATHS</text>
+</a>
+<path d="M288 391a10 10 0 0 0 10 -10v-340a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v370a10 10 0 0 0 10 10"></path>
+<a href="#aggregate"><path d="M60 421h68"></path>
+<path d="M220 421h68"></path>
+<rect x="128" y="410" width="92" height="22" rx="10" ry="10"></rect>
+<text x="174" y="425">AGGREGATE</text>
+</a>
+<path d="M288 421a10 10 0 0 0 10 -10v-370a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v400a10 10 0 0 0 10 10"></path>
+<a href="#select"><path d="M60 451h80"></path>
+<path d="M208 451h80"></path>
+<rect x="140" y="440" width="68" height="22" rx="10" ry="10"></rect>
+<text x="174" y="455">SELECT</text>
+</a>
+<path d="M288 451a10 10 0 0 0 10 -10v-400a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v430a10 10 0 0 0 10 10"></path>
+<a href="#extend"><path d="M60 481h80"></path>
+<path d="M208 481h80"></path>
+<rect x="140" y="470" width="68" height="22" rx="10" ry="10"></rect>
+<text x="174" y="485">EXTEND</text>
+</a>
+<path d="M288 481a10 10 0 0 0 10 -10v-430a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v460a10 10 0 0 0 10 10"></path>
+<a href="#drop"><path d="M60 511h88"></path>
+<path d="M200 511h88"></path>
+<rect x="148" y="500" width="52" height="22" rx="10" ry="10"></rect>
+<text x="174" y="515">DROP</text>
+</a>
+<path d="M288 511a10 10 0 0 0 10 -10v-460a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v490a10 10 0 0 0 10 10"></path>
+<a href="#rename"><path d="M60 541h80"></path>
+<path d="M208 541h80"></path>
+<rect x="140" y="530" width="68" height="22" rx="10" ry="10"></rect>
+<text x="174" y="545">RENAME</text>
+</a>
+<path d="M288 541a10 10 0 0 0 10 -10v-490a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v520a10 10 0 0 0 10 10"></path>
+<a href="#set"><path d="M60 571h92"></path>
+<path d="M196 571h92"></path>
+<rect x="152" y="560" width="44" height="22" rx="10" ry="10"></rect>
+<text x="174" y="575">SET</text>
+</a>
+<path d="M288 571a10 10 0 0 0 10 -10v-520a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v550a10 10 0 0 0 10 10"></path>
+<a href="#as"><path d="M60 601h96"></path>
+<path d="M192 601h96"></path>
+<rect x="156" y="590" width="36" height="22" rx="10" ry="10"></rect>
+<text x="174" y="605">AS</text>
+</a>
+<path d="M288 601a10 10 0 0 0 10 -10v-550a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M 308 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><h3><a name="--2" class="anchor" href="#--2"></a>共享规则</h3><p><code>&lt;source&gt;</code> 是一个表或子查询，可带可选的别名：</p>
+<div class="railroad"><div class="railroad-name">source</div><svg class="railroad-diagram" width="521" height="102" viewBox="0 0 521 102">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 41h0"></path>
+<path d="M304 41h0"></path>
+<path d="M40 41h20"></path>
+<g>
+<path d="M60 41h62"></path>
+<path d="M222 41h62"></path>
+<rect x="122" y="30" width="100" height="22"></rect>
+<text x="172" y="45">table-name</text>
+</g>
+<path d="M284 41h20"></path>
+<path d="M40 41a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M60 71h0"></path>
+<path d="M284 71h0"></path>
+<path d="M60 71h10"></path>
+<g>
+<path d="M70 71h0"></path>
+<path d="M98 71h0"></path>
+<rect x="70" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="84" y="75">(</text>
+</g>
+<path d="M98 71h10"></path>
+<path d="M108 71h10"></path>
+<g>
+<path d="M118 71h0"></path>
+<path d="M226 71h0"></path>
+<rect x="118" y="60" width="108" height="22"></rect>
+<text x="172" y="75">select-stmt</text>
+</g>
+<path d="M226 71h10"></path>
+<path d="M236 71h10"></path>
+<g>
+<path d="M246 71h0"></path>
+<path d="M274 71h0"></path>
+<rect x="246" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="260" y="75">)</text>
+</g>
+<path d="M274 71h10"></path>
+</g>
+<path d="M284 71a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+</g>
+<g>
+<path d="M304 41h0"></path>
+<path d="M480 41h0"></path>
+<path d="M304 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M324 21h136"></path>
+</g>
+<path d="M460 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M304 41h20"></path>
+<g>
+<path d="M324 41h0"></path>
+<path d="M460 41h0"></path>
+<path d="M324 41h10"></path>
+<g>
+<path d="M334 41h0"></path>
+<path d="M370 41h0"></path>
+<rect x="334" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="352" y="45">AS</text>
+</g>
+<path d="M370 41h10"></path>
+<path d="M380 41h10"></path>
+<g>
+<path d="M390 41h0"></path>
+<path d="M450 41h0"></path>
+<rect x="390" y="30" width="60" height="22"></rect>
+<text x="420" y="45">alias</text>
+</g>
+<path d="M450 41h10"></path>
+</g>
+<path d="M460 41h20"></path>
+</g>
+<path d="M 480 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p><code>&lt;column&gt;</code> 可以由别名限定：</p>
+<div class="railroad"><div class="railroad-name">column</div><svg class="railroad-diagram" width="321" height="72" viewBox="0 0 321 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 41h0"></path>
+<path d="M208 41h0"></path>
+<path d="M40 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M60 21h128"></path>
+</g>
+<path d="M188 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M40 41h20"></path>
+<g>
+<path d="M60 41h0"></path>
+<path d="M188 41h0"></path>
+<path d="M60 41h10"></path>
+<g>
+<path d="M70 41h0"></path>
+<path d="M130 41h0"></path>
+<rect x="70" y="30" width="60" height="22"></rect>
+<text x="100" y="45">alias</text>
+</g>
+<path d="M130 41h10"></path>
+<path d="M140 41h10"></path>
+<g>
+<path d="M150 41h0"></path>
+<path d="M178 41h0"></path>
+<rect x="150" y="30" width="28" height="22" rx="10" ry="10"></rect>
+<text x="164" y="45">.</text>
+</g>
+<path d="M178 41h10"></path>
+</g>
+<path d="M188 41h20"></path>
+</g>
+<path d="M208 41h10"></path>
+<g>
+<path d="M218 41h0"></path>
+<path d="M270 41h0"></path>
+<rect x="218" y="30" width="52" height="22"></rect>
+<text x="244" y="45">name</text>
+</g>
+<path d="M270 41h10"></path>
+<path d="M 280 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p><code>&lt;per-clause&gt;</code> 列出用于将行划分为组的列：</p>
+<div class="railroad"><div class="railroad-name">per-clause</div><svg class="railroad-diagram" width="253" height="92" viewBox="0 0 253 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M94 31h0"></path>
+<rect x="50" y="20" width="44" height="22" rx="10" ry="10"></rect>
+<text x="72" y="35">PER</text>
+</g>
+<path d="M94 31h10"></path>
+<path d="M104 31h10"></path>
+<g>
+<path d="M114 31h0"></path>
+<path d="M202 31h0"></path>
+<path d="M114 31h10"></path>
+<g>
+<path d="M124 31h0"></path>
+<path d="M192 31h0"></path>
+<rect x="124" y="20" width="68" height="22"></rect>
+<text x="158" y="35">column</text>
+</g>
+<path d="M192 31h10"></path>
+<path d="M124 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M124 61h20"></path>
+<path d="M172 61h20"></path>
+<rect x="144" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="158" y="65">,</text>
+</g>
+<path d="M192 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M202 31h10"></path>
+<path d="M 212 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p>重复列出的列不会产生新的分组，且只输出一次。</p>
+<h3><a name="--3" class="anchor" href="#--3"></a>限制</h3><ul>
+<li>pipeline 最多输出 256 列。</li>
+<li>源的每一列都必须有一个互不相同的名称，由字母、数字和 <code>_</code> 组成且不以数字开头。即使对于会被后续阶段删除的列也是如此：<ul>
+<li>没有名称的列（如 <code>SELECT 1 + 1</code>）会失败并报错 <code>expected every column to have a name, but column &lt;n&gt; has none: give it one with AS</code>。</li>
+<li>不是有效标识符的名称会失败并报错 <code>expected every column to have a valid name, but &#39;&lt;name&gt;&#39; is not one: give it one with AS</code>。</li>
+<li>两个列共用一个名称会失败并报错 <code>expected distinct column names, but there are two named &#39;&lt;name&gt;&#39;</code>。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2><a name="--4" class="anchor" href="#--4"></a>源</h2><h3><a name="from" class="anchor" href="#from"></a><code>FROM</code> </h3><div class="railroad"><svg class="railroad-diagram" width="241" height="62" viewBox="0 0 241 62">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M102 31h0"></path>
+<rect x="50" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="76" y="35">FROM</text>
+</g>
+<path d="M102 31h10"></path>
+<path d="M112 31h10"></path>
+<g>
+<path d="M122 31h0"></path>
+<path d="M190 31h0"></path>
+<rect x="122" y="20" width="68" height="22"></rect>
+<text x="156" y="35">source</text>
+</g>
+<path d="M190 31h10"></path>
+<path d="M 200 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><code>&lt;table-name&gt;</code> 是表、视图，或展开后为这两者之一的宏。不支持 <code>main.t</code> 这类带 schema 限定的名称。</li>
+<li><code>&lt;select-stmt&gt;</code> 是任意 SQL <code>SELECT</code>。</li>
+<li><strong>限定符：</strong><code>FROM slice</code> 允许把列写成 <code>slice.&lt;col&gt;</code>；<code>FROM slice AS s</code> 则改为 <code>s.&lt;col&gt;</code>。未加别名的子查询没有限定符，直到后续的 <code>|&gt; AS &lt;alias&gt;</code> 为止。</li>
+</ul>
+<h3><a name="interval-intersection-of" class="anchor" href="#interval-intersection-of"></a><code>INTERVAL INTERSECTION OF</code> </h3><p>找出两个或多个源的区间相互重叠的位置：</p>
+<div class="railroad"><svg class="railroad-diagram" width="721" height="102" viewBox="0 0 721 102">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M134 41h0"></path>
+<rect x="50" y="30" width="84" height="22" rx="10" ry="10"></rect>
+<text x="92" y="45">INTERVAL</text>
+</g>
+<path d="M134 41h10"></path>
+<path d="M144 41h10"></path>
+<g>
+<path d="M154 41h0"></path>
+<path d="M270 41h0"></path>
+<rect x="154" y="30" width="116" height="22" rx="10" ry="10"></rect>
+<text x="212" y="45">INTERSECTION</text>
+</g>
+<path d="M270 41h10"></path>
+<path d="M280 41h10"></path>
+<g>
+<path d="M290 41h0"></path>
+<path d="M326 41h0"></path>
+<rect x="290" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="308" y="45">OF</text>
+</g>
+<path d="M326 41h10"></path>
+<path d="M336 41h10"></path>
+<g>
+<path d="M346 41h0"></path>
+<path d="M374 41h0"></path>
+<rect x="346" y="30" width="28" height="22" rx="10" ry="10"></rect>
+<text x="360" y="45">(</text>
+</g>
+<path d="M374 41h10"></path>
+<path d="M384 41h10"></path>
+<g>
+<path d="M394 41h0"></path>
+<path d="M482 41h0"></path>
+<path d="M394 41h10"></path>
+<g>
+<path d="M404 41h0"></path>
+<path d="M472 41h0"></path>
+<rect x="404" y="30" width="68" height="22"></rect>
+<text x="438" y="45">source</text>
+</g>
+<path d="M472 41h10"></path>
+<path d="M404 41a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M404 71h20"></path>
+<path d="M452 71h20"></path>
+<rect x="424" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="438" y="75">,</text>
+</g>
+<path d="M472 71a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M482 41h10"></path>
+<path d="M492 41h10"></path>
+<g>
+<path d="M502 41h0"></path>
+<path d="M530 41h0"></path>
+<rect x="502" y="30" width="28" height="22" rx="10" ry="10"></rect>
+<text x="516" y="45">)</text>
+</g>
+<path d="M530 41h10"></path>
+<g>
+<path d="M540 41h0"></path>
+<path d="M680 41h0"></path>
+<path d="M540 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M560 21h100"></path>
+</g>
+<path d="M660 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M540 41h20"></path>
+<g>
+<path d="M560 41h0"></path>
+<path d="M660 41h0"></path>
+<rect x="560" y="30" width="100" height="22"></rect>
+<text x="610" y="45">per-clause</text>
+</g>
+<path d="M660 41h20"></path>
+</g>
+<path d="M 680 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><h4>要求</h4><ul>
+<li>至少两个源。</li>
+<li>每个源都有自己的别名。表名本身就是自己的别名；子查询需要 <code>AS &lt;alias&gt;</code>。</li>
+<li>每个源都有 <code>ts</code> 和 <code>dur</code>，以及每一个 <code>PER</code> 列。<code>PER</code> 中按不带别名的方式命名这些列。</li>
+</ul>
+<h4>输出</h4><p>对于在 <code>PER</code> 列上取值一致的行，每个源各有一行相互重叠的每个区域 <code>[ts, ts + dur)</code>，都会产生一行。</p>
+<table>
+<thead>
+<tr>
+<th align="left">列</th>
+<th align="left">按裸名称可找到</th>
+<th align="left">通过别名可找到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">区域 <code>ts</code>、<code>dur</code></td>
+<td align="left">是</td>
+<td align="left">否</td>
+</tr>
+<tr>
+<td align="left">每个源自己的 <code>ts</code>、<code>dur</code></td>
+<td align="left">否</td>
+<td align="left"><code>&lt;alias&gt;.ts</code></td>
+</tr>
+<tr>
+<td align="left">第一个源的 <code>PER</code> 列</td>
+<td align="left">是</td>
+<td align="left">是</td>
+</tr>
+<tr>
+<td align="left">后续源的 <code>PER</code> 列</td>
+<td align="left">否</td>
+<td align="left">是</td>
+</tr>
+<tr>
+<td align="left">其余所有源列</td>
+<td align="left">是，仅当只有一个源拥有该列</td>
+<td align="left">是</td>
+</tr>
+</tbody></table>
+<p>被两个源共有的裸名称是有歧义的；当某处引用它时就会出错。</p>
+<p><code>*</code>、<code>|&gt; AS &lt;alias&gt;</code> 以及在交集处结束的 pipeline 的结果，都持有按裸名称可找到的列：先是区域的 <code>ts</code> 和 <code>dur</code>，然后是按顺序排列的各源的列。当两个源共用一个列名时，两份副本都会出现在结果中，这样的结果便无法保存为表。请添加一个 <code>|&gt; SELECT</code>，通过别名来命名这些列。</p>
+<p>区间规则：</p>
+<ul>
+<li><strong>半开：</strong><code>[0, 10)</code> 与 <code>[10, 20)</code> 不重叠。</li>
+<li><strong>点：</strong><code>dur = 0</code> 的行是 <code>ts</code> 这一时刻。当 <code>a &lt;= ts &lt; b</code> 时，它与 <code>[a, b)</code> 重叠；它也与同一时刻的另一个点重叠。产生的区域 <code>dur = 0</code>。</li>
+<li><strong><code>NULL</code> 边界：</strong><code>ts</code> 或 <code>dur</code> 为 <code>NULL</code> 的行会被跳过。</li>
+<li><strong>负边界：</strong><code>ts</code> 或 <code>dur</code> 为负会报错 <code>ts or dur is below zero</code>。这包括未完成 slice 或 <code>INTERVALS FROM EVENTS ... KEEPING LAST OPEN</code> 产生的 <code>dur = -1</code>：请先过滤掉这些行，或先用 <code>CLOSING LAST AT</code> 闭合它们。</li>
+<li><strong>溢出：</strong><code>ts + dur</code> 超出 64 位范围会失败并报错 <code>integer overflow</code>。</li>
+<li><strong><code>PER</code> 列中的 <code>NULL</code>：</strong>在某个 <code>PER</code> 列上为 <code>NULL</code> 的行在该列上视为一致，与 <code>GROUP BY</code> 的行为相同。</li>
+</ul>
+<h3><a name="graph-tree" class="anchor" href="#graph-tree"></a><code>GRAPH ... TREE</code> </h3><p>把图归约为一棵树，覆盖从一组种子出发可达的节点：</p>
+<div class="railroad"><svg class="railroad-diagram" width="861" height="122" viewBox="0 0 861 122">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M110 31h0"></path>
+<rect x="50" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="80" y="35">GRAPH</text>
+</g>
+<path d="M110 31h10"></path>
+<g>
+<path d="M120 31h0"></path>
+<path d="M252 31h0"></path>
+<path d="M120 31h20"></path>
+<g>
+<path d="M140 31h24"></path>
+<path d="M208 31h24"></path>
+<rect x="164" y="20" width="44" height="22" rx="10" ry="10"></rect>
+<text x="186" y="35">BFS</text>
+</g>
+<path d="M232 31h20"></path>
+<path d="M120 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M140 61h24"></path>
+<path d="M208 61h24"></path>
+<rect x="164" y="50" width="44" height="22" rx="10" ry="10"></rect>
+<text x="186" y="65">DFS</text>
+</g>
+<path d="M232 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+<path d="M120 31a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M140 91h0"></path>
+<path d="M232 91h0"></path>
+<rect x="140" y="80" width="92" height="22" rx="10" ry="10"></rect>
+<text x="186" y="95">DOMINATOR</text>
+</g>
+<path d="M232 91a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M252 31h10"></path>
+<g>
+<path d="M262 31h0"></path>
+<path d="M314 31h0"></path>
+<rect x="262" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="288" y="35">TREE</text>
+</g>
+<path d="M314 31h10"></path>
+<path d="M324 31h10"></path>
+<g>
+<path d="M334 31h0"></path>
+<path d="M394 31h0"></path>
+<rect x="334" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="364" y="35">NODES</text>
+</g>
+<path d="M394 31h10"></path>
+<path d="M404 31h10"></path>
+<g>
+<path d="M414 31h0"></path>
+<path d="M482 31h0"></path>
+<rect x="414" y="20" width="68" height="22"></rect>
+<text x="448" y="35">source</text>
+</g>
+<path d="M482 31h10"></path>
+<path d="M492 31h10"></path>
+<g>
+<path d="M502 31h0"></path>
+<path d="M562 31h0"></path>
+<rect x="502" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="532" y="35">EDGES</text>
+</g>
+<path d="M562 31h10"></path>
+<path d="M572 31h10"></path>
+<g>
+<path d="M582 31h0"></path>
+<path d="M650 31h0"></path>
+<rect x="582" y="20" width="68" height="22"></rect>
+<text x="616" y="35">source</text>
+</g>
+<path d="M650 31h10"></path>
+<path d="M660 31h10"></path>
+<g>
+<path d="M670 31h0"></path>
+<path d="M722 31h0"></path>
+<rect x="670" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="696" y="35">FROM</text>
+</g>
+<path d="M722 31h10"></path>
+<path d="M732 31h10"></path>
+<g>
+<path d="M742 31h0"></path>
+<path d="M810 31h0"></path>
+<rect x="742" y="20" width="68" height="22"></rect>
+<text x="776" y="35">source</text>
+</g>
+<path d="M810 31h10"></path>
+<path d="M 820 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block">GRAPH DOMINATOR TREE
+  NODES heap_graph_object
+  EDGES (<span class="hljs-keyword">SELECT</span> owner_id <span class="hljs-keyword">AS</span> src, owned_id <span class="hljs-keyword">AS</span> dst <span class="hljs-keyword">FROM</span> heap_graph_reference)
+  <span class="hljs-keyword">FROM</span> (<span class="hljs-keyword">SELECT</span> id <span class="hljs-keyword">FROM</span> heap_graph_object <span class="hljs-keyword">WHERE</span> root_type <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>)
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> TREE ACCUMULATE UP <span class="hljs-built_in">SUM</span>(self_size) <span class="hljs-keyword">AS</span> retained_size</code></div><h4>要求</h4><ul>
+<li><code>NODES</code> 有一个 <code>id</code> 列，<code>EDGES</code> 有 <code>src</code> 和 <code>dst</code> 列，<code>FROM</code> 有一个 <code>id</code> 列。它们都持有整数。</li>
+<li>任何两个节点的 <code>id</code> 都不相同，且每个节点都有一个。</li>
+</ul>
+<h4>输出</h4><p>从种子可达的每个节点产生一行，包含 <code>NODES</code> 的所有列和 <code>parent_id</code>（即该节点在树中的父节点的 <code>id</code>）。根节点的 <code>parent_id</code> 为 <code>NULL</code>。名为 <code>parent_id</code> 的 <code>NODES</code> 列不会被携带。父节点排在其子节点之前。<code>NODES</code> 可以指定别名，用于限定它的列。</p>
+<table>
+<thead>
+<tr>
+<th align="left">类型</th>
+<th align="left">根</th>
+<th align="left">节点的父节点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>BFS</code></td>
+<td align="left">每个种子</td>
+<td align="left">搜索到的第一个有边指向它的节点</td>
+</tr>
+<tr>
+<td align="left"><code>DFS</code></td>
+<td align="left">未被更早的种子到达的每个种子</td>
+<td align="left">到达它时所来自的节点</td>
+</tr>
+<tr>
+<td align="left"><code>DOMINATOR</code></td>
+<td align="left">每个种子</td>
+<td align="left">它的直接支配节点</td>
+</tr>
+</tbody></table>
+<h4>图规则</h4><ul>
+<li><strong>顺序：</strong>种子按其行到达的顺序被搜索，每个节点的边也按同样的顺序被跟随。当一个节点可以从多个同等合适的父节点到达时，由该顺序决定选哪一个，因此可以对 <code>FROM</code> 或 <code>EDGES</code> 排序来控制选择。</li>
+<li><strong>缺失节点：</strong><code>id</code> 不是任何节点或为 <code>NULL</code> 的边或种子会被忽略。<code>NODES</code> 可以是 <code>EDGES</code> 所描述的图的子集。</li>
+<li><strong>支配节点：</strong>一个节点的支配节点，是从种子到它的每条路径都会经过的节点，就好像还有一个额外的节点向每个种子连了一条边。</li>
+</ul>
+<hr>
+<h2><a name="--5" class="anchor" href="#--5"></a>聚合</h2><p><code>INTERVAL FLATTEN</code>、<code>TREE ACCUMULATE</code> 和 <code>AGGREGATE</code> 接受一个 <code>&lt;aggregate-list&gt;</code>，并以相同的方式处理每个聚合：</p>
+<div class="railroad"><div class="railroad-name">aggregate-list</div><svg class="railroad-diagram" width="361" height="92" viewBox="0 0 361 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M310 31h0"></path>
+<path d="M50 31h10"></path>
+<g>
+<path d="M60 31h0"></path>
+<path d="M300 31h0"></path>
+<path d="M60 31h10"></path>
+<g>
+<path d="M70 31h0"></path>
+<path d="M162 31h0"></path>
+<rect x="70" y="20" width="92" height="22"></rect>
+<text x="116" y="35">aggregate</text>
+</g>
+<path d="M162 31h10"></path>
+<path d="M172 31h10"></path>
+<g>
+<path d="M182 31h0"></path>
+<path d="M218 31h0"></path>
+<rect x="182" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="200" y="35">AS</text>
+</g>
+<path d="M218 31h10"></path>
+<path d="M228 31h10"></path>
+<g>
+<path d="M238 31h0"></path>
+<path d="M290 31h0"></path>
+<rect x="238" y="20" width="52" height="22"></rect>
+<text x="264" y="35">name</text>
+</g>
+<path d="M290 31h10"></path>
+</g>
+<path d="M300 31h10"></path>
+<path d="M60 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M60 61h106"></path>
+<path d="M194 61h106"></path>
+<rect x="166" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="180" y="65">,</text>
+</g>
+<path d="M300 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M310 31h10"></path>
+<path d="M 320 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><div class="railroad"><div class="railroad-name">aggregate</div><svg class="railroad-diagram" width="617" height="242" viewBox="0 0 617 242">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 31h0"></path>
+<path d="M576 31h0"></path>
+<path d="M40 31h20"></path>
+<g>
+<path d="M60 31h136"></path>
+<path d="M420 31h136"></path>
+<path d="M196 31h10"></path>
+<g>
+<path d="M206 31h0"></path>
+<path d="M266 31h0"></path>
+<rect x="206" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="236" y="35">COUNT</text>
+</g>
+<path d="M266 31h10"></path>
+<path d="M276 31h10"></path>
+<g>
+<path d="M286 31h0"></path>
+<path d="M314 31h0"></path>
+<rect x="286" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="300" y="35">(</text>
+</g>
+<path d="M314 31h10"></path>
+<path d="M324 31h10"></path>
+<g>
+<path d="M334 31h0"></path>
+<path d="M362 31h0"></path>
+<rect x="334" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="348" y="35">&#42;</text>
+</g>
+<path d="M362 31h10"></path>
+<path d="M372 31h10"></path>
+<g>
+<path d="M382 31h0"></path>
+<path d="M410 31h0"></path>
+<rect x="382" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="396" y="35">)</text>
+</g>
+<path d="M410 31h10"></path>
+</g>
+<path d="M556 31h20"></path>
+<path d="M40 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M60 61h106"></path>
+<path d="M450 61h106"></path>
+<g>
+<path d="M166 61h0"></path>
+<path d="M266 61h0"></path>
+<path d="M166 61h20"></path>
+<g>
+<path d="M186 61h0"></path>
+<path d="M246 61h0"></path>
+<rect x="186" y="50" width="60" height="22" rx="10" ry="10"></rect>
+<text x="216" y="65">COUNT</text>
+</g>
+<path d="M246 61h20"></path>
+<path d="M166 61a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M186 91h8"></path>
+<path d="M238 91h8"></path>
+<rect x="194" y="80" width="44" height="22" rx="10" ry="10"></rect>
+<text x="216" y="95">SUM</text>
+</g>
+<path d="M246 91a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+<path d="M166 61a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M186 121h8"></path>
+<path d="M238 121h8"></path>
+<rect x="194" y="110" width="44" height="22" rx="10" ry="10"></rect>
+<text x="216" y="125">MIN</text>
+</g>
+<path d="M246 121a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10"></path>
+<path d="M166 61a10 10 0 0 1 10 10v70a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M186 151h8"></path>
+<path d="M238 151h8"></path>
+<rect x="194" y="140" width="44" height="22" rx="10" ry="10"></rect>
+<text x="216" y="155">MAX</text>
+</g>
+<path d="M246 151a10 10 0 0 0 10 -10v-70a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M266 61h10"></path>
+<g>
+<path d="M276 61h0"></path>
+<path d="M304 61h0"></path>
+<rect x="276" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="290" y="65">(</text>
+</g>
+<path d="M304 61h10"></path>
+<path d="M314 61h10"></path>
+<g>
+<path d="M324 61h0"></path>
+<path d="M392 61h0"></path>
+<rect x="324" y="50" width="68" height="22"></rect>
+<text x="358" y="65">column</text>
+</g>
+<path d="M392 61h10"></path>
+<path d="M402 61h10"></path>
+<g>
+<path d="M412 61h0"></path>
+<path d="M440 61h0"></path>
+<rect x="412" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="426" y="65">)</text>
+</g>
+<path d="M440 61h10"></path>
+</g>
+<path d="M556 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v130a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M60 181h56"></path>
+<path d="M500 181h56"></path>
+<path d="M116 181h10"></path>
+<g>
+<path d="M126 181h0"></path>
+<path d="M202 181h0"></path>
+<rect x="126" y="170" width="76" height="22" rx="10" ry="10"></rect>
+<text x="164" y="185">ARG&#95;MAX</text>
+</g>
+<path d="M202 181h10"></path>
+<path d="M212 181h10"></path>
+<g>
+<path d="M222 181h0"></path>
+<path d="M250 181h0"></path>
+<rect x="222" y="170" width="28" height="22" rx="10" ry="10"></rect>
+<text x="236" y="185">(</text>
+</g>
+<path d="M250 181h10"></path>
+<path d="M260 181h10"></path>
+<g>
+<path d="M270 181h0"></path>
+<path d="M314 181h0"></path>
+<rect x="270" y="170" width="44" height="22"></rect>
+<text x="292" y="185">arg</text>
+</g>
+<path d="M314 181h10"></path>
+<path d="M324 181h10"></path>
+<g>
+<path d="M334 181h0"></path>
+<path d="M362 181h0"></path>
+<rect x="334" y="170" width="28" height="22" rx="10" ry="10"></rect>
+<text x="348" y="185">,</text>
+</g>
+<path d="M362 181h10"></path>
+<path d="M372 181h10"></path>
+<g>
+<path d="M382 181h0"></path>
+<path d="M442 181h0"></path>
+<rect x="382" y="170" width="60" height="22"></rect>
+<text x="412" y="185">value</text>
+</g>
+<path d="M442 181h10"></path>
+<path d="M452 181h10"></path>
+<g>
+<path d="M462 181h0"></path>
+<path d="M490 181h0"></path>
+<rect x="462" y="170" width="28" height="22" rx="10" ry="10"></rect>
+<text x="476" y="185">)</text>
+</g>
+<path d="M490 181h10"></path>
+</g>
+<path d="M556 181a10 10 0 0 0 10 -10v-130a10 10 0 0 1 10 -10"></path>
+<path d="M40 31a10 10 0 0 1 10 10v160a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M60 211h0"></path>
+<path d="M556 211h0"></path>
+<path d="M60 211h10"></path>
+<g>
+<path d="M70 211h0"></path>
+<path d="M210 211h0"></path>
+<rect x="70" y="200" width="140" height="22" rx="10" ry="10"></rect>
+<text x="140" y="215">PERCENTILE&#95;DISC</text>
+</g>
+<path d="M210 211h10"></path>
+<path d="M220 211h10"></path>
+<g>
+<path d="M230 211h0"></path>
+<path d="M258 211h0"></path>
+<rect x="230" y="200" width="28" height="22" rx="10" ry="10"></rect>
+<text x="244" y="215">(</text>
+</g>
+<path d="M258 211h10"></path>
+<path d="M268 211h10"></path>
+<g>
+<path d="M278 211h0"></path>
+<path d="M346 211h0"></path>
+<rect x="278" y="200" width="68" height="22"></rect>
+<text x="312" y="215">column</text>
+</g>
+<path d="M346 211h10"></path>
+<path d="M356 211h10"></path>
+<g>
+<path d="M366 211h0"></path>
+<path d="M394 211h0"></path>
+<rect x="366" y="200" width="28" height="22" rx="10" ry="10"></rect>
+<text x="380" y="215">,</text>
+</g>
+<path d="M394 211h10"></path>
+<path d="M404 211h10"></path>
+<g>
+<path d="M414 211h0"></path>
+<path d="M498 211h0"></path>
+<rect x="414" y="200" width="84" height="22"></rect>
+<text x="456" y="215">fraction</text>
+</g>
+<path d="M498 211h10"></path>
+<path d="M508 211h10"></path>
+<g>
+<path d="M518 211h0"></path>
+<path d="M546 211h0"></path>
+<rect x="518" y="200" width="28" height="22" rx="10" ry="10"></rect>
+<text x="532" y="215">)</text>
+</g>
+<path d="M546 211h10"></path>
+</g>
+<path d="M556 211a10 10 0 0 0 10 -10v-160a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M 576 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>形式：</strong>每个聚合都需要一个 <code>AS</code> 名称。表达式、<code>DISTINCT</code>、<code>FILTER</code>、<code>OVER</code> 和其他函数都会被拒绝。</li>
+<li><strong><code>COUNT(*)</code></strong> 对行计数，**<code>COUNT(column)</code>** 对该列不为 <code>NULL</code> 的行计数。</li>
+<li><strong><code>SUM</code>、<code>MIN</code> 和 <code>MAX</code></strong> 会跳过 <code>NULL</code>，并在所有值都为 <code>NULL</code> 时返回 <code>NULL</code>。</li>
+<li><strong><code>ARG_MAX(arg, value)</code></strong> 给出 <code>value</code> 最大的那一行的 <code>arg</code>，例如最长 slice 的名称。<code>value</code> 为 <code>NULL</code> 的行会被跳过；所有 <code>value</code> 皆如此时返回 <code>NULL</code>。在并列最大的行中，<code>AGGREGATE</code> 里最先到达的获胜；在其他场合哪一行获胜没有定义。ClickHouse 称之为 <code>argMax</code>，DuckDB 称之为 <code>arg_max</code>，Trino、Spark 和 Snowflake 称之为 <code>max_by</code>。</li>
+<li><strong><code>PERCENTILE_DISC(column, fraction)</code></strong> 给出按顺序排在列值 <code>fraction</code> 位置上的值，因此 0.5 对应中位数，0.99 对应第 99 百分位。与 SQLite 一致，它会向下取整到实际值之一，并跳过 <code>NULL</code>。<code>fraction</code> 是写在查询中的 0 到 1 之间的数字。它会把每个值都保存在内存中。带 <code>ORDER BY</code> 的 <code>OVER</code> 会对每个新行重新读取至此为止的所有值，因此对数千行规模的分区较慢。</li>
+<li><strong>类型：</strong><code>COUNT</code>、<code>MIN</code> 和 <code>MAX</code> 接受任意列，<code>SUM</code> 和 <code>PERCENTILE_DISC</code> 接受数值列。<code>ARG_MAX</code> 的 <code>arg</code> 可以是任意类型，<code>value</code> 须为数值。来自 SQL 源、类型无法预先确定的列会被当作整数读取，并在查询运行时检查。</li>
+<li><strong>结果：</strong>计数的结果是 <code>LONG</code>。<code>SUM</code>、<code>MIN</code>、<code>MAX</code> 和 <code>PERCENTILE_DISC</code> 给出其列的类型，<code>ARG_MAX</code> 给出其 <code>arg</code> 的类型。<code>MIN</code> 和 <code>MAX</code> 按字节比较字符串，比较双精度浮点数时 <code>-0.0</code> 等于 <code>0.0</code>。整数 <code>SUM</code> 溢出会报错；双精度浮点 <code>SUM</code> 按值到达的顺序相加。</li>
+<li><strong>作用域：</strong>每个聚合读取的都是该阶段之前的行，因此一个聚合不能读取另一个聚合。</li>
+<li><strong>名称：</strong>聚合可以采用其他列已有的名称。该名称因此变得有歧义，后续阶段引用它时会出错。</li>
+</ul>
+<hr>
+<h2><a name="expressions" class="anchor" href="#expressions"></a>表达式 </h2><p><code>SELECT</code>、<code>EXTEND</code> 和 <code>SET</code> 可以通过以下内容计算值：</p>
+<ul>
+<li><p>列、<code>NULL</code>，以及数字和字符串字面量。</p>
+</li>
+<li><p>作用于数字的 <code>+</code>、<code>-</code>、<code>*</code>、<code>/</code> 和 <code>%</code>。任一操作数为 null 时结果为 null，除以零或对零取余的结果也为 null，与 SQLite 一致。整数溢出会导致查询失败，而 SQLite 在这种情况下会返回一个双精度浮点数。</p>
+</li>
+<li><p><code>=</code>、<code>==</code>、<code>!=</code>、<code>&lt;&gt;</code>、<code>&lt;</code>、<code>&lt;=</code>、<code>&gt;</code> 和 <code>&gt;=</code> 的结果为 0 或 1，任一侧为 null 时结果为 null。字符串按其字节比较。整数与浮点字面量的比较是精确的，与 <a href="#where"><code>WHERE</code></a> 中一样；与其他浮点值的比较则按双精度浮点数进行。字符串与数字比较会出错。</p>
+</li>
+<li><p><code>&lt;expr&gt; [NOT] GLOB &lt;string&gt;</code> 与 <code>&lt;expr&gt; [NOT] REGEXP &lt;string&gt;</code> 的结果为 0 或 1，<code>&lt;expr&gt;</code> 为 null 时结果为 null。模式必须是字符串字面量，且 <code>&lt;expr&gt;</code> 必须是字符串。除非模式自身带有锚定，<code>REGEXP</code> 匹配字符串的一部分，与 SQL 的 <code>REGEXP</code> 行为一致；无法编译的模式会报错。</p>
+</li>
+<li><p><code>&lt;expr&gt; IS [NOT] NULL</code> 的结果为 0 或 1。</p>
+</li>
+<li><p><code>&lt;expr&gt; [NOT] IN (&lt;literal&gt;, ...)</code> 的结果为 0 或 1，<code>&lt;expr&gt;</code> 为 null 时结果为 null。列表中含 <code>NULL</code> 时，<code>&lt;expr&gt;</code> 未被列出则结果为 null 而不是 0。整数与列表中双精度浮点数的比较是精确的，因此 2 匹配 <code>2.0</code>，永远不匹配 <code>2.5</code>。</p>
+</li>
+<li><p><code>&lt;expr&gt; [NOT] BETWEEN &lt;expr&gt; AND &lt;expr&gt;</code>，等价于 <code>&lt;expr&gt; &gt;= low AND &lt;expr&gt; &lt;= high</code>。</p>
+</li>
+<li><p><code>AND</code>、<code>OR</code> 和 <code>NOT</code> 的结果为 0 或 1，答案未知时为 null，与 SQL 一致：<code>NULL AND 0</code> 为 0，<code>NULL OR 1</code> 为 1。它们的操作数是条件，因此必须是数字。<code>TRUE</code> 和 <code>FALSE</code> 分别是 1 和 0。</p>
+</li>
+<li><p><code>CASE [&lt;expr&gt;] WHEN &lt;expr&gt; THEN &lt;expr&gt; ... [ELSE &lt;expr&gt;] END</code>，以及 <code>coalesce(&lt;expr&gt;, &lt;expr&gt;, ...)</code>、<code>ifnull(&lt;expr&gt;, &lt;expr&gt;)</code> 和 <code>iif(&lt;condition&gt;, &lt;expr&gt;, &lt;expr&gt;)</code>，它们本质上都是 <code>CASE</code>。没有 <code>ELSE</code> 的 <code>CASE</code> 在没有任何 <code>WHEN</code> 成立时给出 <code>NULL</code>。它的各个值必须全是数字或全是字符串：整数与双精度浮点数混用时得到双精度浮点数，<code>NULL</code> 可与任何类型搭配。条件为非零数字时视为真。每个分支都会在每行上计算，因此某个分支中的整数运算可能在并未走该分支的行上溢出，导致查询失败。</p>
+</li>
+<li><p><code>max(&lt;expr&gt;, &lt;expr&gt;, ...)</code> 和 <code>min(&lt;expr&gt;, &lt;expr&gt;, ...)</code>，给出一行中两个或更多数字中的最大值和最小值；任一为 null 时结果为 null。只要有一个是浮点值，结果就是浮点值。尚不支持字符串。只有一个参数时它们是聚合，可用于 <a href="#aggregate"><code>AGGREGATE</code></a> 和 <a href="#window-functions"><code>OVER</code></a>。</p>
+</li>
+</ul>
+<p>其他任何形式（如调用其他函数）尚不支持。</p>
+<h3><a name="window-functions" class="anchor" href="#window-functions"></a>窗口函数 </h3><p><code>SELECT</code> 和 <code>EXTEND</code> 的各项可以通过 <code>LEAD</code> 和 <code>LAG</code> 读取其他行的值，也可以用 <a href="#aggregate"><code>AGGREGATE</code></a> 的任意函数对它们做聚合：</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block">LEAD<span class="hljs-operator">|</span><span class="hljs-built_in">LAG</span>(<span class="hljs-operator">&lt;</span>expr<span class="hljs-operator">&gt;</span> [, <span class="hljs-operator">&lt;</span><span class="hljs-keyword">offset</span><span class="hljs-operator">&gt;</span> [, <span class="hljs-operator">&lt;</span><span class="hljs-keyword">default</span><span class="hljs-operator">&gt;</span>]]) <span class="hljs-keyword">OVER</span> (<span class="hljs-operator">&lt;</span><span class="hljs-keyword">window</span><span class="hljs-operator">&gt;</span>)
+<span class="hljs-operator">&lt;</span><span class="hljs-keyword">function</span><span class="hljs-operator">&gt;</span>(<span class="hljs-operator">&lt;</span><span class="hljs-keyword">column</span><span class="hljs-operator">&gt;</span>, ...) <span class="hljs-keyword">OVER</span> (<span class="hljs-operator">&lt;</span><span class="hljs-keyword">window</span><span class="hljs-operator">&gt;</span>)
+<span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">OVER</span> (<span class="hljs-operator">&lt;</span><span class="hljs-keyword">window</span><span class="hljs-operator">&gt;</span>)
+
+<span class="hljs-operator">&lt;</span><span class="hljs-keyword">window</span><span class="hljs-operator">&gt;</span>:
+  [<span class="hljs-keyword">PARTITION</span> <span class="hljs-keyword">BY</span> <span class="hljs-operator">&lt;</span><span class="hljs-keyword">column</span><span class="hljs-operator">&gt;</span>, ...] [<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-operator">&lt;</span><span class="hljs-keyword">column</span><span class="hljs-operator">&gt;</span> [<span class="hljs-keyword">ASC</span><span class="hljs-operator">|</span><span class="hljs-keyword">DESC</span>], ...]</code></div><ul>
+<li><code>LEAD</code> 给出其分区内当前行之后第 <code>&lt;offset&gt;</code> 行上的 <code>&lt;expr&gt;</code>，<code>LAG</code> 给出之前第 <code>&lt;offset&gt;</code> 行上的值。<code>&lt;offset&gt;</code> 是大于等于 0 的整数字面量，省略时为 1。</li>
+<li>当该行位于分区之外时，调用给出在当前行上计算的 <code>&lt;default&gt;</code>，未提供时给出 <code>NULL</code>。<code>&lt;default&gt;</code> 必须与 <code>&lt;expr&gt;</code> 有共同的类型，两者都会转换为该类型。</li>
+<li>不带 <code>ORDER BY</code> 的聚合对每行给出其整个分区的结果。带 <code>ORDER BY</code> 时给出累计结果，覆盖截至当前行（含）的各行。在 <code>ORDER BY</code> 上并列的行会被一起计入，因此它们得到相同的结果。这与 SQLite 一致。</li>
+<li>调用与其他表达式并无不同，因此 <code>ts - LAG(ts) OVER (...)</code> 是可用的。</li>
+<li>没有 <code>PARTITION BY</code> 时所有行同属一个分区；没有 <code>ORDER BY</code> 时行保持其到达该阶段的顺序。在 <code>ORDER BY</code> 上并列的行也保持该顺序，而 SQLite 对此未作定义。</li>
+<li>该阶段输出的行按分区分组，各分区按其第一行到达的顺序排列，分区内按 <code>ORDER BY</code> 排序。后续的 <a href="#order-by"><code>ORDER BY</code></a> 可以改变这一点。</li>
+<li>该阶段之后的 <code>WHERE</code> 过滤的是其输出：它绝不会改变这些调用读取的行。</li>
+</ul>
+<p>帧（<code>ROWS</code>、<code>RANGE</code>、<code>GROUPS</code>、<code>BETWEEN</code>、<code>EXCLUDE</code>）、<code>FILTER</code>、命名窗口、其他窗口函数、<code>NULLS FIRST</code> 和 <code>NULLS LAST</code>、列以外的键和聚合参数，以及整数字面量以外的偏移量尚不支持。</p>
+<hr>
+<h2><a name="--6" class="anchor" href="#--6"></a>阶段</h2><h3><a name="where" class="anchor" href="#where"></a><code>WHERE</code> </h3><p>保留条件为真的行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="233" height="62" viewBox="0 0 233 62">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M110 31h0"></path>
+<rect x="50" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="80" y="35">WHERE</text>
+</g>
+<path d="M110 31h10"></path>
+<path d="M120 31h10"></path>
+<g>
+<path d="M130 31h0"></path>
+<path d="M182 31h0"></path>
+<rect x="130" y="20" width="52" height="22"></rect>
+<text x="156" y="35">expr</text>
+</g>
+<path d="M182 31h10"></path>
+<path d="M 192 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>条件是任何给出数字的<a href="#expressions">表达式</a>。当结果既不为 null 也不为 0 时该行被保留，与 SQL 一致，因此 <code>NULL</code> 匹配不到任何内容，<code>NOT NULL</code> 也匹配不到。</li>
+<li>由 <code>AND</code> 连接、把列与字面量作比较的条件会先被测试，如 <code>dur &gt; 1000</code>、<code>name GLOB &#39;Graphics*&#39;</code>、<code>name REGEXP &#39;^a&#39;</code>、<code>track_id IN (1, 2)</code>、<code>ts BETWEEN 0 AND 10</code> 或 <code>parent_id IS NULL</code>：在可行之处通过搜索表的已排序列和索引来完成。其他条件（如 <code>a &gt; 2 OR b &gt; 2</code> 或 <code>ts + dur &gt; end_ts</code>）则在之后测试。除此之外，各条件的计算顺序未作规定，因此被其他条件丢弃的行上的溢出仍可能导致查询失败。</li>
+<li>字符串永远不会被转换为数字，数字也不会被转换为字符串。数值列与字符串比较、或字符串列与数字比较都会报错：<code>dur = &#39;5&#39;</code> 会失败并报错 <code>expected a number to compare with a numeric column, but got a string</code>。对 Perfetto 表执行普通 SQL 在这里不会报错：只是匹配不到任何行。</li>
+<li>保留所有列和别名，以及行的顺序。</li>
+</ul>
+<h3><a name="distinct" class="anchor" href="#distinct"></a><code>DISTINCT</code> </h3><p>移除重复的行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="185" height="62" viewBox="0 0 185 62">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M134 31h0"></path>
+<rect x="50" y="20" width="84" height="22" rx="10" ry="10"></rect>
+<text x="92" y="35">DISTINCT</text>
+</g>
+<path d="M134 31h10"></path>
+<path d="M 144 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>当两行在所有按裸名称可找到的列上都一致时，它们相等。<code>NULL</code> 之间视为相等。</li>
+<li>只有通过别名才能找到的列（如交集的 <code>x.ts</code>）不参与比较，并且会被丢弃，因为它们在每行上没有唯一的值。别名会保留，只持有参与过比较的列。</li>
+<li>每组相等的行只保留第一行，保留下来的行维持原有顺序。</li>
+<li>行最多可以有 64 列。</li>
+</ul>
+<h3><a name="order-by" class="anchor" href="#order-by"></a><code>ORDER BY</code> </h3><p>对行排序：</p>
+<div class="railroad"><svg class="railroad-diagram" width="477" height="132" viewBox="0 0 477 132">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M110 41h0"></path>
+<rect x="50" y="30" width="60" height="22" rx="10" ry="10"></rect>
+<text x="80" y="45">ORDER</text>
+</g>
+<path d="M110 41h10"></path>
+<path d="M120 41h10"></path>
+<g>
+<path d="M130 41h0"></path>
+<path d="M166 41h0"></path>
+<rect x="130" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="148" y="45">BY</text>
+</g>
+<path d="M166 41h10"></path>
+<path d="M176 41h10"></path>
+<g>
+<path d="M186 41h0"></path>
+<path d="M426 41h0"></path>
+<path d="M186 41h10"></path>
+<g>
+<path d="M196 41h0"></path>
+<path d="M416 41h0"></path>
+<path d="M196 41h10"></path>
+<g>
+<path d="M206 41h0"></path>
+<path d="M274 41h0"></path>
+<rect x="206" y="30" width="68" height="22"></rect>
+<text x="240" y="45">column</text>
+</g>
+<path d="M274 41h10"></path>
+<g>
+<path d="M284 41h0"></path>
+<path d="M416 41h0"></path>
+<path d="M284 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M304 21h92"></path>
+</g>
+<path d="M396 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M284 41h20"></path>
+<g>
+<path d="M304 41h0"></path>
+<path d="M396 41h0"></path>
+<path d="M304 41h20"></path>
+<g>
+<path d="M324 41h4"></path>
+<path d="M372 41h4"></path>
+<rect x="328" y="30" width="44" height="22" rx="10" ry="10"></rect>
+<text x="350" y="45">ASC</text>
+</g>
+<path d="M376 41h20"></path>
+<path d="M304 41a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M324 71h0"></path>
+<path d="M376 71h0"></path>
+<rect x="324" y="60" width="52" height="22" rx="10" ry="10"></rect>
+<text x="350" y="75">DESC</text>
+</g>
+<path d="M376 71a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M396 41h20"></path>
+</g>
+</g>
+<path d="M416 41h10"></path>
+<path d="M196 41a10 10 0 0 0 -10 10v40a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M196 101h96"></path>
+<path d="M320 101h96"></path>
+<rect x="292" y="90" width="28" height="22" rx="10" ry="10"></rect>
+<text x="306" y="105">,</text>
+</g>
+<path d="M416 101a10 10 0 0 0 10 -10v-40a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M426 41h10"></path>
+<path d="M 436 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>第一个键决定顺序，后续每个键用来消解前面键相同时的并列。每个键默认为 <code>ASC</code>。</li>
+<li>键是一个列，可以带限定符。尚不支持表达式。</li>
+<li>字符串按其字节排序，与 SQLite 默认的 <code>BINARY</code> 排序规则一致。</li>
+<li>与 SQLite 一致，升序时 <code>NULL</code> 排在最前，降序时排在最后。</li>
+<li>在所有键上都相等的行保持原有顺序。</li>
+<li>保留所有列和别名。</li>
+<li><code>JOIN</code>、各 interval 阶段、<code>TREE ACCUMULATE</code>、<code>GRAPH TREE</code> 和 <code>AGGREGATE</code> 会以自己的方式排列行，因此应把 <code>ORDER BY</code> 放在它们之后。</li>
+</ul>
+<h3><a name="limit" class="anchor" href="#limit"></a><code>LIMIT</code> </h3><p>跳过一些行后，保留最前面的行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="465" height="72" viewBox="0 0 465 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M110 41h0"></path>
+<rect x="50" y="30" width="60" height="22" rx="10" ry="10"></rect>
+<text x="80" y="45">LIMIT</text>
+</g>
+<path d="M110 41h10"></path>
+<path d="M120 41h10"></path>
+<g>
+<path d="M130 41h0"></path>
+<path d="M190 41h0"></path>
+<rect x="130" y="30" width="60" height="22"></rect>
+<text x="160" y="45">count</text>
+</g>
+<path d="M190 41h10"></path>
+<g>
+<path d="M200 41h0"></path>
+<path d="M424 41h0"></path>
+<path d="M200 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M220 21h184"></path>
+</g>
+<path d="M404 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M200 41h20"></path>
+<g>
+<path d="M220 41h0"></path>
+<path d="M404 41h0"></path>
+<path d="M220 41h10"></path>
+<g>
+<path d="M230 41h0"></path>
+<path d="M298 41h0"></path>
+<rect x="230" y="30" width="68" height="22" rx="10" ry="10"></rect>
+<text x="264" y="45">OFFSET</text>
+</g>
+<path d="M298 41h10"></path>
+<path d="M308 41h10"></path>
+<g>
+<path d="M318 41h0"></path>
+<path d="M394 41h0"></path>
+<rect x="318" y="30" width="76" height="22"></rect>
+<text x="356" y="45">skipped</text>
+</g>
+<path d="M394 41h10"></path>
+</g>
+<path d="M404 41h20"></path>
+</g>
+<path d="M 424 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>按到达顺序跳过 <code>&lt;skipped&gt;</code> 行，然后最多保留 <code>&lt;count&gt;</code> 行。要保留排序后最前面的行，请把它放在 <a href="#order-by"><code>ORDER BY</code></a> 之后。</li>
+<li><code>&lt;count&gt;</code> 和 <code>&lt;skipped&gt;</code> 是整数字面量。与 SQL 一致，负的 count 保留所有行，负的 offset 不跳过任何行。</li>
+<li>保留所有列和别名。</li>
+</ul>
+<h3><a name="limit-per" class="anchor" href="#limit-per"></a><code>LIMIT ... PER</code> </h3><p>跳过每个组的一些行后，保留每组最前面的行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="637" height="102" viewBox="0 0 637 102">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M110 41h0"></path>
+<rect x="50" y="30" width="60" height="22" rx="10" ry="10"></rect>
+<text x="80" y="45">LIMIT</text>
+</g>
+<path d="M110 41h10"></path>
+<path d="M120 41h10"></path>
+<g>
+<path d="M130 41h0"></path>
+<path d="M190 41h0"></path>
+<rect x="130" y="30" width="60" height="22"></rect>
+<text x="160" y="45">count</text>
+</g>
+<path d="M190 41h10"></path>
+<g>
+<path d="M200 41h0"></path>
+<path d="M424 41h0"></path>
+<path d="M200 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M220 21h184"></path>
+</g>
+<path d="M404 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M200 41h20"></path>
+<g>
+<path d="M220 41h0"></path>
+<path d="M404 41h0"></path>
+<path d="M220 41h10"></path>
+<g>
+<path d="M230 41h0"></path>
+<path d="M298 41h0"></path>
+<rect x="230" y="30" width="68" height="22" rx="10" ry="10"></rect>
+<text x="264" y="45">OFFSET</text>
+</g>
+<path d="M298 41h10"></path>
+<path d="M308 41h10"></path>
+<g>
+<path d="M318 41h0"></path>
+<path d="M394 41h0"></path>
+<rect x="318" y="30" width="76" height="22"></rect>
+<text x="356" y="45">skipped</text>
+</g>
+<path d="M394 41h10"></path>
+</g>
+<path d="M404 41h20"></path>
+</g>
+<path d="M424 41h10"></path>
+<g>
+<path d="M434 41h0"></path>
+<path d="M478 41h0"></path>
+<rect x="434" y="30" width="44" height="22" rx="10" ry="10"></rect>
+<text x="456" y="45">PER</text>
+</g>
+<path d="M478 41h10"></path>
+<path d="M488 41h10"></path>
+<g>
+<path d="M498 41h0"></path>
+<path d="M586 41h0"></path>
+<path d="M498 41h10"></path>
+<g>
+<path d="M508 41h0"></path>
+<path d="M576 41h0"></path>
+<rect x="508" y="30" width="68" height="22"></rect>
+<text x="542" y="45">column</text>
+</g>
+<path d="M576 41h10"></path>
+<path d="M508 41a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M508 71h20"></path>
+<path d="M556 71h20"></path>
+<rect x="528" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="542" y="75">,</text>
+</g>
+<path d="M576 71a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M586 41h10"></path>
+<path d="M 596 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>组是在每个 <code>PER</code> 列上都相等的行。<code>NULL</code> 之间视为相等，与 <a href="#distinct"><code>DISTINCT</code></a> 一致。</li>
+<li>对每个组，先跳过其前 <code>&lt;skipped&gt;</code> 行，然后按到达顺序最多保留其中 <code>&lt;count&gt;</code> 行。要按排序保留每组最前面的行，请把它放在 <a href="#order-by"><code>ORDER BY</code></a> 之后。</li>
+<li><code>&lt;count&gt;</code> 和 <code>&lt;skipped&gt;</code> 与 <a href="#limit"><code>LIMIT</code></a> 中相同。</li>
+<li>保留所有列和别名，且保留的行维持原有顺序。</li>
+</ul>
+<p>例如，每条 track 上最长的三个 slice：</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block"><span class="hljs-keyword">FROM</span> slice
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> dur <span class="hljs-keyword">DESC</span>
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> LIMIT <span class="hljs-number">3</span> <span class="hljs-keyword">PER</span> track_id;</code></div><p>在 SQL 中这需要窗口函数，例如只保留 <code>row_number() OVER (PARTITION BY track_id ORDER BY dur DESC)</code> 不超过 3 的行。ClickHouse 将其写作 <code>LIMIT 3 BY track_id</code>。</p>
+<h3><a name="join" class="anchor" href="#join"></a><code>JOIN</code> </h3><p>为每行追加键与之匹配的另一关系中各行的列：</p>
+<div class="railroad"><svg class="railroad-diagram" width="741" height="162" viewBox="0 0 741 162">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 41h0"></path>
+<path d="M180 41h0"></path>
+<path d="M40 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M60 21h100"></path>
+</g>
+<path d="M160 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M40 41h20"></path>
+<g>
+<path d="M60 41h0"></path>
+<path d="M160 41h0"></path>
+<path d="M60 41h20"></path>
+<g>
+<path d="M80 41h0"></path>
+<path d="M140 41h0"></path>
+<rect x="80" y="30" width="60" height="22" rx="10" ry="10"></rect>
+<text x="110" y="45">INNER</text>
+</g>
+<path d="M140 41h20"></path>
+<path d="M60 41a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M80 71h4"></path>
+<path d="M136 71h4"></path>
+<rect x="84" y="60" width="52" height="22" rx="10" ry="10"></rect>
+<text x="110" y="75">LEFT</text>
+</g>
+<path d="M140 71a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M160 41h20"></path>
+</g>
+<path d="M180 41h10"></path>
+<g>
+<path d="M190 41h0"></path>
+<path d="M242 41h0"></path>
+<rect x="190" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="216" y="45">JOIN</text>
+</g>
+<path d="M242 41h10"></path>
+<path d="M252 41h10"></path>
+<g>
+<path d="M262 41h0"></path>
+<path d="M330 41h0"></path>
+<rect x="262" y="30" width="68" height="22"></rect>
+<text x="296" y="45">source</text>
+</g>
+<path d="M330 41h10"></path>
+<g>
+<path d="M340 41h0"></path>
+<path d="M700 41h0"></path>
+<path d="M340 41h20"></path>
+<g>
+<path d="M360 41h0"></path>
+<path d="M680 41h0"></path>
+<path d="M360 41h10"></path>
+<g>
+<path d="M370 41h0"></path>
+<path d="M406 41h0"></path>
+<rect x="370" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="388" y="45">ON</text>
+</g>
+<path d="M406 41h10"></path>
+<path d="M416 41h10"></path>
+<g>
+<path d="M426 41h0"></path>
+<path d="M670 41h0"></path>
+<path d="M426 41h10"></path>
+<g>
+<path d="M436 41h0"></path>
+<path d="M660 41h0"></path>
+<path d="M436 41h10"></path>
+<g>
+<path d="M446 41h0"></path>
+<path d="M514 41h0"></path>
+<rect x="446" y="30" width="68" height="22"></rect>
+<text x="480" y="45">column</text>
+</g>
+<path d="M514 41h10"></path>
+<path d="M524 41h10"></path>
+<g>
+<path d="M534 41h0"></path>
+<path d="M562 41h0"></path>
+<rect x="534" y="30" width="28" height="22" rx="10" ry="10"></rect>
+<text x="548" y="45">=</text>
+</g>
+<path d="M562 41h10"></path>
+<path d="M572 41h10"></path>
+<g>
+<path d="M582 41h0"></path>
+<path d="M650 41h0"></path>
+<rect x="582" y="30" width="68" height="22"></rect>
+<text x="616" y="45">column</text>
+</g>
+<path d="M650 41h10"></path>
+</g>
+<path d="M660 41h10"></path>
+<path d="M436 41a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M436 71h90"></path>
+<path d="M570 71h90"></path>
+<rect x="526" y="60" width="44" height="22" rx="10" ry="10"></rect>
+<text x="548" y="75">AND</text>
+</g>
+<path d="M660 71a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M670 41h10"></path>
+</g>
+<path d="M680 41h20"></path>
+<path d="M340 41a10 10 0 0 1 10 10v40a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M360 101h18"></path>
+<path d="M662 101h18"></path>
+<path d="M378 101h10"></path>
+<g>
+<path d="M388 101h0"></path>
+<path d="M448 101h0"></path>
+<rect x="388" y="90" width="60" height="22" rx="10" ry="10"></rect>
+<text x="418" y="105">USING</text>
+</g>
+<path d="M448 101h10"></path>
+<path d="M458 101h10"></path>
+<g>
+<path d="M468 101h0"></path>
+<path d="M496 101h0"></path>
+<rect x="468" y="90" width="28" height="22" rx="10" ry="10"></rect>
+<text x="482" y="105">(</text>
+</g>
+<path d="M496 101h10"></path>
+<path d="M506 101h10"></path>
+<g>
+<path d="M516 101h0"></path>
+<path d="M604 101h0"></path>
+<path d="M516 101h10"></path>
+<g>
+<path d="M526 101h0"></path>
+<path d="M594 101h0"></path>
+<rect x="526" y="90" width="68" height="22"></rect>
+<text x="560" y="105">column</text>
+</g>
+<path d="M594 101h10"></path>
+<path d="M526 101a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M526 131h20"></path>
+<path d="M574 131h20"></path>
+<rect x="546" y="120" width="28" height="22" rx="10" ry="10"></rect>
+<text x="560" y="135">,</text>
+</g>
+<path d="M594 131a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M604 101h10"></path>
+<path d="M614 101h10"></path>
+<g>
+<path d="M624 101h0"></path>
+<path d="M652 101h0"></path>
+<rect x="624" y="90" width="28" height="22" rx="10" ry="10"></rect>
+<text x="638" y="105">)</text>
+</g>
+<path d="M652 101h10"></path>
+</g>
+<path d="M680 101a10 10 0 0 0 10 -10v-40a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M 700 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><code>ON</code> 的每个等式为每一侧各命名一个列，二者必须相等。<code>USING</code> 命名两侧都有的列，并且只保留输入一侧的那一份。当每一对列都相等时，该行匹配成功。</li>
+<li>键可以是整数、双精度浮点数或字符串。整数与同值的双精度浮点数匹配。字符串永远不与数字匹配：那是错误。</li>
+<li>无论哪一侧，任何键列中为 null 的值都不匹配任何内容。</li>
+<li>右侧每个与其键相同的行都会让该行被输出一次。</li>
+<li>内连接会在内存中持有预计在其 <code>WHERE</code> 之后持有成本更低的一侧，并让另一侧流过它。左连接持有其右侧。如果后续的 <code>WHERE</code> 或 <code>JOIN</code> 反正会丢弃未匹配的行，那么这个 <code>LEFT JOIN</code> 会按内连接运行。三个或更多表的连续连接会按预期产生最少行的顺序进行，与书写顺序无关。</li>
+<li>内连接丢弃没有匹配的行，左连接则保留一次，右侧各列填 null。</li>
+<li>先输出输入的列，然后是右侧的列。行没有已知的顺序。右侧的别名（如果有）限定其列。</li>
+</ul>
+<h3><a name="interval-flatten" class="anchor" href="#interval-flatten"></a><code>INTERVAL FLATTEN</code> </h3><p>把重叠的区间切分成段，并对每段中处于活动状态的行做聚合：</p>
+<div class="railroad"><svg class="railroad-diagram" width="685" height="72" viewBox="0 0 685 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M134 41h0"></path>
+<rect x="50" y="30" width="84" height="22" rx="10" ry="10"></rect>
+<text x="92" y="45">INTERVAL</text>
+</g>
+<path d="M134 41h10"></path>
+<path d="M144 41h10"></path>
+<g>
+<path d="M154 41h0"></path>
+<path d="M230 41h0"></path>
+<rect x="154" y="30" width="76" height="22" rx="10" ry="10"></rect>
+<text x="192" y="45">FLATTEN</text>
+</g>
+<path d="M230 41h10"></path>
+<g>
+<path d="M240 41h0"></path>
+<path d="M380 41h0"></path>
+<path d="M240 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M260 21h100"></path>
+</g>
+<path d="M360 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M240 41h20"></path>
+<g>
+<path d="M260 41h0"></path>
+<path d="M360 41h0"></path>
+<rect x="260" y="30" width="100" height="22"></rect>
+<text x="310" y="45">per-clause</text>
+</g>
+<path d="M360 41h20"></path>
+</g>
+<path d="M380 41h10"></path>
+<g>
+<path d="M390 41h0"></path>
+<path d="M482 41h0"></path>
+<rect x="390" y="30" width="92" height="22" rx="10" ry="10"></rect>
+<text x="436" y="45">AGGREGATE</text>
+</g>
+<path d="M482 41h10"></path>
+<path d="M492 41h10"></path>
+<g>
+<path d="M502 41h0"></path>
+<path d="M634 41h0"></path>
+<rect x="502" y="30" width="132" height="22"></rect>
+<text x="568" y="45">aggregate-list</text>
+</g>
+<path d="M634 41h10"></path>
+<path d="M 644 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>区间：</strong>裸的 <code>ts</code> 和 <code>dur</code>，它们必须是整数列。输入不需要预先排序。</li>
+<li><strong>分组：</strong>每种 <code>PER</code> 值的组合各自单独扁平化。没有 <code>PER</code> 时，所有行为一组。<code>NULL</code> 键归为一组。</li>
+<li><strong>聚合：</strong>至少一个；参见<a href="#aggregates">聚合</a>。每个聚合都在覆盖某个段的行上计算。</li>
+<li><strong>输出：</strong><code>ts</code>、<code>dur</code>、<code>PER</code> 列，然后是聚合列。其余所有列和所有别名都会被丢弃。列出两次的 <code>PER</code> 列只输出一次。</li>
+</ul>
+<p>区间规则：</p>
+<ul>
+<li><strong>段：</strong>输出在每个输入的起点和终点处切分。没有行的间隙不产生输出。相邻的段即使值相同也不会合并。</li>
+<li><strong>点：</strong>同一时刻上 <code>dur = 0</code> 的行会额外产生一个 <code>dur = 0</code> 的段。该段的聚合覆盖这些点以及在该时刻处于活动状态的区间：在该时刻开始的区间计入，在该时刻结束的区间不计入。点不计入其他段。</li>
+<li><strong><code>NULL</code> 边界：</strong><code>ts</code> 或 <code>dur</code> 为 <code>NULL</code> 的行会被跳过。</li>
+<li><strong>负边界：</strong><code>ts</code> 或 <code>dur</code> 为负会报错 <code>ts or dur is below zero</code>。这包括未完成 slice 或 <code>INTERVALS FROM EVENTS ... KEEPING LAST OPEN</code> 产生的 <code>dur = -1</code>：请先过滤掉这些行，或先用 <code>CLOSING LAST AT</code> 闭合它们。</li>
+<li><strong>溢出：</strong><code>ts + dur</code> 超出 64 位范围会失败并报错 <code>integer overflow</code>。</li>
+</ul>
+<p>示例参见<a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-pipe-getting-started.html#flattening-overlapping-intervals-interval-flatten">扁平化重叠区间</a>。</p>
+<h3><a name="interval-fill-gaps" class="anchor" href="#interval-fill-gaps"></a><code>INTERVAL FILL GAPS</code> </h3><p>保留每一行，并为背景区间中没有任何行覆盖的每一段补一行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="629" height="72" viewBox="0 0 629 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M134 41h0"></path>
+<rect x="50" y="30" width="84" height="22" rx="10" ry="10"></rect>
+<text x="92" y="45">INTERVAL</text>
+</g>
+<path d="M134 41h10"></path>
+<path d="M144 41h10"></path>
+<g>
+<path d="M154 41h0"></path>
+<path d="M206 41h0"></path>
+<rect x="154" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="180" y="45">FILL</text>
+</g>
+<path d="M206 41h10"></path>
+<path d="M216 41h10"></path>
+<g>
+<path d="M226 41h0"></path>
+<path d="M278 41h0"></path>
+<rect x="226" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="252" y="45">GAPS</text>
+</g>
+<path d="M278 41h10"></path>
+<path d="M288 41h10"></path>
+<g>
+<path d="M298 41h0"></path>
+<path d="M350 41h0"></path>
+<rect x="298" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="324" y="45">WITH</text>
+</g>
+<path d="M350 41h10"></path>
+<path d="M360 41h10"></path>
+<g>
+<path d="M370 41h0"></path>
+<path d="M438 41h0"></path>
+<rect x="370" y="30" width="68" height="22"></rect>
+<text x="404" y="45">source</text>
+</g>
+<path d="M438 41h10"></path>
+<g>
+<path d="M448 41h0"></path>
+<path d="M588 41h0"></path>
+<path d="M448 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M468 21h100"></path>
+</g>
+<path d="M568 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M448 41h20"></path>
+<g>
+<path d="M468 41h0"></path>
+<path d="M568 41h0"></path>
+<rect x="468" y="30" width="100" height="22"></rect>
+<text x="518" y="45">per-clause</text>
+</g>
+<path d="M568 41h20"></path>
+</g>
+<path d="M 588 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p><code>&lt;source&gt;</code> 持有背景区间。</p>
+<ul>
+<li><strong>区间：</strong>裸的 <code>ts</code> 和 <code>dur</code>，输入和背景中都是如此。</li>
+<li><strong>泳道：</strong>每种 <code>PER</code> 值的组合各自单独填充。背景要么拥有全部 <code>PER</code> 列，要么一个也没有：<ul>
+<li>拥有时，它指明存在哪些泳道。没有输入的泳道会被整条填充，而背景中没有的泳道里的输入不会得到填充行。</li>
+<li>没有时，同一背景作用于输入中的每条泳道。</li>
+</ul>
+</li>
+<li><strong>填充行</strong>按名称取背景各列的值，取其所在泳道的 <code>PER</code> 值，其余所有列均为 <code>NULL</code>。背景的每一列也必须出现在输入中。</li>
+<li><strong>类型：</strong>一个列在两个输入中只能有一种类型。一个输入中为字符串、另一个中为数字的列会报错。</li>
+<li><strong>输出：</strong>输入的列。行以任意顺序输出。别名会保留。</li>
+</ul>
+<p>区间规则：</p>
+<ul>
+<li><strong>覆盖：</strong>相互重叠的输入行覆盖它们的并集。点不会分割填充行。</li>
+<li><strong><code>NULL</code> 边界：</strong><code>ts</code> 或 <code>dur</code> 为 <code>NULL</code> 的输入行不覆盖任何时间，但仍然会被输出。</li>
+<li><strong>负边界：</strong><code>ts</code> 或 <code>dur</code> 为负会报错 <code>ts or dur is below zero</code>。这包括未完成 slice 或 <code>INTERVALS FROM EVENTS ... KEEPING LAST OPEN</code> 产生的 <code>dur = -1</code>：请先过滤掉这些行，或先用 <code>CLOSING LAST AT</code> 闭合它们。</li>
+<li><strong>溢出：</strong><code>ts + dur</code> 超出 64 位范围会失败并报错 <code>integer overflow</code>。</li>
+<li><strong>背景重叠：</strong>同一泳道内相互重叠的背景行会报错。</li>
+</ul>
+<p>示例参见<a href="/perfetto-docs-zh-cn/docs/analysis/perfetto-sql-pipe-getting-started.html#filling-gaps-interval-fill-gaps">填充间隙</a>。</p>
+<h3><a name="interval-key-overlapping" class="anchor" href="#interval-key-overlapping"></a><code>INTERVAL KEY OVERLAPPING</code> </h3><p>为每行给出一个键，标识它所属的那段连续时间：</p>
+<div class="railroad"><svg class="railroad-diagram" width="637" height="72" viewBox="0 0 637 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M134 41h0"></path>
+<rect x="50" y="30" width="84" height="22" rx="10" ry="10"></rect>
+<text x="92" y="45">INTERVAL</text>
+</g>
+<path d="M134 41h10"></path>
+<path d="M144 41h10"></path>
+<g>
+<path d="M154 41h0"></path>
+<path d="M198 41h0"></path>
+<rect x="154" y="30" width="44" height="22" rx="10" ry="10"></rect>
+<text x="176" y="45">KEY</text>
+</g>
+<path d="M198 41h10"></path>
+<path d="M208 41h10"></path>
+<g>
+<path d="M218 41h0"></path>
+<path d="M326 41h0"></path>
+<rect x="218" y="30" width="108" height="22" rx="10" ry="10"></rect>
+<text x="272" y="45">OVERLAPPING</text>
+</g>
+<path d="M326 41h10"></path>
+<g>
+<path d="M336 41h0"></path>
+<path d="M476 41h0"></path>
+<path d="M336 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M356 21h100"></path>
+</g>
+<path d="M456 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M336 41h20"></path>
+<g>
+<path d="M356 41h0"></path>
+<path d="M456 41h0"></path>
+<rect x="356" y="30" width="100" height="22"></rect>
+<text x="406" y="45">per-clause</text>
+</g>
+<path d="M456 41h20"></path>
+</g>
+<path d="M476 41h10"></path>
+<g>
+<path d="M486 41h0"></path>
+<path d="M522 41h0"></path>
+<rect x="486" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="504" y="45">AS</text>
+</g>
+<path d="M522 41h10"></path>
+<path d="M532 41h10"></path>
+<g>
+<path d="M542 41h0"></path>
+<path d="M586 41h0"></path>
+<rect x="542" y="30" width="44" height="22"></rect>
+<text x="564" y="45">key</text>
+</g>
+<path d="M586 41h10"></path>
+<path d="M 596 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>区间：</strong>裸的 <code>ts</code> 和 <code>dur</code>，它们必须是整数列。输入不需要预先排序。</li>
+<li><strong>键：</strong>当两行直接或经由其他行重叠或相接时，它们得到相同的键。任何大小的间隙都会开启一个新键。</li>
+<li><strong>泳道：</strong><code>PER</code> 值不同的行永远不会共享键。没有 <code>PER</code> 时，所有行为一条泳道。<code>NULL</code> 值之间视为相等。</li>
+<li><strong>取值：</strong>键是从 0 开始计数的整数。其取值在查询之间不稳定，因此只能用来比较同一阶段输出中的行。</li>
+<li><strong>输出：</strong>所有输入列，然后是键。别名会保留，但不包含新增的列。</li>
+</ul>
+<p>区间规则：</p>
+<ul>
+<li><code>ts</code> 或 <code>dur</code> 为 <code>NULL</code> 的行得到 <code>NULL</code> 键。</li>
+<li><strong>负边界</strong>会报错。请先过滤掉 <code>dur = -1</code> 的未完成 slice。</li>
+<li><strong>溢出</strong>会报错。</li>
+<li>只有当后续阶段读取键时才会检查错误；否则该阶段会被跳过。</li>
+</ul>
+<p>要为每段获取一行，请使用
+<a href="#interval-merge-overlapping"><code>INTERVAL MERGE OVERLAPPING</code></a>。</p>
+<h3><a name="interval-merge-overlapping" class="anchor" href="#interval-merge-overlapping"></a><code>INTERVAL MERGE OVERLAPPING</code> </h3><p>把每段连续时间中的行合并为一行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="797" height="72" viewBox="0 0 797 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M134 41h0"></path>
+<rect x="50" y="30" width="84" height="22" rx="10" ry="10"></rect>
+<text x="92" y="45">INTERVAL</text>
+</g>
+<path d="M134 41h10"></path>
+<path d="M144 41h10"></path>
+<g>
+<path d="M154 41h0"></path>
+<path d="M214 41h0"></path>
+<rect x="154" y="30" width="60" height="22" rx="10" ry="10"></rect>
+<text x="184" y="45">MERGE</text>
+</g>
+<path d="M214 41h10"></path>
+<path d="M224 41h10"></path>
+<g>
+<path d="M234 41h0"></path>
+<path d="M342 41h0"></path>
+<rect x="234" y="30" width="108" height="22" rx="10" ry="10"></rect>
+<text x="288" y="45">OVERLAPPING</text>
+</g>
+<path d="M342 41h10"></path>
+<g>
+<path d="M352 41h0"></path>
+<path d="M492 41h0"></path>
+<path d="M352 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M372 21h100"></path>
+</g>
+<path d="M472 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M352 41h20"></path>
+<g>
+<path d="M372 41h0"></path>
+<path d="M472 41h0"></path>
+<rect x="372" y="30" width="100" height="22"></rect>
+<text x="422" y="45">per-clause</text>
+</g>
+<path d="M472 41h20"></path>
+</g>
+<path d="M492 41h10"></path>
+<g>
+<path d="M502 41h0"></path>
+<path d="M594 41h0"></path>
+<rect x="502" y="30" width="92" height="22" rx="10" ry="10"></rect>
+<text x="548" y="45">AGGREGATE</text>
+</g>
+<path d="M594 41h10"></path>
+<path d="M604 41h10"></path>
+<g>
+<path d="M614 41h0"></path>
+<path d="M746 41h0"></path>
+<rect x="614" y="30" width="132" height="22"></rect>
+<text x="680" y="45">aggregate-list</text>
+</g>
+<path d="M746 41h10"></path>
+<path d="M 756 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>合并：</strong>当 <a href="#interval-key-overlapping"><code>INTERVAL KEY OVERLAPPING</code></a>
+会给两行相同的键时，它们被合并。</li>
+<li><strong>聚合：</strong>至少一个；参见<a href="#aggregates">聚合</a>。它们合并每一段中的各行。</li>
+<li><strong>输出：</strong>覆盖该段的 <code>ts</code> 和 <code>dur</code>、<code>PER</code> 列，然后是聚合列。其余所有列和所有别名都会被丢弃。</li>
+<li><code>ts</code> 或 <code>dur</code> 为 <code>NULL</code> 的行会被跳过。</li>
+<li><strong>错误：</strong>与 <code>INTERVAL KEY OVERLAPPING</code> 相同。</li>
+</ul>
+<p><code>PER</code> 列决定合并什么。使用 <code>PER utid</code> 时，下面给出每个线程有任意状态的时间；再加上 <code>state</code> 则给出每种状态的连续段：</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block"><span class="hljs-keyword">FROM</span> thread_state
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> <span class="hljs-keyword">WHERE</span> dur <span class="hljs-operator">&gt;=</span> <span class="hljs-number">0</span>
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> <span class="hljs-type">INTERVAL</span> <span class="hljs-keyword">MERGE</span> OVERLAPPING <span class="hljs-keyword">PER</span> utid, state AGGREGATE <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> fragments;</code></div><p>间隙总会结束一段。要跨间隙合并，请先用
+<a href="#interval-fill-gaps"><code>INTERVAL FILL GAPS</code></a> 填充间隙。</p>
+<h3><a name="intervals-from-events" class="anchor" href="#intervals-from-events"></a><code>INTERVALS FROM EVENTS</code> </h3><p>把每个事件变成直到其泳道中下一个事件的区间：</p>
+<div class="railroad"><svg class="railroad-diagram" width="925" height="102" viewBox="0 0 925 102">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M142 41h0"></path>
+<rect x="50" y="30" width="92" height="22" rx="10" ry="10"></rect>
+<text x="96" y="45">INTERVALS</text>
+</g>
+<path d="M142 41h10"></path>
+<path d="M152 41h10"></path>
+<g>
+<path d="M162 41h0"></path>
+<path d="M214 41h0"></path>
+<rect x="162" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="188" y="45">FROM</text>
+</g>
+<path d="M214 41h10"></path>
+<path d="M224 41h10"></path>
+<g>
+<path d="M234 41h0"></path>
+<path d="M302 41h0"></path>
+<rect x="234" y="30" width="68" height="22" rx="10" ry="10"></rect>
+<text x="268" y="45">EVENTS</text>
+</g>
+<path d="M302 41h10"></path>
+<g>
+<path d="M312 41h0"></path>
+<path d="M452 41h0"></path>
+<path d="M312 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M332 21h100"></path>
+</g>
+<path d="M432 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M312 41h20"></path>
+<g>
+<path d="M332 41h0"></path>
+<path d="M432 41h0"></path>
+<rect x="332" y="30" width="100" height="22"></rect>
+<text x="382" y="45">per-clause</text>
+</g>
+<path d="M432 41h20"></path>
+</g>
+<g>
+<path d="M452 41h0"></path>
+<path d="M884 41h0"></path>
+<path d="M452 41h20"></path>
+<g>
+<path d="M472 41h76"></path>
+<path d="M788 41h76"></path>
+<path d="M548 41h10"></path>
+<g>
+<path d="M558 41h0"></path>
+<path d="M634 41h0"></path>
+<rect x="558" y="30" width="76" height="22" rx="10" ry="10"></rect>
+<text x="596" y="45">KEEPING</text>
+</g>
+<path d="M634 41h10"></path>
+<path d="M644 41h10"></path>
+<g>
+<path d="M654 41h0"></path>
+<path d="M706 41h0"></path>
+<rect x="654" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="680" y="45">LAST</text>
+</g>
+<path d="M706 41h10"></path>
+<path d="M716 41h10"></path>
+<g>
+<path d="M726 41h0"></path>
+<path d="M778 41h0"></path>
+<rect x="726" y="30" width="52" height="22" rx="10" ry="10"></rect>
+<text x="752" y="45">OPEN</text>
+</g>
+<path d="M778 41h10"></path>
+</g>
+<path d="M864 41h20"></path>
+<path d="M452 41a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M472 71h0"></path>
+<path d="M864 71h0"></path>
+<path d="M472 71h10"></path>
+<g>
+<path d="M482 71h0"></path>
+<path d="M558 71h0"></path>
+<rect x="482" y="60" width="76" height="22" rx="10" ry="10"></rect>
+<text x="520" y="75">CLOSING</text>
+</g>
+<path d="M558 71h10"></path>
+<path d="M568 71h10"></path>
+<g>
+<path d="M578 71h0"></path>
+<path d="M630 71h0"></path>
+<rect x="578" y="60" width="52" height="22" rx="10" ry="10"></rect>
+<text x="604" y="75">LAST</text>
+</g>
+<path d="M630 71h10"></path>
+<path d="M640 71h10"></path>
+<g>
+<path d="M650 71h0"></path>
+<path d="M686 71h0"></path>
+<rect x="650" y="60" width="36" height="22" rx="10" ry="10"></rect>
+<text x="668" y="75">AT</text>
+</g>
+<path d="M686 71h10"></path>
+<path d="M696 71h10"></path>
+<g>
+<path d="M706 71h0"></path>
+<path d="M734 71h0"></path>
+<rect x="706" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="720" y="75">(</text>
+</g>
+<path d="M734 71h10"></path>
+<path d="M744 71h10"></path>
+<g>
+<path d="M754 71h0"></path>
+<path d="M806 71h0"></path>
+<rect x="754" y="60" width="52" height="22"></rect>
+<text x="780" y="75">expr</text>
+</g>
+<path d="M806 71h10"></path>
+<path d="M816 71h10"></path>
+<g>
+<path d="M826 71h0"></path>
+<path d="M854 71h0"></path>
+<rect x="826" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="840" y="75">)</text>
+</g>
+<path d="M854 71h10"></path>
+</g>
+<path d="M864 71a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M 884 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block"><span class="hljs-keyword">FROM</span> counter
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> INTERVALS <span class="hljs-keyword">FROM</span> EVENTS <span class="hljs-keyword">PER</span> track_id KEEPING <span class="hljs-keyword">LAST</span> <span class="hljs-keyword">OPEN</span></code></div><ul>
+<li><strong>事件：</strong>裸的 <code>ts</code>，它必须是整数列。输入不需要预先排序。</li>
+<li><strong>泳道：</strong>每种 <code>PER</code> 值的组合各自是一条泳道。没有 <code>PER</code> 时，所有行为一条泳道。<code>NULL</code> 键归为一组。</li>
+<li><strong>最后一个事件：</strong><code>KEEPING LAST OPEN</code> 使每条泳道的最后一个事件得到 <code>dur = -1</code>，即一个永不结束的区间。其他 interval 阶段会拒绝它，因此请在进入此类阶段前先用 <code>CLOSING LAST AT</code> 闭合。<code>CLOSING LAST AT (&lt;expr&gt;)</code> 把它结束在 <code>&lt;expr&gt;</code> 处，这是一个对每条泳道都相同的常量<a href="#expressions">表达式</a>。它目前还不能读取列，也不能调用 <code>trace_end()</code> 之类的函数。</li>
+<li><strong>输出：</strong>所有输入行，<code>dur</code> 替换输入自己的 <code>dur</code>（如果输入有），否则紧随 <code>ts</code> 之后。输入中有多于一个裸 <code>dur</code> 会报错。别名保留输入的 <code>dur</code>。</li>
+</ul>
+<p>区间规则：</p>
+<ul>
+<li><strong>时长：</strong>事件的 <code>dur</code> 是其泳道中下一个事件的 <code>ts</code> 减去它自己的。同一 <code>ts</code> 上的事件不会被合并：除最后一个外，它们都得到 <code>dur = 0</code>。哪个排在最后没有规定。连续事件中的相等值也不会被合并：每个事件都是独立的区间。</li>
+<li><strong>最后一个事件：</strong>闭合时刻早于最后一个事件的 <code>ts</code> 时得到 <code>dur = 0</code>。<code>NULL</code> 的闭合得到 <code>dur = -1</code>，其他 interval 阶段会拒绝它。</li>
+<li><strong><code>NULL</code> 边界：</strong><code>ts</code> 为 <code>NULL</code> 的行不是事件，但仍会被输出，其 <code>dur</code> 为 <code>NULL</code>。</li>
+<li><strong>负边界：</strong><code>ts</code> 为负会报错 <code>ts or dur is below zero</code>。</li>
+<li><strong><code>STOP</code></strong> 事件（语法上可以接受）尚不支持。</li>
+</ul>
+<h3><a name="tree-accumulate" class="anchor" href="#tree-accumulate"></a><code>TREE ACCUMULATE</code> </h3><p>沿树向上或向下做聚合：</p>
+<div class="railroad"><svg class="railroad-diagram" width="517" height="92" viewBox="0 0 517 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M102 31h0"></path>
+<rect x="50" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="76" y="35">TREE</text>
+</g>
+<path d="M102 31h10"></path>
+<path d="M112 31h10"></path>
+<g>
+<path d="M122 31h0"></path>
+<path d="M222 31h0"></path>
+<rect x="122" y="20" width="100" height="22" rx="10" ry="10"></rect>
+<text x="172" y="35">ACCUMULATE</text>
+</g>
+<path d="M222 31h10"></path>
+<g>
+<path d="M232 31h0"></path>
+<path d="M324 31h0"></path>
+<path d="M232 31h20"></path>
+<g>
+<path d="M252 31h8"></path>
+<path d="M296 31h8"></path>
+<rect x="260" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="278" y="35">UP</text>
+</g>
+<path d="M304 31h20"></path>
+<path d="M232 31a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M252 61h0"></path>
+<path d="M304 61h0"></path>
+<rect x="252" y="50" width="52" height="22" rx="10" ry="10"></rect>
+<text x="278" y="65">DOWN</text>
+</g>
+<path d="M304 61a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M324 31h10"></path>
+<g>
+<path d="M334 31h0"></path>
+<path d="M466 31h0"></path>
+<rect x="334" y="20" width="132" height="22"></rect>
+<text x="400" y="35">aggregate-list</text>
+</g>
+<path d="M466 31h10"></path>
+<path d="M 476 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>树：</strong>裸的 <code>id</code> 和 <code>parent_id</code>。根节点满足 <code>parent_id IS NULL</code>。</li>
+<li><strong>方向：</strong><ul>
+<li><code>UP</code>：每个节点的聚合覆盖它自身及其所有后代。行按子节点在前的顺序输出。</li>
+<li><code>DOWN</code>：每个节点的聚合覆盖它自身及其所有祖先。行按父节点在前的顺序输出。</li>
+</ul>
+</li>
+<li><strong>聚合：</strong>参见<a href="#aggregates">聚合</a>。沿 <code>DOWN</code> 方向的 <code>COUNT(*)</code> 即节点的深度，从 1 开始计。</li>
+<li><strong>输出：</strong>所有输入列，然后是聚合列。别名会保留，但不包含新增的列。</li>
+<li><strong>错误：</strong>两行共用一个 <code>id</code>、某行是它自己的父节点、<code>parent_id</code> 没有对应 <code>id</code> 的行。只有当后续阶段读取某个聚合时才会做这些检查；否则该阶段会被跳过。</li>
+</ul>
+<h3><a name="tree-key-paths" class="anchor" href="#tree-key-paths"></a><code>TREE KEY PATHS</code> </h3><p>为每个节点给出一个键，标识由某些列构成的根到节点路径：</p>
+<div class="railroad"><svg class="railroad-diagram" width="845" height="92" viewBox="0 0 845 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M102 31h0"></path>
+<rect x="50" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="76" y="35">TREE</text>
+</g>
+<path d="M102 31h10"></path>
+<path d="M112 31h10"></path>
+<g>
+<path d="M122 31h0"></path>
+<path d="M166 31h0"></path>
+<rect x="122" y="20" width="44" height="22" rx="10" ry="10"></rect>
+<text x="144" y="35">KEY</text>
+</g>
+<path d="M166 31h10"></path>
+<path d="M176 31h10"></path>
+<g>
+<path d="M186 31h0"></path>
+<path d="M246 31h0"></path>
+<rect x="186" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="216" y="35">PATHS</text>
+</g>
+<path d="M246 31h10"></path>
+<path d="M256 31h10"></path>
+<g>
+<path d="M266 31h0"></path>
+<path d="M302 31h0"></path>
+<rect x="266" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="284" y="35">BY</text>
+</g>
+<path d="M302 31h10"></path>
+<path d="M312 31h10"></path>
+<g>
+<path d="M322 31h0"></path>
+<path d="M410 31h0"></path>
+<path d="M322 31h10"></path>
+<g>
+<path d="M332 31h0"></path>
+<path d="M400 31h0"></path>
+<rect x="332" y="20" width="68" height="22"></rect>
+<text x="366" y="35">column</text>
+</g>
+<path d="M400 31h10"></path>
+<path d="M332 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M332 61h20"></path>
+<path d="M380 61h20"></path>
+<rect x="352" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="366" y="65">,</text>
+</g>
+<path d="M400 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M410 31h10"></path>
+<path d="M420 31h10"></path>
+<g>
+<path d="M430 31h0"></path>
+<path d="M466 31h0"></path>
+<rect x="430" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="448" y="35">AS</text>
+</g>
+<path d="M466 31h10"></path>
+<path d="M476 31h10"></path>
+<g>
+<path d="M486 31h0"></path>
+<path d="M514 31h0"></path>
+<rect x="486" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="500" y="35">(</text>
+</g>
+<path d="M514 31h10"></path>
+<path d="M524 31h10"></path>
+<g>
+<path d="M534 31h0"></path>
+<path d="M578 31h0"></path>
+<rect x="534" y="20" width="44" height="22"></rect>
+<text x="556" y="35">key</text>
+</g>
+<path d="M578 31h10"></path>
+<path d="M588 31h10"></path>
+<g>
+<path d="M598 31h0"></path>
+<path d="M626 31h0"></path>
+<rect x="598" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="612" y="35">,</text>
+</g>
+<path d="M626 31h10"></path>
+<path d="M636 31h10"></path>
+<g>
+<path d="M646 31h0"></path>
+<path d="M746 31h0"></path>
+<rect x="646" y="20" width="100" height="22"></rect>
+<text x="696" y="35">parent-key</text>
+</g>
+<path d="M746 31h10"></path>
+<path d="M756 31h10"></path>
+<g>
+<path d="M766 31h0"></path>
+<path d="M794 31h0"></path>
+<rect x="766" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="780" y="35">)</text>
+</g>
+<path d="M794 31h10"></path>
+<path d="M 804 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>树：</strong>裸的 <code>id</code> 和 <code>parent_id</code>。根节点满足 <code>parent_id IS NULL</code>。</li>
+<li><strong>键：</strong>当两个节点的父节点有相同的键，且它们在这些列上取值一致时，得到相同的键。根节点仅由这些列决定键。<code>NULL</code> 之间视为相等。</li>
+<li><strong>取值：</strong>键是从 0 开始计数的整数，按路径首次被见到的顺序编号。其取值在查询之间不稳定，因此只能用来比较同一阶段输出中的行。</li>
+<li><strong>输出：</strong>所有输入列，然后是键和父节点的键（根节点为 <code>NULL</code>）。行按父节点在前的顺序输出。别名会保留，但不包含新增的列。</li>
+<li><strong>错误：</strong>与 <code>TREE ACCUMULATE</code> 相同，同样只有当后续阶段读取键时才会检查。此外，列在行之间改变类型也会报错。</li>
+<li>列之后的 <code>ORDER BY</code>（它只会把相邻节点键到一起）尚不支持。</li>
+</ul>
+<p>要构建每个不同路径只有一个节点的树，请使用
+<a href="#tree-merge-paths"><code>TREE MERGE PATHS</code></a>。</p>
+<h3><a name="tree-merge-paths" class="anchor" href="#tree-merge-paths"></a><code>TREE MERGE PATHS</code> </h3><p>把由某些列构成的根到节点路径相同的节点合并为一个：</p>
+<div class="railroad"><svg class="railroad-diagram" width="741" height="92" viewBox="0 0 741 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M102 31h0"></path>
+<rect x="50" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="76" y="35">TREE</text>
+</g>
+<path d="M102 31h10"></path>
+<path d="M112 31h10"></path>
+<g>
+<path d="M122 31h0"></path>
+<path d="M182 31h0"></path>
+<rect x="122" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="152" y="35">MERGE</text>
+</g>
+<path d="M182 31h10"></path>
+<path d="M192 31h10"></path>
+<g>
+<path d="M202 31h0"></path>
+<path d="M262 31h0"></path>
+<rect x="202" y="20" width="60" height="22" rx="10" ry="10"></rect>
+<text x="232" y="35">PATHS</text>
+</g>
+<path d="M262 31h10"></path>
+<path d="M272 31h10"></path>
+<g>
+<path d="M282 31h0"></path>
+<path d="M318 31h0"></path>
+<rect x="282" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="300" y="35">BY</text>
+</g>
+<path d="M318 31h10"></path>
+<path d="M328 31h10"></path>
+<g>
+<path d="M338 31h0"></path>
+<path d="M426 31h0"></path>
+<path d="M338 31h10"></path>
+<g>
+<path d="M348 31h0"></path>
+<path d="M416 31h0"></path>
+<rect x="348" y="20" width="68" height="22"></rect>
+<text x="382" y="35">column</text>
+</g>
+<path d="M416 31h10"></path>
+<path d="M348 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M348 61h20"></path>
+<path d="M396 61h20"></path>
+<rect x="368" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="382" y="65">,</text>
+</g>
+<path d="M416 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M426 31h10"></path>
+<path d="M436 31h10"></path>
+<g>
+<path d="M446 31h0"></path>
+<path d="M538 31h0"></path>
+<rect x="446" y="20" width="92" height="22" rx="10" ry="10"></rect>
+<text x="492" y="35">AGGREGATE</text>
+</g>
+<path d="M538 31h10"></path>
+<path d="M548 31h10"></path>
+<g>
+<path d="M558 31h0"></path>
+<path d="M690 31h0"></path>
+<rect x="558" y="20" width="132" height="22"></rect>
+<text x="624" y="35">aggregate-list</text>
+</g>
+<path d="M690 31h10"></path>
+<path d="M 700 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>树：</strong>裸的 <code>id</code> 和 <code>parent_id</code>。根节点满足 <code>parent_id IS NULL</code>。</li>
+<li><strong>合并：</strong>当 <a href="#tree-key-paths"><code>TREE KEY PATHS</code></a>
+会给两个节点相同的键时，它们被合并。在这些列上取值一致的兄弟节点会合并，它们的子节点也会随之合并，从而每个不同的路径只有一个节点。在这些列上取值一致的根节点也会合并。</li>
+<li><strong>聚合：</strong>至少一个；参见<a href="#aggregates">聚合</a>。它们合并每个合并后节点的各行。</li>
+<li><strong>输出：</strong>合并后树的 <code>id</code> 和 <code>parent_id</code>、这些列，然后是聚合列。其余所有列和所有别名都会被丢弃。这些 id 在查询之间不稳定。</li>
+<li><strong>错误：</strong>与 <code>TREE KEY PATHS</code> 相同。</li>
+<li>与 <code>TREE KEY PATHS</code> 一样，列之后的 <code>ORDER BY</code> 尚不支持。</li>
+</ul>
+<p>例如，调用栈的火焰图：</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block"><span class="hljs-keyword">FROM</span> callstacks
+|&gt; TREE MERGE PATHS <span class="hljs-keyword">BY</span> <span class="hljs-type">name</span> <span class="hljs-keyword">AGGREGATE</span> SUM(self_weight) <span class="hljs-keyword">AS</span> self_weight
+|&gt; TREE ACCUMULATE UP SUM(self_weight) <span class="hljs-keyword">AS</span> total_weight;</code></div><h3><a name="aggregate" class="anchor" href="#aggregate"></a><code>AGGREGATE</code> </h3><p>把每一组行折叠为一行：</p>
+<div class="railroad"><svg class="railroad-diagram" width="469" height="72" viewBox="0 0 469 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M142 41h0"></path>
+<rect x="50" y="30" width="92" height="22" rx="10" ry="10"></rect>
+<text x="96" y="45">AGGREGATE</text>
+</g>
+<path d="M142 41h10"></path>
+<path d="M152 41h10"></path>
+<g>
+<path d="M162 41h0"></path>
+<path d="M294 41h0"></path>
+<rect x="162" y="30" width="132" height="22"></rect>
+<text x="228" y="45">aggregate-list</text>
+</g>
+<path d="M294 41h10"></path>
+<g>
+<path d="M304 41h0"></path>
+<path d="M428 41h0"></path>
+<path d="M304 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M324 21h84"></path>
+</g>
+<path d="M408 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M304 41h20"></path>
+<g>
+<path d="M324 41h0"></path>
+<path d="M408 41h0"></path>
+<rect x="324" y="30" width="84" height="22"></rect>
+<text x="366" y="45">group-by</text>
+</g>
+<path d="M408 41h20"></path>
+</g>
+<path d="M 428 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><div class="railroad"><div class="railroad-name">group-by</div><svg class="railroad-diagram" width="513" height="102" viewBox="0 0 513 102">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 41h10"></path>
+<g>
+<path d="M50 41h0"></path>
+<path d="M110 41h0"></path>
+<rect x="50" y="30" width="60" height="22" rx="10" ry="10"></rect>
+<text x="80" y="45">GROUP</text>
+</g>
+<path d="M110 41h10"></path>
+<path d="M120 41h10"></path>
+<g>
+<path d="M130 41h0"></path>
+<path d="M166 41h0"></path>
+<rect x="130" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="148" y="45">BY</text>
+</g>
+<path d="M166 41h10"></path>
+<path d="M176 41h10"></path>
+<g>
+<path d="M186 41h0"></path>
+<path d="M462 41h0"></path>
+<path d="M186 41h10"></path>
+<g>
+<path d="M196 41h0"></path>
+<path d="M452 41h0"></path>
+<path d="M196 41h10"></path>
+<g>
+<path d="M206 41h0"></path>
+<path d="M274 41h0"></path>
+<rect x="206" y="30" width="68" height="22"></rect>
+<text x="240" y="45">column</text>
+</g>
+<path d="M274 41h10"></path>
+<g>
+<path d="M284 41h0"></path>
+<path d="M452 41h0"></path>
+<path d="M284 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M304 21h128"></path>
+</g>
+<path d="M432 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M284 41h20"></path>
+<g>
+<path d="M304 41h0"></path>
+<path d="M432 41h0"></path>
+<path d="M304 41h10"></path>
+<g>
+<path d="M314 41h0"></path>
+<path d="M350 41h0"></path>
+<rect x="314" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="332" y="45">AS</text>
+</g>
+<path d="M350 41h10"></path>
+<path d="M360 41h10"></path>
+<g>
+<path d="M370 41h0"></path>
+<path d="M422 41h0"></path>
+<rect x="370" y="30" width="52" height="22"></rect>
+<text x="396" y="45">name</text>
+</g>
+<path d="M422 41h10"></path>
+</g>
+<path d="M432 41h20"></path>
+</g>
+</g>
+<path d="M452 41h10"></path>
+<path d="M196 41a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M196 71h114"></path>
+<path d="M338 71h114"></path>
+<rect x="310" y="60" width="28" height="22" rx="10" ry="10"></rect>
+<text x="324" y="75">,</text>
+</g>
+<path d="M452 71a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M462 41h10"></path>
+<path d="M 472 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>分组：</strong>在每个 <code>GROUP BY</code> 列上都一致的行构成一组。键可以是任何类型，也可以带限定符。<code>NULL</code> 键归为一组。没有 <code>GROUP BY</code> 时，所有行为一组，即使没有任何行也会产出一行。</li>
+<li><strong>聚合：</strong>至少一个；参见<a href="#aggregates">聚合</a>。</li>
+<li><strong>输出：</strong>先输出各键，然后是聚合列。键以其 <code>AS</code> 名称命名，否则以其不带限定符的列名命名。其余所有列和所有别名都会被丢弃。重复列出的键（即使分别写作 <code>cpu</code> 和 <code>t.cpu</code>）只分组一次，也只输出一次，以它第一次被列出时的名称命名。</li>
+<li><strong>顺序：</strong>分组按其第一行到达的顺序输出。</li>
+</ul>
+<p>例如，计算每个 slice 的 CPU 时间：</p>
+<div class="code-block-wrapper"><button class="code-copy-button" type="button" aria-label="Copy code" title="Copy to clipboard"></button><code class="hljs code-block">INCLUDE PERFETTO <span class="hljs-keyword">MODULE</span> slices.with_context;
+
+<span class="hljs-type">INTERVAL</span> <span class="hljs-keyword">INTERSECTION</span> <span class="hljs-keyword">OF</span> (
+  (<span class="hljs-keyword">SELECT</span> id, ts, dur, utid <span class="hljs-keyword">FROM</span> thread_slice <span class="hljs-keyword">WHERE</span> dur <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> s,
+  (<span class="hljs-keyword">SELECT</span> ts, dur, utid <span class="hljs-keyword">FROM</span> sched <span class="hljs-keyword">WHERE</span> dur <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>) <span class="hljs-keyword">AS</span> <span class="hljs-keyword">running</span>
+) <span class="hljs-keyword">PER</span> utid
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> AGGREGATE <span class="hljs-built_in">SUM</span>(dur) <span class="hljs-keyword">AS</span> cpu_time <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> s.id
+<span class="hljs-operator">|</span><span class="hljs-operator">&gt;</span> <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> id;</code></div><h3><a name="select" class="anchor" href="#select"></a><code>SELECT</code> </h3><p>用列出的各项替换当前行，并清除所有别名：</p>
+<div class="railroad"><svg class="railroad-diagram" width="261" height="92" viewBox="0 0 261 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M118 31h0"></path>
+<rect x="50" y="20" width="68" height="22" rx="10" ry="10"></rect>
+<text x="84" y="35">SELECT</text>
+</g>
+<path d="M118 31h10"></path>
+<path d="M128 31h10"></path>
+<g>
+<path d="M138 31h0"></path>
+<path d="M210 31h0"></path>
+<path d="M138 31h10"></path>
+<g>
+<path d="M148 31h0"></path>
+<path d="M200 31h0"></path>
+<rect x="148" y="20" width="52" height="22"></rect>
+<text x="174" y="35">item</text>
+</g>
+<path d="M200 31h10"></path>
+<path d="M148 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M148 61h12"></path>
+<path d="M188 61h12"></path>
+<rect x="160" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="174" y="65">,</text>
+</g>
+<path d="M200 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M210 31h10"></path>
+<path d="M 220 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p>每个 <code>&lt;item&gt;</code> 是以下之一：</p>
+<div class="railroad"><div class="railroad-name">item</div><svg class="railroad-diagram" width="377" height="102" viewBox="0 0 377 102">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 41h0"></path>
+<path d="M336 41h0"></path>
+<path d="M40 41h20"></path>
+<g>
+<path d="M60 41h0"></path>
+<path d="M316 41h0"></path>
+<path d="M60 41h10"></path>
+<g>
+<path d="M70 41h0"></path>
+<path d="M138 41h0"></path>
+<rect x="70" y="30" width="68" height="22"></rect>
+<text x="104" y="45">column</text>
+</g>
+<path d="M138 41h10"></path>
+<g>
+<path d="M148 41h0"></path>
+<path d="M316 41h0"></path>
+<path d="M148 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M168 21h128"></path>
+</g>
+<path d="M296 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M148 41h20"></path>
+<g>
+<path d="M168 41h0"></path>
+<path d="M296 41h0"></path>
+<path d="M168 41h10"></path>
+<g>
+<path d="M178 41h0"></path>
+<path d="M214 41h0"></path>
+<rect x="178" y="30" width="36" height="22" rx="10" ry="10"></rect>
+<text x="196" y="45">AS</text>
+</g>
+<path d="M214 41h10"></path>
+<path d="M224 41h10"></path>
+<g>
+<path d="M234 41h0"></path>
+<path d="M286 41h0"></path>
+<rect x="234" y="30" width="52" height="22"></rect>
+<text x="260" y="45">name</text>
+</g>
+<path d="M286 41h10"></path>
+</g>
+<path d="M296 41h20"></path>
+</g>
+</g>
+<path d="M316 41h20"></path>
+<path d="M40 41a10 10 0 0 1 10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M60 71h102"></path>
+<path d="M214 71h102"></path>
+<rect x="162" y="60" width="52" height="22"></rect>
+<text x="188" y="75">star</text>
+</g>
+<path d="M316 71a10 10 0 0 0 10 -10v-10a10 10 0 0 1 10 -10"></path>
+</g>
+<path d="M 336 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li><strong>列。</strong>不带 <code>AS</code> 时保留其名称。</li>
+<li><strong>表达式</strong>（参见<a href="#expressions">表达式</a>）需带 <code>AS</code> 和名称。</li>
+<li><strong><code>&lt;star&gt;</code>：</strong></li>
+</ul>
+<div class="railroad"><div class="railroad-name">star</div><svg class="railroad-diagram" width="521" height="72" viewBox="0 0 521 72">
+<g transform="translate(.5 .5)">
+<path d="M 20 31 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<g>
+<path d="M40 41h0"></path>
+<path d="M208 41h0"></path>
+<path d="M40 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M60 21h128"></path>
+</g>
+<path d="M188 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M40 41h20"></path>
+<g>
+<path d="M60 41h0"></path>
+<path d="M188 41h0"></path>
+<path d="M60 41h10"></path>
+<g>
+<path d="M70 41h0"></path>
+<path d="M130 41h0"></path>
+<rect x="70" y="30" width="60" height="22"></rect>
+<text x="100" y="45">alias</text>
+</g>
+<path d="M130 41h10"></path>
+<path d="M140 41h10"></path>
+<g>
+<path d="M150 41h0"></path>
+<path d="M178 41h0"></path>
+<rect x="150" y="30" width="28" height="22" rx="10" ry="10"></rect>
+<text x="164" y="45">.</text>
+</g>
+<path d="M178 41h10"></path>
+</g>
+<path d="M188 41h20"></path>
+</g>
+<path d="M208 41h10"></path>
+<g>
+<path d="M218 41h0"></path>
+<path d="M246 41h0"></path>
+<rect x="218" y="30" width="28" height="22" rx="10" ry="10"></rect>
+<text x="232" y="45">&#42;</text>
+</g>
+<path d="M246 41h10"></path>
+<g>
+<path d="M256 41h0"></path>
+<path d="M364 41h0"></path>
+<path d="M256 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M276 21h68"></path>
+</g>
+<path d="M344 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M256 41h20"></path>
+<g>
+<path d="M276 41h0"></path>
+<path d="M344 41h0"></path>
+<rect x="276" y="30" width="68" height="22"></rect>
+<text x="310" y="45">except</text>
+</g>
+<path d="M344 41h20"></path>
+</g>
+<g>
+<path d="M364 41h0"></path>
+<path d="M480 41h0"></path>
+<path d="M364 41a10 10 0 0 0 10 -10v0a10 10 0 0 1 10 -10"></path>
+<g>
+<path d="M384 21h76"></path>
+</g>
+<path d="M460 21a10 10 0 0 1 10 10v0a10 10 0 0 0 10 10"></path>
+<path d="M364 41h20"></path>
+<g>
+<path d="M384 41h0"></path>
+<path d="M460 41h0"></path>
+<rect x="384" y="30" width="76" height="22"></rect>
+<text x="422" y="45">replace</text>
+</g>
+<path d="M460 41h20"></path>
+</g>
+<path d="M 480 41 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><div class="railroad"><div class="railroad-name">except</div><svg class="railroad-diagram" width="357" height="92" viewBox="0 0 357 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M118 31h0"></path>
+<rect x="50" y="20" width="68" height="22" rx="10" ry="10"></rect>
+<text x="84" y="35">EXCEPT</text>
+</g>
+<path d="M118 31h10"></path>
+<path d="M128 31h10"></path>
+<g>
+<path d="M138 31h0"></path>
+<path d="M166 31h0"></path>
+<rect x="138" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="152" y="35">(</text>
+</g>
+<path d="M166 31h10"></path>
+<path d="M176 31h10"></path>
+<g>
+<path d="M186 31h0"></path>
+<path d="M258 31h0"></path>
+<path d="M186 31h10"></path>
+<g>
+<path d="M196 31h0"></path>
+<path d="M248 31h0"></path>
+<rect x="196" y="20" width="52" height="22"></rect>
+<text x="222" y="35">name</text>
+</g>
+<path d="M248 31h10"></path>
+<path d="M196 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M196 61h12"></path>
+<path d="M236 61h12"></path>
+<rect x="208" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="222" y="65">,</text>
+</g>
+<path d="M248 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M258 31h10"></path>
+<path d="M268 31h10"></path>
+<g>
+<path d="M278 31h0"></path>
+<path d="M306 31h0"></path>
+<rect x="278" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="292" y="35">)</text>
+</g>
+<path d="M306 31h10"></path>
+<path d="M 316 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><div class="railroad"><div class="railroad-name">replace</div><svg class="railroad-diagram" width="545" height="92" viewBox="0 0 545 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M126 31h0"></path>
+<rect x="50" y="20" width="76" height="22" rx="10" ry="10"></rect>
+<text x="88" y="35">REPLACE</text>
+</g>
+<path d="M126 31h10"></path>
+<path d="M136 31h10"></path>
+<g>
+<path d="M146 31h0"></path>
+<path d="M174 31h0"></path>
+<rect x="146" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="160" y="35">(</text>
+</g>
+<path d="M174 31h10"></path>
+<path d="M184 31h10"></path>
+<g>
+<path d="M194 31h0"></path>
+<path d="M446 31h0"></path>
+<path d="M194 31h10"></path>
+<g>
+<path d="M204 31h0"></path>
+<path d="M436 31h0"></path>
+<path d="M204 31h10"></path>
+<g>
+<path d="M214 31h0"></path>
+<path d="M282 31h0"></path>
+<rect x="214" y="20" width="68" height="22"></rect>
+<text x="248" y="35">column</text>
+</g>
+<path d="M282 31h10"></path>
+<path d="M292 31h10"></path>
+<g>
+<path d="M302 31h0"></path>
+<path d="M338 31h0"></path>
+<rect x="302" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="320" y="35">AS</text>
+</g>
+<path d="M338 31h10"></path>
+<path d="M348 31h10"></path>
+<g>
+<path d="M358 31h0"></path>
+<path d="M426 31h0"></path>
+<rect x="358" y="20" width="68" height="22"></rect>
+<text x="392" y="35">target</text>
+</g>
+<path d="M426 31h10"></path>
+</g>
+<path d="M436 31h10"></path>
+<path d="M204 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M204 61h102"></path>
+<path d="M334 61h102"></path>
+<rect x="306" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="320" y="65">,</text>
+</g>
+<path d="M436 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M446 31h10"></path>
+<path d="M456 31h10"></path>
+<g>
+<path d="M466 31h0"></path>
+<path d="M494 31h0"></path>
+<rect x="466" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="480" y="35">)</text>
+</g>
+<path d="M494 31h10"></path>
+<path d="M 504 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p>星号的工作方式如下：</p>
+<ol>
+<li><code>*</code> 即按裸名称可找到的列。在 <code>INTERVAL INTERSECTION OF</code> 之后，这不包括每个源自己的 <code>ts</code> 和 <code>dur</code>。<code>&lt;alias&gt;.*</code> 是该别名被设置时所持有的列。</li>
+<li><code>EXCEPT</code> 移除与所列名称对应的所有列。每个名称都必须至少匹配一列且只能列出一次，并且必须至少保留一列。</li>
+<li><code>REPLACE (&lt;column&gt; AS &lt;target&gt;)</code> 把 <code>&lt;column&gt;</code> 的值放入 <code>&lt;target&gt;</code>，并保持 <code>&lt;target&gt;</code> 的名称和位置。<code>&lt;column&gt;</code> 在该阶段之前的行中查找；<code>&lt;target&gt;</code> 必须是 <code>EXCEPT</code> 之后剩下的恰好一列。</li>
+<li>星号添加的每一列在后续阶段中都可以按裸名称引用。</li>
+</ol>
+<h3><a name="extend" class="anchor" href="#extend"></a><code>EXTEND</code> </h3><p>在行的末尾添加列，保留所有列和别名：</p>
+<div class="railroad"><svg class="railroad-diagram" width="261" height="92" viewBox="0 0 261 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M118 31h0"></path>
+<rect x="50" y="20" width="68" height="22" rx="10" ry="10"></rect>
+<text x="84" y="35">EXTEND</text>
+</g>
+<path d="M118 31h10"></path>
+<path d="M128 31h10"></path>
+<g>
+<path d="M138 31h0"></path>
+<path d="M210 31h0"></path>
+<path d="M138 31h10"></path>
+<g>
+<path d="M148 31h0"></path>
+<path d="M200 31h0"></path>
+<rect x="148" y="20" width="52" height="22"></rect>
+<text x="174" y="35">item</text>
+</g>
+<path d="M200 31h10"></path>
+<path d="M148 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M148 61h12"></path>
+<path d="M188 61h12"></path>
+<rect x="160" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="174" y="65">,</text>
+</g>
+<path d="M200 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M210 31h10"></path>
+<path d="M 220 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>各项与 <code>SELECT</code> 相同，但不允许裸的 <code>*</code>。请使用 <code>&lt;alias&gt;.*</code> 来添加某个别名的列。</li>
+<li>各项读取的都是该阶段之前的行，因此某一项不能引用另一项。</li>
+<li>别名不包含新增的列。</li>
+</ul>
+<h3><a name="drop" class="anchor" href="#drop"></a><code>DROP</code> </h3><p>按名称移除列：</p>
+<div class="railroad"><svg class="railroad-diagram" width="245" height="92" viewBox="0 0 245 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M102 31h0"></path>
+<rect x="50" y="20" width="52" height="22" rx="10" ry="10"></rect>
+<text x="76" y="35">DROP</text>
+</g>
+<path d="M102 31h10"></path>
+<path d="M112 31h10"></path>
+<g>
+<path d="M122 31h0"></path>
+<path d="M194 31h0"></path>
+<path d="M122 31h10"></path>
+<g>
+<path d="M132 31h0"></path>
+<path d="M184 31h0"></path>
+<rect x="132" y="20" width="52" height="22"></rect>
+<text x="158" y="35">name</text>
+</g>
+<path d="M184 31h10"></path>
+<path d="M132 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M132 61h12"></path>
+<path d="M172 61h12"></path>
+<rect x="144" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="158" y="65">,</text>
+</g>
+<path d="M184 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M194 31h10"></path>
+<path d="M 204 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>每个名称都必须匹配一个按裸名称可找到的列，并移除该名称的所有列。</li>
+<li>每个名称只能列出一次，并且必须至少保留一列。</li>
+<li>别名保留被删除的列。与被删除列同名的别名会被移除。</li>
+</ul>
+<h3><a name="rename" class="anchor" href="#rename"></a><code>RENAME</code> </h3><p>就地重命名列：</p>
+<div class="railroad"><svg class="railroad-diagram" width="393" height="92" viewBox="0 0 393 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M118 31h0"></path>
+<rect x="50" y="20" width="68" height="22" rx="10" ry="10"></rect>
+<text x="84" y="35">RENAME</text>
+</g>
+<path d="M118 31h10"></path>
+<path d="M128 31h10"></path>
+<g>
+<path d="M138 31h0"></path>
+<path d="M342 31h0"></path>
+<path d="M138 31h10"></path>
+<g>
+<path d="M148 31h0"></path>
+<path d="M332 31h0"></path>
+<path d="M148 31h10"></path>
+<g>
+<path d="M158 31h0"></path>
+<path d="M202 31h0"></path>
+<rect x="158" y="20" width="44" height="22"></rect>
+<text x="180" y="35">old</text>
+</g>
+<path d="M202 31h10"></path>
+<path d="M212 31h10"></path>
+<g>
+<path d="M222 31h0"></path>
+<path d="M258 31h0"></path>
+<rect x="222" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="240" y="35">AS</text>
+</g>
+<path d="M258 31h10"></path>
+<path d="M268 31h10"></path>
+<g>
+<path d="M278 31h0"></path>
+<path d="M322 31h0"></path>
+<rect x="278" y="20" width="44" height="22"></rect>
+<text x="300" y="35">new</text>
+</g>
+<path d="M322 31h10"></path>
+</g>
+<path d="M332 31h10"></path>
+<path d="M148 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M148 61h78"></path>
+<path d="M254 61h78"></path>
+<rect x="226" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="240" y="65">,</text>
+</g>
+<path d="M332 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M342 31h10"></path>
+<path d="M 352 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>每个 <code>&lt;old&gt;</code> 必须是按裸名称可找到的恰好一列，且只能列出一次。</li>
+<li>所有重命名同时生效，因此 <code>|&gt; RENAME x AS y, y AS x</code> 会交换 <code>x</code> 和 <code>y</code>。</li>
+<li>允许重命名为已存在的名称；该名称因此变得有歧义。</li>
+<li>别名保留旧名称。</li>
+</ul>
+<h3><a name="set" class="anchor" href="#set"></a><code>SET</code> </h3><p>就地替换列的值：</p>
+<div class="railroad"><svg class="railroad-diagram" width="409" height="92" viewBox="0 0 409 92">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M94 31h0"></path>
+<rect x="50" y="20" width="44" height="22" rx="10" ry="10"></rect>
+<text x="72" y="35">SET</text>
+</g>
+<path d="M94 31h10"></path>
+<path d="M104 31h10"></path>
+<g>
+<path d="M114 31h0"></path>
+<path d="M358 31h0"></path>
+<path d="M114 31h10"></path>
+<g>
+<path d="M124 31h0"></path>
+<path d="M348 31h0"></path>
+<path d="M124 31h10"></path>
+<g>
+<path d="M134 31h0"></path>
+<path d="M202 31h0"></path>
+<rect x="134" y="20" width="68" height="22"></rect>
+<text x="168" y="35">target</text>
+</g>
+<path d="M202 31h10"></path>
+<path d="M212 31h10"></path>
+<g>
+<path d="M222 31h0"></path>
+<path d="M250 31h0"></path>
+<rect x="222" y="20" width="28" height="22" rx="10" ry="10"></rect>
+<text x="236" y="35">=</text>
+</g>
+<path d="M250 31h10"></path>
+<path d="M260 31h10"></path>
+<g>
+<path d="M270 31h0"></path>
+<path d="M338 31h0"></path>
+<rect x="270" y="20" width="68" height="22"></rect>
+<text x="304" y="35">column</text>
+</g>
+<path d="M338 31h10"></path>
+</g>
+<path d="M348 31h10"></path>
+<path d="M124 31a10 10 0 0 0 -10 10v10a10 10 0 0 0 10 10"></path>
+<g>
+<path d="M124 61h98"></path>
+<path d="M250 61h98"></path>
+<rect x="222" y="50" width="28" height="22" rx="10" ry="10"></rect>
+<text x="236" y="65">,</text>
+</g>
+<path d="M348 61a10 10 0 0 0 10 -10v-10a10 10 0 0 0 -10 -10"></path>
+</g>
+<path d="M358 31h10"></path>
+<path d="M 368 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><ul>
+<li>每个 <code>&lt;target&gt;</code> 必须是按裸名称可找到的恰好一列，且只能列出一次。</li>
+<li>每个 <code>&lt;column&gt;</code> 都在该阶段之前的行中查找。因此 <code>|&gt; SET x = y, y = x</code> 会交换 <code>x</code> 和 <code>y</code> 的值。它也可以是一个<a href="#expressions">表达式</a>。</li>
+<li>别名保留旧值。与某个目标同名的别名会被移除。</li>
+</ul>
+<h3><a name="as" class="anchor" href="#as"></a><code>AS</code> </h3><p>用一个绑定到当前行的别名替换所有别名：</p>
+<div class="railroad"><svg class="railroad-diagram" width="217" height="62" viewBox="0 0 217 62">
+<g transform="translate(.5 .5)">
+<path d="M 20 21 v 20 m 10 -20 v 20 m -10 -10 h 20.5"></path>
+<path d="M40 31h10"></path>
+<g>
+<path d="M50 31h0"></path>
+<path d="M86 31h0"></path>
+<rect x="50" y="20" width="36" height="22" rx="10" ry="10"></rect>
+<text x="68" y="35">AS</text>
+</g>
+<path d="M86 31h10"></path>
+<path d="M96 31h10"></path>
+<g>
+<path d="M106 31h0"></path>
+<path d="M166 31h0"></path>
+<rect x="106" y="20" width="60" height="22"></rect>
+<text x="136" y="35">alias</text>
+</g>
+<path d="M166 31h10"></path>
+<path d="M 176 31 h 20 m -10 -10 v 20 m 10 -20 v 20"></path>
+</g>
+</svg>
+</div><p>在 <code>|&gt; AS u</code> 之后，先前的别名不复存在，<code>u.&lt;col&gt;</code> 和 <code>u.*</code> 即此刻按裸名称可找到的列。在 <code>INTERVAL INTERSECTION OF</code> 之后，<code>u.ts</code> 是区域的 <code>ts</code>，各源自己的 <code>ts</code> 和 <code>dur</code> 无法再被访问。</p>
+<hr>
+<h2><a name="--7" class="anchor" href="#--7"></a>名称</h2><ul>
+<li><strong>大小写：</strong>列名和别名的匹配不区分 ASCII 大小写。输出保留它们被定义时的大小写。</li>
+<li><strong>重复：</strong>某个阶段可以让两列共用一个名称，例如在 <code>y</code> 已存在时执行 <code>|&gt; RENAME x AS y</code>。只有当后续阶段不加限定符地引用该名称时才会出错。<code>DROP y</code> 或 <code>* EXCEPT (y)</code> 会移除所有副本。</li>
+<li><strong>引号：</strong>名称可以用 <code>&quot;...&quot;</code>、<code>`...`</code> 或 <code>[...]</code> 括起来。在 <code>&quot;...&quot;</code> 和 <code>`...`</code> 内部，双写的引号表示字面引号。</li>
+</ul>
+
+  </main>
+
+  <section class="toc"></section>
+
+  
+<footer class="site-footer">
+  <p class="footer-notice">
+    Except as otherwise noted, the content of this page is licensed under the
+    <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons
+    Attribution 4.0 License</a>, and code samples are licensed
+    under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0
+    License</a>. Java is a registered trademark of Oracle and/or its affiliates.
+  </p>
+  <ul>
+    <li><a href="//creativecommons.org/licenses/by/4.0/">Site CC BY 4.0</a></li>
+    <li><a href="//www.google.com/intl/en/policies/privacy/">Privacy</a></li>
+  </ul>
+</footer>
+</div>
+
+</body>
+</html>
