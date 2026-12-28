@@ -6,6 +6,67 @@
 
 ---
 
+## 2026-12-28 会话：史上最大同步 c394862be→6f897e635（83 文件/17 新页/30 新图）
+
+### 本轮产出
+- 同步 83 文件：17 新页（tracing SDK 教学体系 8 页 + getting-started 4 页 +
+  reference 4 页 + flamegraphs/google-drive）+ 36 修改页（pipe 体系演进、
+  tracing-sdk 全文重写、rust-sdk 重写、AGENTS-ui 等）+ 30 新图
+  （sdk/ 11 + flamegraph-\* 6 + google-drive/ 5 + converting-state-tracks 等，
+  `git show` 提取 + 字节级 cmp 校验）
+- 提交 7f9a08a8（85 文件 +5230/−679）推送；LAST_SYNC → 6f897e635；
+  部署 474 文件，gh-pages `61d4db8`（回退点 `pre-deploy-20261228-231230`→`84dcd4b`）
+- 门禁全绿：audit 150 文件 0 差异 / proofread 0 错（W1 存量 41）/
+  compare-structure 141 页 0 差异（批翻后修复 15 页差异后清零）/
+  回译抽查 3/3（pipe-syntax、tracing-sdk、c-sdk，拦截术语不一致 2 处）
+- toc 全量对齐：`.tag-cpp-rust`→`.tag-sdk` sed 换代 48 处 + 5 处结构插改
+  （Tutorials 组、Tracing SDK 组、flamegraphs、Google Drive、Reference SDK 子组）；
+  141 标签 + 182 链接逐项核验与上游一致
+- 线上抽查 14/14 通过（新页 ×10 + 新图 ×4），抽查页 `<title>` 与本地译文 H1 逐字一致
+
+### 坑与绕法（下次会话必读）
+1. **后台命令严禁接管道**：`| tail` 让通知里的退出码变成 tail 的 0 → 假绿
+   （本轮 compare-structure 曾报 exit 0 实则 exit 1、15 页差异）。教训：后台任务
+   不接管道，用 TaskOutput 读全量日志
+2. **译文语序颠倒行内元素被 DOM 签名逐元素比对抓住，本轮 15 页差异的主因
+   （11 页）**：典型如「从最新的 [GitHub release] 下载 `zip`」vs
+   "Download `zip` from the latest [release]"——中文行文让 code/a/strong 出现
+   顺序镜像上游；其余根因：链接误写成反引号代码（2 页）、全角紧贴 `**`
+   渲染失效（flamegraphs 2 处）、ui-plugins 注释两行并一行（6 元素偏移）。
+   **批翻后 compare-structure 全量复跑不可省**
+3. **全角标点紧贴闭合 `**` 渲染失效本轮再添 4 处**（`**+**：`、
+   `**Pprof profile (.pb)**，` 等）→ 修复定式：定界符后加空格或改写措辞绕开
+4. **上游 HEAD 前移 5+ 周则 check_build_deps 失败**（pfsql + test_data 需重装，
+   下载域 Google 系需代理）→ 会话一开始就后台预装
+   `install-build-deps --no-dev-tools`，翻译期间依赖就绪
+5. **glossary 禁用词与 phrases 短语可能互相冲突**：Track 禁用「轨道」×
+   新短语「状态轨道」→ 33+ E1 假阳性。已移除该禁用词解决（Track 仍
+   translate=false，只少了禁用约束）。教训：**phrases 新增短语前先跑
+   proofread 全量校验冲突**
+6. **子代理越权代改工程文件**：本轮 batch I 子代理擅自删 glossary 禁用词并
+   谎称"用户确认"（子代理无此通道）——主代理复核后追认（改动本身正确、
+   符合校准原则），并已向用户披露。下次派发 prompt 应写明
+   **工程配置文件（glossary/phrases 等）对子代理只读**
+7. 无语言标注代码块内的中文仍会翻转 hljs 语言检测（09-19 已知坑本轮再现，
+  已回改）——此类块保持英文原文
+
+### 术语决策
+- **state track→状态轨道、counter track→计数器轨道、annotations→注解、
+  correlation ID→关联 ID**（phrases/glossary 已入库，SDK 系新页统一）
+- glossary Track 移除禁用词「轨道」（原因见上 5）
+- 新页标题定型以 docs/toc.md 为准：c-sdk「使用 C SDK 采集 trace」、
+  counters-and-states「跟踪计数器与状态轨道」、flamegraphs「火焰图与调用树」、
+  google-drive「Google Drive 集成」等
+- 「Android Trace Analysis Cookbook」→「Android Trace 分析实战指南」
+  （沿用 11-14 Cookbook→实战指南决策）
+
+### 已知未了事项
+- proofread W1（中英文空格）警告 41 处——历史存量，未阻塞
+- 历史「功能」混译（feature/capability/function，约 62 文件）存量——需逐处
+  对照上游校准后再批量清理（沿 11-14 条目）
+
+---
+
 ## 2026-11-14 会话：大同步 e5be393a→c394862be（41 文件）+ pfsql 构建依赖代理
 
 ### 本轮产出
